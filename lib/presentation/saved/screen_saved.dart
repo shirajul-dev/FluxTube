@@ -15,6 +15,7 @@ import 'package:fluxtube/generated/l10n.dart';
 import 'package:fluxtube/presentation/main_navigation/main_navigation_layout.dart';
 import 'package:fluxtube/presentation/saved/widgets/downloads_section.dart';
 import 'package:fluxtube/presentation/saved/widgets/playlists_section.dart';
+import 'package:fluxtube/widgets/video_options_sheet.dart';
 import 'package:go_router/go_router.dart';
 
 enum SortOption { dateAdded, title, duration }
@@ -1223,45 +1224,26 @@ class _SavedVideoCard extends StatelessWidget {
                   ),
                 ),
 
-                // Options button
+                // Options button (3-dot full action sheet)
                 if (!isSelectionMode)
-                  PopupMenuButton<String>(
-                    icon: Icon(
-                      CupertinoIcons.ellipsis_vertical,
-                      color: isDark
-                          ? AppColors.onSurfaceVariantDark
-                          : AppColors.onSurfaceVariant,
-                      size: AppIconSize.sm,
+                  VideoOptionsButton(
+                    video: VideoMenuData(
+                      videoId: video.id,
+                      channelId: video.uploaderId ?? '',
+                      title: video.title,
+                      thumbnailUrl: video.thumbnail,
+                      channelName: video.uploaderName,
+                      channelThumbnailUrl: video.uploaderAvatar,
+                      uploaderVerified: video.uploaderVerified,
+                      duration: video.duration,
+                      views: video.views,
+                      uploadedDate: video.uploadedDate,
+                      isLive: video.isLive,
                     ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: AppRadius.borderMd,
-                    ),
-                    itemBuilder: (context) => [
-                      PopupMenuItem(
-                        value: 'delete',
-                        child: Row(
-                          children: [
-                            Icon(
-                              CupertinoIcons.delete,
-                              size: AppIconSize.sm,
-                              color: AppColors.error,
-                            ),
-                            AppSpacing.width12,
-                            Text(
-                              isSaved
-                                  ? locals.removeFromSaved
-                                  : locals.removeFromHistory,
-                              style: TextStyle(color: AppColors.error),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                    onSelected: (value) {
-                      if (value == 'delete') {
-                        onDelete();
-                      }
-                    },
+                    onRemove: onDelete,
+                    removeLabel: isSaved
+                        ? locals.removeFromSaved
+                        : locals.removeFromHistory,
                   ),
               ],
             ),

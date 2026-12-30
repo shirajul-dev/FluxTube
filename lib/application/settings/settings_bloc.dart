@@ -104,6 +104,10 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
       final bool autoPipEnabled =
           settingsMap[autoPipEnabledKey] != "false";
 
+      // Autoplay setting (default true)
+      final bool autoplayEnabled =
+          settingsMap[autoplayEnabledKey] != "false";
+
       // SponsorBlock settings
       final bool sponsorBlockEnabled =
           settingsMap[sponsorBlockEnabledKey] == "true";
@@ -145,6 +149,7 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
         isSearchHistoryEnabled: searchHistoryEnabled,
         isSearchHistoryVisible: searchHistoryVisible,
         isAutoPipEnabled: autoPipEnabled,
+        isAutoplayEnabled: autoplayEnabled,
         isSponsorBlockEnabled: sponsorBlockEnabled,
         sponsorBlockCategories: sponsorBlockCats,
         subtitleSize: subtitleSizeValue,
@@ -676,6 +681,16 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
       final _state = _result.fold(
           (MainFailure f) => state.copyWith(isAutoPipEnabled: state.isAutoPipEnabled),
           (bool isEnabled) => state.copyWith(isAutoPipEnabled: isEnabled));
+      emit(_state);
+    });
+
+    // Toggle autoplay next video
+    on<ToggleAutoplay>((event, emit) async {
+      final newValue = !state.isAutoplayEnabled;
+      final _result = await settingsService.toggleAutoplay(isEnabled: newValue);
+      final _state = _result.fold(
+          (MainFailure f) => state.copyWith(isAutoplayEnabled: state.isAutoplayEnabled),
+          (bool isEnabled) => state.copyWith(isAutoplayEnabled: isEnabled));
       emit(_state);
     });
   }

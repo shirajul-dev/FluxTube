@@ -15,6 +15,7 @@ import 'package:fluxtube/presentation/home/widgets/home_hero_card.dart';
 import 'package:fluxtube/presentation/search/widgets/newpipe/home_video_info_card_widget.dart';
 import 'package:fluxtube/presentation/shorts/screen_shorts.dart';
 import 'package:fluxtube/widgets/shimmers/shimmer_home_video_card.dart';
+import 'package:fluxtube/widgets/video_options_sheet.dart';
 import 'package:go_router/go_router.dart';
 
 /// Personalized home feed with mixed content (videos and shorts)
@@ -206,6 +207,19 @@ class _PersonalizedFeedSectionState extends State<PersonalizedFeedSection> {
                   : formatDuration(heroVideo.duration),
               onTap: () =>
                   _openVideo(context, heroVideoId, heroChannelId, heroVideo),
+              menuData: VideoMenuData(
+                videoId: heroVideoId,
+                channelId: heroChannelId,
+                title: heroVideo.name,
+                thumbnailUrl: heroVideo.thumbnailUrl,
+                channelName: heroVideo.uploaderName,
+                channelThumbnailUrl: heroVideo.uploaderAvatarUrl,
+                uploaderVerified: heroVideo.uploaderVerified,
+                duration: heroVideo.duration,
+                views: heroVideo.viewCount,
+                uploadedDate: heroVideo.uploadDate,
+                isLive: heroVideo.isLive,
+              ),
             ),
           );
         }

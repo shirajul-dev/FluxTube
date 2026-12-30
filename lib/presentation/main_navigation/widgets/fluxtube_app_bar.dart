@@ -1,12 +1,18 @@
 import 'dart:ui';
 
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluxtube/application/search/search_bloc.dart';
 import 'package:fluxtube/core/constants.dart';
 import 'package:fluxtube/core/di/injectable.dart';
+import 'package:fluxtube/core/player/global_player_controller.dart';
+import 'package:fluxtube/core/player/playback_queue.dart';
+import 'package:fluxtube/core/player/sleep_timer_controller.dart';
 import 'package:fluxtube/presentation/search/screen_search.dart';
 import 'package:fluxtube/presentation/settings/screen_settings.dart';
+import 'package:fluxtube/presentation/watch/widgets/player/sleep_timer_sheet.dart';
+import 'package:fluxtube/presentation/watch/widgets/queue_sheet.dart';
 
 /// The shared header used by every top-level tab (Home, Subscriptions,
 /// Library, Shorts): wordmark, search entry point, and — since Settings is no
@@ -55,6 +61,121 @@ class FluxTubeAppBar extends StatelessWidget implements PreferredSizeWidget {
                 ),
               ),
               AppSpacing.width8,
+              ListenableBuilder(
+                listenable: SleepTimerController(),
+                builder: (context, _) {
+                  final sleep = SleepTimerController();
+                  if (!sleep.isActive) return const SizedBox.shrink();
+                  return Padding(
+                    padding: const EdgeInsets.only(right: AppSpacing.sm),
+                    child: Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        _GlassBadge(
+                          size: 36,
+                          onTap: () {
+                            final gp = GlobalPlayerController();
+                            SleepTimerSheet.show(
+                              context,
+                              currentVideoId: gp.currentVideoId,
+                              currentPosition: gp.currentPosition,
+                              totalDuration: gp.totalDuration,
+                            );
+                          },
+                          child: Icon(
+                            CupertinoIcons.moon_fill,
+                            size: 18,
+                            color: colorScheme.primary,
+                          ),
+                        ),
+                        Positioned(
+                          top: -3,
+                          right: -4,
+                          child: IgnorePointer(
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 4,
+                                vertical: 1,
+                              ),
+                              decoration: BoxDecoration(
+                                color: colorScheme.primary,
+                                borderRadius: AppRadius.borderFull,
+                              ),
+                              child: Text(
+                                sleep.compactBadgeLabel,
+                                style: TextStyle(
+                                  color: colorScheme.onPrimary,
+                                  fontSize: 8.5,
+                                  fontWeight: FontWeight.w800,
+                                  fontFeatures: const [
+                                    FontFeature.tabularFigures()
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+              ListenableBuilder(
+                listenable: PlaybackQueue(),
+                builder: (context, _) {
+                  final queue = PlaybackQueue();
+                  if (!queue.isUserManaged || queue.isEmpty) {
+                    return const SizedBox.shrink();
+                  }
+                  final count = queue.queue.length;
+                  return Padding(
+                    padding: const EdgeInsets.only(right: AppSpacing.sm),
+                    child: Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        _GlassBadge(
+                          size: 36,
+                          onTap: () => QueueSheet.show(context),
+                          child: Icon(
+                            Icons.queue_music_rounded,
+                            size: 20,
+                            color: colorScheme.onSurface,
+                          ),
+                        ),
+                        Positioned(
+                          top: -3,
+                          right: -3,
+                          child: IgnorePointer(
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 5,
+                                vertical: 1,
+                              ),
+                              constraints: const BoxConstraints(
+                                minWidth: 16,
+                                minHeight: 16,
+                              ),
+                              decoration: BoxDecoration(
+                                color: colorScheme.primary,
+                                borderRadius: AppRadius.borderFull,
+                              ),
+                              child: Text(
+                                count > 99 ? '99+' : '$count',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  color: colorScheme.onPrimary,
+                                  fontSize: 9.5,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
               _GlassBadge(
                 size: 36,
                 onTap: () => Navigator.of(context).push(

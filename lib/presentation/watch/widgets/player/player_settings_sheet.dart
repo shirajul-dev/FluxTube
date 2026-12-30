@@ -38,8 +38,12 @@ class PlayerSettingsSheet extends StatefulWidget {
     this.onFitModeChanged,
     this.sleepTimerMinutes,
     this.onSleepTimerChanged,
+    this.sleepTimerLabel,
+    this.onOpenSleepTimer,
     this.isLooping,
     this.onLoopingChanged,
+    this.isAutoplayEnabled,
+    this.onAutoplayChanged,
     this.isSkipSilence,
     this.onSkipSilenceChanged,
     this.isVolumeBoost,
@@ -64,8 +68,12 @@ class PlayerSettingsSheet extends StatefulWidget {
   final Function(String)? onFitModeChanged;
   final int? sleepTimerMinutes;
   final Function(int?)? onSleepTimerChanged;
+  final String? sleepTimerLabel;
+  final VoidCallback? onOpenSleepTimer;
   final bool? isLooping;
   final ValueChanged<bool>? onLoopingChanged;
+  final bool? isAutoplayEnabled;
+  final ValueChanged<bool>? onAutoplayChanged;
   final bool? isSkipSilence;
   final ValueChanged<bool>? onSkipSilenceChanged;
   final bool? isVolumeBoost;
@@ -80,6 +88,7 @@ class _PlayerSettingsSheetState extends State<PlayerSettingsSheet> {
 
   late SettingsPage _currentPage;
   late bool _looping = widget.isLooping ?? false;
+  late bool _autoplay = widget.isAutoplayEnabled ?? true;
   late bool _skipSilence = widget.isSkipSilence ?? false;
   late bool _volumeBoost = widget.isVolumeBoost ?? false;
 
@@ -200,12 +209,30 @@ class _PlayerSettingsSheetState extends State<PlayerSettingsSheet> {
             onTap: () => setState(() => _currentPage = SettingsPage.resize),
           ),
 
-        if (widget.onSleepTimerChanged != null && !widget.isLive)
+        if (widget.onOpenSleepTimer != null)
+          _buildSettingsTile(
+            icon: CupertinoIcons.moon,
+            title: locals.autoSleepMode,
+            value: widget.sleepTimerLabel ?? locals.sleepTimerOff,
+            onTap: widget.onOpenSleepTimer!,
+          )
+        else if (widget.onSleepTimerChanged != null && !widget.isLive)
           _buildSettingsTile(
             icon: CupertinoIcons.timer,
             title: locals.sleepTimer,
             value: _sleepTimerLabel(widget.sleepTimerMinutes),
             onTap: () => setState(() => _currentPage = SettingsPage.sleepTimer),
+          ),
+
+        if (widget.onAutoplayChanged != null && !widget.isLive)
+          _buildSwitchTile(
+            icon: CupertinoIcons.play_circle,
+            title: locals.autoplay,
+            value: _autoplay,
+            onChanged: (v) {
+              setState(() => _autoplay = v);
+              widget.onAutoplayChanged!(v);
+            },
           ),
 
         if (widget.onLoopingChanged != null && !widget.isLive)

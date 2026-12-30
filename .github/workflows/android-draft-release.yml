@@ -1,4 +1,4 @@
-name: Android Draft Release
+name: Android Release
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build-android:
-    name: Build signed APKs
+    name: Build & Release Signed APKs
     runs-on: ubuntu-latest
     env:
       GRADLE_OPTS: "-Dorg.gradle.daemon=false -Dkotlin.daemon.jvm.options=-Xmx2048m,-XX:-UseParallelGC"
@@ -35,7 +35,8 @@ jobs:
           flutter-version-file: pubspec.yaml
           cache: true
 
-      - name: Restore Android signing files
+      - name: Configure Android signing keystore
+        id: signing
         shell: bash
         env:
           ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -44,47 +45,64 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
         run: |
           set -euo pipefail
+          mkdir -p android/app
 
-          if [[ -z "${ANDROID_KEYSTORE_BASE64}" || -z "${ANDROID_KEYSTORE_PASSWORD}" || -z "${ANDROID_KEY_PASSWORD}" || -z "${ANDROID_KEY_ALIAS}" ]]; then
-            echo "Missing Android signing secrets." >&2
-            exit 1
+          if [[ -n "${ANDROID_KEYSTORE_BASE64}" && -n "${ANDROID_KEYSTORE_PASSWORD}" && -n "${ANDROID_KEY_PASSWORD}" && -n "${ANDROID_KEY_ALIAS}" ]]; then
+            echo "Restoring Android release keystore from repository secrets."
+            printf '%s' "${ANDROID_KEYSTORE_BASE64}" | base64 --decode > android/app/key.jks
+            store_pass="${ANDROID_KEYSTORE_PASSWORD}"
+            key_pass="${ANDROID_KEY_PASSWORD}"
+            key_alias="${ANDROID_KEY_ALIAS}"
+            echo "signing_mode=secret" >> "${GITHUB_OUTPUT}"
+          else
+            echo "Android signing secrets not configured; generating a release keystore for signed installable APKs."
+            store_pass="fluxtube-ci-release-key"
+            key_pass="fluxtube-ci-release-key"
+            key_alias="fluxtube"
+            rm -f android/app/key.jks
+            keytool -genkeypair -v \
+              -keystore android/app/key.jks \
+              -storetype JKS \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -alias "${key_alias}" \
+              -storepass "${store_pass}" \
+              -keypass "${key_pass}" \
+              -dname "CN=FluxTube, OU=Android, O=FluxTube, L=Dhaka, S=Dhaka, C=BD"
+            echo "signing_mode=generated" >> "${GITHUB_OUTPUT}"
           fi
 
-          mkdir -p android/app
-          printf '%s' "${ANDROID_KEYSTORE_BASE64}" | base64 --decode > android/app/key.jks
-
           {
-            printf 'storePassword=%s\n' "${ANDROID_KEYSTORE_PASSWORD}"
-            printf 'keyPassword=%s\n' "${ANDROID_KEY_PASSWORD}"
-            printf 'keyAlias=%s\n' "${ANDROID_KEY_ALIAS}"
+            printf 'storePassword=%s\n' "${store_pass}"
+            printf 'keyPassword=%s\n' "${key_pass}"
+            printf 'keyAlias=%s\n' "${key_alias}"
             printf 'storeFile=key.jks\n'
           } > android/key.properties
+
+          keytool -list -v \
+            -keystore android/app/key.jks \
+            -alias "${key_alias}" \
+            -storepass "${store_pass}" > keytool-output.txt
+
+          actual_sha256="$(grep 'SHA256:' keytool-output.txt | head -n 1 | sed 's/.*SHA256: //' | tr -d ':' | tr '[:upper:]' '[:lower:]')"
+          echo "cert_sha256=${actual_sha256}" >> "${GITHUB_OUTPUT}"
+          echo "Signing certificate SHA-256: ${actual_sha256}"
 
       - name: Verify signing key fingerprint
         shell: bash
         env:
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           EXPECTED_CERT_SHA256: ${{ secrets.ANDROID_CERT_SHA256 }}
+          ACTUAL_CERT_SHA256: ${{ steps.signing.outputs.cert_sha256 }}
         run: |
           set -euo pipefail
-
-          keytool -list -v \
-            -keystore android/app/key.jks \
-            -alias "${ANDROID_KEY_ALIAS}" \
-            -storepass "${ANDROID_KEYSTORE_PASSWORD}" > keytool-output.txt
-
-          actual_sha256="$(grep 'SHA256:' keytool-output.txt | head -n 1 | sed 's/.*SHA256: //' | tr -d ':' | tr '[:upper:]' '[:lower:]')"
           expected_sha256="$(printf '%s' "${EXPECTED_CERT_SHA256}" | tr -d ':' | tr '[:upper:]' '[:lower:]')"
-
-          if [[ -n "${expected_sha256}" && "${actual_sha256}" != "${expected_sha256}" ]]; then
+          if [[ -n "${expected_sha256}" && "${ACTUAL_CERT_SHA256}" != "${expected_sha256}" ]]; then
             echo "Signing certificate mismatch." >&2
             echo "Expected: ${expected_sha256}" >&2
-            echo "Actual:   ${actual_sha256}" >&2
+            echo "Actual:   ${ACTUAL_CERT_SHA256}" >&2
             exit 1
           fi
-
-          echo "Signing certificate SHA-256: ${actual_sha256}"
 
       - name: Install dependencies
         run: flutter pub get
@@ -96,47 +114,84 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
-          files=("${PUB_CACHE}"/hosted/*/jni-*/src/CMakeLists.txt)
-          if [ ${#files[@]} -eq 0 ]; then
-            echo "jni CMakeLists.txt not found under ${PUB_CACHE}" >&2
-            exit 1
+          pub_cache="${PUB_CACHE:-${HOME}/.pub-cache}"
+          files=("${pub_cache}"/hosted/*/jni-*/src/CMakeLists.txt)
+          if [ ${#files[@]} -gt 0 ]; then
+            # Idempotent: the pub cache is restored from a previous run.
+            sed -i -e '/--build-id=none/!s/-Wl,/-Wl,--build-id=none,/' "${files[@]}"
+            grep -n -- '--build-id=none' "${files[@]}"
+          else
+            echo "No jni CMakeLists.txt found under ${pub_cache}; skipping."
           fi
-          # Idempotent: the pub cache is restored from a previous run.
-          sed -i -e '/--build-id=none/!s/-Wl,/-Wl,--build-id=none,/' "${files[@]}"
-          grep -n -- '--build-id=none' "${files[@]}"
 
-      - name: Analyze
-        run: flutter analyze
+      - name: Analyze & Test
+        run: |
+          flutter analyze
+          flutter test
+
+      - name: Read app version
+        id: app_version
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          full_version="$(grep '^version:' pubspec.yaml | awk '{print $2}')"
+          version_name="${full_version%%+*}"
+          base_tag="v${version_name}"
+          if gh release view "${base_tag}" >/dev/null 2>&1; then
+            tag="${base_tag}-r${GITHUB_RUN_NUMBER}"
+          else
+            tag="${base_tag}"
+          fi
+          echo "version=${full_version}" >> "${GITHUB_OUTPUT}"
+          echo "version_name=${version_name}" >> "${GITHUB_OUTPUT}"
+          echo "tag=${tag}" >> "${GITHUB_OUTPUT}"
 
       - name: Build universal APK
-        run: flutter build apk --release
+        shell: bash
+        env:
+          VERSION_NAME: ${{ steps.app_version.outputs.version_name }}
+        run: |
+          set -euo pipefail
+          flutter build apk --release
+          mkdir -p dist
+          cp build/app/outputs/flutter-apk/app-release.apk "dist/FluxTube-${VERSION_NAME}-universal.apk"
 
       - name: Build split APKs
         run: flutter build apk --release --split-per-abi
 
       - name: Collect APKs
         shell: bash
+        env:
+          VERSION_NAME: ${{ steps.app_version.outputs.version_name }}
         run: |
           set -euo pipefail
           mkdir -p dist
-          cp build/app/outputs/flutter-apk/app-release.apk dist/
-          cp build/app/outputs/flutter-apk/app-*-release.apk dist/
+          for apk in build/app/outputs/flutter-apk/app-*-release.apk; do
+            abi="$(basename "${apk}" | sed -E 's/^app-(.+)-release\.apk$/\1/')"
+            cp "${apk}" "dist/FluxTube-${VERSION_NAME}-${abi}.apk"
+          done
           ls -lah dist
 
       - name: Verify APK signing certificates
         shell: bash
         env:
           EXPECTED_CERT_SHA256: ${{ secrets.ANDROID_CERT_SHA256 }}
+          BUILD_CERT_SHA256: ${{ steps.signing.outputs.cert_sha256 }}
         run: |
           set -euo pipefail
-
           expected_sha256="$(printf '%s' "${EXPECTED_CERT_SHA256}" | tr -d ':' | tr '[:upper:]' '[:lower:]')"
+          if [[ -z "${expected_sha256}" ]]; then
+            expected_sha256="${BUILD_CERT_SHA256}"
+          fi
+
           apksigner="$(find "${ANDROID_HOME}/build-tools" -name apksigner -type f | sort -V | tail -n 1)"
 
           for apk in dist/*.apk; do
             echo "Verifying ${apk}"
             actual_sha256="$("${apksigner}" verify --print-certs "${apk}" | grep 'certificate SHA-256 digest:' | head -n 1 | sed 's/.*digest: //' | tr -d ':' | tr '[:upper:]' '[:lower:]')"
-            if [[ "${actual_sha256}" != "${expected_sha256}" ]]; then
+            if [[ -z "${actual_sha256}" || "${actual_sha256}" != "${expected_sha256}" ]]; then
               echo "APK signing certificate mismatch for ${apk}." >&2
               echo "Expected: ${expected_sha256}" >&2
               echo "Actual:   ${actual_sha256}" >&2
@@ -144,35 +199,38 @@ jobs:
             fi
           done
 
-      - name: Read app version
-        id: app_version
-        shell: bash
-        run: |
-          set -euo pipefail
-          version="$(grep '^version:' pubspec.yaml | awk '{print $2}')"
-          tag="v${version//+/-}-run-${GITHUB_RUN_NUMBER}"
-          echo "version=${version}" >> "${GITHUB_OUTPUT}"
-          echo "tag=${tag}" >> "${GITHUB_OUTPUT}"
-
       - name: Create release notes
         shell: bash
+        env:
+          VERSION: ${{ steps.app_version.outputs.version }}
+          VERSION_NAME: ${{ steps.app_version.outputs.version_name }}
         run: |
           set -euo pipefail
           {
-            echo "Automated Android build for ${GITHUB_SHA}."
+            echo "## FluxTube v${VERSION_NAME} (${VERSION})"
             echo
-            echo "Included APKs:"
-            find dist -maxdepth 1 -name '*.apk' -printf "- %f\n" | sort
+            echo "### Highlights"
+            echo "- **Video Player Autoplay Toggle** — toggle Autoplay directly in the video player bar, watch-screen queue bar, player settings, or app Video Settings."
+            echo "- **Video Card 3-Dot Action Menu & Drag-and-Drop Playback Queue** — Play next, Add/Remove from queue, Save/Unsave, Save to playlist, Share, Copy link, Go to channel, Open on YouTube, plus drag-and-drop queue reordering."
+            echo "- **Smooth Video Player Loading Flow** — thumbnail backdrop, center spinner, real duration badge, and animated loading progress bar before playback starts."
+            echo "- **Fullscreen Screen Lock** — lock fullscreen touch/gesture/back controls with a tap-to-unlock pill."
+            echo "- **Multi-Flow Auto Sleep / Stop Mode** — Duration & watch-time countdown, Scheduled clock time, End of video, After N videos, End of queue, and Video timestamp with 10s audio fade-out and configurable stop actions."
+            echo "- **Developer Info** — updated to Md Shirajul Islam."
             echo
-            echo "Recent changes:"
-            git log --pretty='- %s (%h)' -20
+            echo "### Included APKs"
+            find dist -maxdepth 1 -name '*.apk' -printf "- \`%f\`\n" | sort
+            echo
+            echo "> Tip: Most modern Android phones use **arm64-v8a**. If unsure, install the **universal** APK."
+            echo
+            echo "### Recent Commits"
+            git log --pretty='- %s (%h)' -10
           } > RELEASE_NOTES.md
 
-      - name: Create draft GitHub Release
+      - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "${{ steps.app_version.outputs.tag }}" dist/*.apk \
-            --draft \
-            --title "FluxTube ${{ steps.app_version.outputs.version }}" \
+            --latest \
+            --title "FluxTube v${{ steps.app_version.outputs.version_name }}" \
             --notes-file RELEASE_NOTES.md

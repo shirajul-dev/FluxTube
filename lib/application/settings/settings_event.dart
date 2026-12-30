@@ -57,4 +57,6 @@ class SettingsEvent with _$SettingsEvent {
   factory SettingsEvent.setLastExportedFilePath({required String filePath}) = SetLastExportedFilePath;
   // Auto PiP toggle
   factory SettingsEvent.toggleAutoPip() = ToggleAutoPip;
+  // Autoplay toggle
+  factory SettingsEvent.toggleAutoplay() = ToggleAutoplay;
 }

@@ -5,8 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluxtube/application/settings/settings_bloc.dart';
 import 'package:fluxtube/core/enums.dart';
+import 'package:fluxtube/core/player/global_player_controller.dart';
+import 'package:fluxtube/core/player/sleep_timer_controller.dart';
 import 'package:fluxtube/generated/l10n.dart';
 import 'package:fluxtube/presentation/settings/widgets/settings_components.dart';
+import 'package:fluxtube/presentation/watch/widgets/player/sleep_timer_sheet.dart';
 
 List<DropdownMenuItem<String>> _getQualities(S locals) => [
   DropdownMenuItem(value: "144p", child: Text(locals.quality144p)),
@@ -208,6 +211,38 @@ class VideoSettingsSection extends StatelessWidget {
                   context.read<SettingsBloc>().add(SettingsEvent.setSubtitleSize(size: size));
                 },
               ),
+            ),
+            SettingsSwitchTile(
+              icon: CupertinoIcons.play_circle,
+              title: locals.autoplay,
+              subtitle: locals.autoplayDescription,
+              value: state.isAutoplayEnabled,
+              onChanged: (_) =>
+                  context.read<SettingsBloc>().add(SettingsEvent.toggleAutoplay()),
+            ),
+            ListenableBuilder(
+              listenable: SleepTimerController(),
+              builder: (context, _) {
+                final sleep = SleepTimerController();
+                return SettingsActionTile(
+                  icon: sleep.isActive
+                      ? CupertinoIcons.moon_fill
+                      : CupertinoIcons.moon,
+                  title: locals.autoSleepMode,
+                  subtitle: sleep.isActive
+                      ? sleepTimerStatusLabel(context, sleep)
+                      : locals.autoSleepDescription,
+                  onTap: () {
+                    final gp = GlobalPlayerController();
+                    SleepTimerSheet.show(
+                      context,
+                      currentVideoId: gp.currentVideoId,
+                      currentPosition: gp.currentPosition,
+                      totalDuration: gp.totalDuration,
+                    );
+                  },
+                );
+              },
             ),
             SettingsSwitchTile(
               icon: CupertinoIcons.play,

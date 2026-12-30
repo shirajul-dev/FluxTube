@@ -4,6 +4,7 @@ import 'package:fluxtube/core/constants.dart';
 import 'package:fluxtube/core/operations/math_operations.dart';
 import 'package:fluxtube/domain/trending/models/newpipe/newpipe_trending_resp.dart';
 import 'package:fluxtube/generated/l10n.dart';
+import 'package:fluxtube/widgets/video_options_sheet.dart';
 import 'package:fluxtube/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
@@ -30,6 +31,23 @@ class NewPipeTrendingVideoInfoCardWidget extends StatelessWidget {
     final bool isLive = cardInfo?.isLive ?? false;
     final String duration =
         formatDuration(isLive ? -1 : cardInfo?.duration);
+    final String videoId = cardInfo?.videoId ??
+        VideoMenuData.extractVideoId(cardInfo?.url);
+    final menuData = videoId.isEmpty
+        ? null
+        : VideoMenuData(
+            videoId: videoId,
+            channelId: channelId,
+            title: cardInfo?.name,
+            thumbnailUrl: cardInfo?.thumbnailUrl,
+            channelName: cardInfo?.uploaderName,
+            channelThumbnailUrl: cardInfo?.uploaderAvatarUrl,
+            uploaderVerified: cardInfo?.uploaderVerified,
+            duration: cardInfo?.duration,
+            views: cardInfo?.viewCount,
+            uploadedDate: cardInfo?.uploadDate,
+            isLive: isLive,
+          );
     return Padding(
       padding: const EdgeInsets.only(top: 5, left: 20, right: 20, bottom: 10),
       child: Column(
@@ -63,9 +81,15 @@ class NewPipeTrendingVideoInfoCardWidget extends StatelessWidget {
             padding: const EdgeInsets.only(right: 12, left: 12),
             child: Column(
               children: [
-                // * caption row
+                // * caption row + 3-dot action menu
                 CaptionRowWidget(
                   caption: cardInfo?.name ?? locals.noVideoTitle,
+                  trailing: menuData == null
+                      ? null
+                      : VideoOptionsButton(
+                          video: menuData,
+                          hideGoToChannel: !subscribeRowVisible,
+                        ),
                 ),
 
                 kHeightBox5,

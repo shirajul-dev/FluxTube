@@ -54,6 +54,7 @@ mixin _$SettingsEvent {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -92,6 +93,7 @@ mixin _$SettingsEvent {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -130,6 +132,7 @@ mixin _$SettingsEvent {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -179,6 +182,7 @@ mixin _$SettingsEvent {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -221,6 +225,7 @@ mixin _$SettingsEvent {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -263,6 +268,7 @@ mixin _$SettingsEvent {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -366,6 +372,7 @@ class _$InitializeSettingsImpl implements InitializeSettings {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return initializeSettings();
   }
@@ -407,6 +414,7 @@ class _$InitializeSettingsImpl implements InitializeSettings {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return initializeSettings?.call();
   }
@@ -448,6 +456,7 @@ class _$InitializeSettingsImpl implements InitializeSettings {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (initializeSettings != null) {
@@ -503,6 +512,7 @@ class _$InitializeSettingsImpl implements InitializeSettings {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return initializeSettings(this);
   }
@@ -548,6 +558,7 @@ class _$InitializeSettingsImpl implements InitializeSettings {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return initializeSettings?.call(this);
   }
@@ -593,6 +604,7 @@ class _$InitializeSettingsImpl implements InitializeSettings {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (initializeSettings != null) {
@@ -712,6 +724,7 @@ class _$GetDefaultLanguageImpl implements GetDefaultLanguage {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return getDefaultLanguage(language);
   }
@@ -753,6 +766,7 @@ class _$GetDefaultLanguageImpl implements GetDefaultLanguage {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return getDefaultLanguage?.call(language);
   }
@@ -794,6 +808,7 @@ class _$GetDefaultLanguageImpl implements GetDefaultLanguage {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (getDefaultLanguage != null) {
@@ -849,6 +864,7 @@ class _$GetDefaultLanguageImpl implements GetDefaultLanguage {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return getDefaultLanguage(this);
   }
@@ -894,6 +910,7 @@ class _$GetDefaultLanguageImpl implements GetDefaultLanguage {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return getDefaultLanguage?.call(this);
   }
@@ -939,6 +956,7 @@ class _$GetDefaultLanguageImpl implements GetDefaultLanguage {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (getDefaultLanguage != null) {
@@ -1066,6 +1084,7 @@ class _$GetDefaultQualityImpl implements GetDefaultQuality {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return getDefaultQuality(quality);
   }
@@ -1107,6 +1126,7 @@ class _$GetDefaultQualityImpl implements GetDefaultQuality {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return getDefaultQuality?.call(quality);
   }
@@ -1148,6 +1168,7 @@ class _$GetDefaultQualityImpl implements GetDefaultQuality {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (getDefaultQuality != null) {
@@ -1203,6 +1224,7 @@ class _$GetDefaultQualityImpl implements GetDefaultQuality {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return getDefaultQuality(this);
   }
@@ -1248,6 +1270,7 @@ class _$GetDefaultQualityImpl implements GetDefaultQuality {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return getDefaultQuality?.call(this);
   }
@@ -1293,6 +1316,7 @@ class _$GetDefaultQualityImpl implements GetDefaultQuality {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (getDefaultQuality != null) {
@@ -1420,6 +1444,7 @@ class _$GetDefaultRegionImpl implements GetDefaultRegion {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return getDefaultRegion(region);
   }
@@ -1461,6 +1486,7 @@ class _$GetDefaultRegionImpl implements GetDefaultRegion {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return getDefaultRegion?.call(region);
   }
@@ -1502,6 +1528,7 @@ class _$GetDefaultRegionImpl implements GetDefaultRegion {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (getDefaultRegion != null) {
@@ -1557,6 +1584,7 @@ class _$GetDefaultRegionImpl implements GetDefaultRegion {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return getDefaultRegion(this);
   }
@@ -1602,6 +1630,7 @@ class _$GetDefaultRegionImpl implements GetDefaultRegion {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return getDefaultRegion?.call(this);
   }
@@ -1647,6 +1676,7 @@ class _$GetDefaultRegionImpl implements GetDefaultRegion {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (getDefaultRegion != null) {
@@ -1774,6 +1804,7 @@ class _$ChangeThemeImpl implements ChangeTheme {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return changeTheme(themeMode);
   }
@@ -1815,6 +1846,7 @@ class _$ChangeThemeImpl implements ChangeTheme {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return changeTheme?.call(themeMode);
   }
@@ -1856,6 +1888,7 @@ class _$ChangeThemeImpl implements ChangeTheme {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (changeTheme != null) {
@@ -1911,6 +1944,7 @@ class _$ChangeThemeImpl implements ChangeTheme {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return changeTheme(this);
   }
@@ -1956,6 +1990,7 @@ class _$ChangeThemeImpl implements ChangeTheme {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return changeTheme?.call(this);
   }
@@ -2001,6 +2036,7 @@ class _$ChangeThemeImpl implements ChangeTheme {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (changeTheme != null) {
@@ -2102,6 +2138,7 @@ class _$ToggleHistoryVisibilityImpl implements ToggleHistoryVisibility {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return toggleHistoryVisibility();
   }
@@ -2143,6 +2180,7 @@ class _$ToggleHistoryVisibilityImpl implements ToggleHistoryVisibility {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return toggleHistoryVisibility?.call();
   }
@@ -2184,6 +2222,7 @@ class _$ToggleHistoryVisibilityImpl implements ToggleHistoryVisibility {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (toggleHistoryVisibility != null) {
@@ -2239,6 +2278,7 @@ class _$ToggleHistoryVisibilityImpl implements ToggleHistoryVisibility {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return toggleHistoryVisibility(this);
   }
@@ -2284,6 +2324,7 @@ class _$ToggleHistoryVisibilityImpl implements ToggleHistoryVisibility {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return toggleHistoryVisibility?.call(this);
   }
@@ -2329,6 +2370,7 @@ class _$ToggleHistoryVisibilityImpl implements ToggleHistoryVisibility {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (toggleHistoryVisibility != null) {
@@ -2422,6 +2464,7 @@ class _$ToggleDislikeVisibilityImpl implements ToggleDislikeVisibility {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return toggleDislikeVisibility();
   }
@@ -2463,6 +2506,7 @@ class _$ToggleDislikeVisibilityImpl implements ToggleDislikeVisibility {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return toggleDislikeVisibility?.call();
   }
@@ -2504,6 +2548,7 @@ class _$ToggleDislikeVisibilityImpl implements ToggleDislikeVisibility {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (toggleDislikeVisibility != null) {
@@ -2559,6 +2604,7 @@ class _$ToggleDislikeVisibilityImpl implements ToggleDislikeVisibility {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return toggleDislikeVisibility(this);
   }
@@ -2604,6 +2650,7 @@ class _$ToggleDislikeVisibilityImpl implements ToggleDislikeVisibility {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return toggleDislikeVisibility?.call(this);
   }
@@ -2649,6 +2696,7 @@ class _$ToggleDislikeVisibilityImpl implements ToggleDislikeVisibility {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (toggleDislikeVisibility != null) {
@@ -2739,6 +2787,7 @@ class _$ToggleHlsPlayerImpl implements ToggleHlsPlayer {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return toggleHlsPlayer();
   }
@@ -2780,6 +2829,7 @@ class _$ToggleHlsPlayerImpl implements ToggleHlsPlayer {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return toggleHlsPlayer?.call();
   }
@@ -2821,6 +2871,7 @@ class _$ToggleHlsPlayerImpl implements ToggleHlsPlayer {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (toggleHlsPlayer != null) {
@@ -2876,6 +2927,7 @@ class _$ToggleHlsPlayerImpl implements ToggleHlsPlayer {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return toggleHlsPlayer(this);
   }
@@ -2921,6 +2973,7 @@ class _$ToggleHlsPlayerImpl implements ToggleHlsPlayer {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return toggleHlsPlayer?.call(this);
   }
@@ -2966,6 +3019,7 @@ class _$ToggleHlsPlayerImpl implements ToggleHlsPlayer {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (toggleHlsPlayer != null) {
@@ -3059,6 +3113,7 @@ class _$ToggleCommentVisibilityImpl implements ToggleCommentVisibility {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return toggleCommentVisibility();
   }
@@ -3100,6 +3155,7 @@ class _$ToggleCommentVisibilityImpl implements ToggleCommentVisibility {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return toggleCommentVisibility?.call();
   }
@@ -3141,6 +3197,7 @@ class _$ToggleCommentVisibilityImpl implements ToggleCommentVisibility {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (toggleCommentVisibility != null) {
@@ -3196,6 +3253,7 @@ class _$ToggleCommentVisibilityImpl implements ToggleCommentVisibility {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return toggleCommentVisibility(this);
   }
@@ -3241,6 +3299,7 @@ class _$ToggleCommentVisibilityImpl implements ToggleCommentVisibility {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return toggleCommentVisibility?.call(this);
   }
@@ -3286,6 +3345,7 @@ class _$ToggleCommentVisibilityImpl implements ToggleCommentVisibility {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (toggleCommentVisibility != null) {
@@ -3381,6 +3441,7 @@ class _$ToggleRelatedVideoVisibilityImpl
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return toggleRelatedVideoVisibility();
   }
@@ -3422,6 +3483,7 @@ class _$ToggleRelatedVideoVisibilityImpl
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return toggleRelatedVideoVisibility?.call();
   }
@@ -3463,6 +3525,7 @@ class _$ToggleRelatedVideoVisibilityImpl
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (toggleRelatedVideoVisibility != null) {
@@ -3518,6 +3581,7 @@ class _$ToggleRelatedVideoVisibilityImpl
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return toggleRelatedVideoVisibility(this);
   }
@@ -3563,6 +3627,7 @@ class _$ToggleRelatedVideoVisibilityImpl
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return toggleRelatedVideoVisibility?.call(this);
   }
@@ -3608,6 +3673,7 @@ class _$ToggleRelatedVideoVisibilityImpl
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (toggleRelatedVideoVisibility != null) {
@@ -3728,6 +3794,7 @@ class _$FetchPipedInstancesImpl implements FetchPipedInstances {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return fetchPipedInstances(forceRefresh);
   }
@@ -3769,6 +3836,7 @@ class _$FetchPipedInstancesImpl implements FetchPipedInstances {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return fetchPipedInstances?.call(forceRefresh);
   }
@@ -3810,6 +3878,7 @@ class _$FetchPipedInstancesImpl implements FetchPipedInstances {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (fetchPipedInstances != null) {
@@ -3865,6 +3934,7 @@ class _$FetchPipedInstancesImpl implements FetchPipedInstances {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return fetchPipedInstances(this);
   }
@@ -3910,6 +3980,7 @@ class _$FetchPipedInstancesImpl implements FetchPipedInstances {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return fetchPipedInstances?.call(this);
   }
@@ -3955,6 +4026,7 @@ class _$FetchPipedInstancesImpl implements FetchPipedInstances {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (fetchPipedInstances != null) {
@@ -4086,6 +4158,7 @@ class _$FetchInvidiousInstancesImpl implements FetchInvidiousInstances {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return fetchInvidiousInstances(forceRefresh);
   }
@@ -4127,6 +4200,7 @@ class _$FetchInvidiousInstancesImpl implements FetchInvidiousInstances {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return fetchInvidiousInstances?.call(forceRefresh);
   }
@@ -4168,6 +4242,7 @@ class _$FetchInvidiousInstancesImpl implements FetchInvidiousInstances {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (fetchInvidiousInstances != null) {
@@ -4223,6 +4298,7 @@ class _$FetchInvidiousInstancesImpl implements FetchInvidiousInstances {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return fetchInvidiousInstances(this);
   }
@@ -4268,6 +4344,7 @@ class _$FetchInvidiousInstancesImpl implements FetchInvidiousInstances {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return fetchInvidiousInstances?.call(this);
   }
@@ -4313,6 +4390,7 @@ class _$FetchInvidiousInstancesImpl implements FetchInvidiousInstances {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (fetchInvidiousInstances != null) {
@@ -4440,6 +4518,7 @@ class _$SetInstanceImpl implements SetInstance {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return setInstance(instanceApi);
   }
@@ -4481,6 +4560,7 @@ class _$SetInstanceImpl implements SetInstance {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return setInstance?.call(instanceApi);
   }
@@ -4522,6 +4602,7 @@ class _$SetInstanceImpl implements SetInstance {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (setInstance != null) {
@@ -4577,6 +4658,7 @@ class _$SetInstanceImpl implements SetInstance {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return setInstance(this);
   }
@@ -4622,6 +4704,7 @@ class _$SetInstanceImpl implements SetInstance {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return setInstance?.call(this);
   }
@@ -4667,6 +4750,7 @@ class _$SetInstanceImpl implements SetInstance {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (setInstance != null) {
@@ -4792,6 +4876,7 @@ class _$SetYTServiceImpl implements SetYTService {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return setYTService(service);
   }
@@ -4833,6 +4918,7 @@ class _$SetYTServiceImpl implements SetYTService {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return setYTService?.call(service);
   }
@@ -4874,6 +4960,7 @@ class _$SetYTServiceImpl implements SetYTService {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (setYTService != null) {
@@ -4929,6 +5016,7 @@ class _$SetYTServiceImpl implements SetYTService {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return setYTService(this);
   }
@@ -4974,6 +5062,7 @@ class _$SetYTServiceImpl implements SetYTService {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return setYTService?.call(this);
   }
@@ -5019,6 +5108,7 @@ class _$SetYTServiceImpl implements SetYTService {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (setYTService != null) {
@@ -5118,6 +5208,7 @@ class _$TogglePipPlayerImpl implements TogglePipPlayer {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return togglePipPlayer();
   }
@@ -5159,6 +5250,7 @@ class _$TogglePipPlayerImpl implements TogglePipPlayer {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return togglePipPlayer?.call();
   }
@@ -5200,6 +5292,7 @@ class _$TogglePipPlayerImpl implements TogglePipPlayer {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (togglePipPlayer != null) {
@@ -5255,6 +5348,7 @@ class _$TogglePipPlayerImpl implements TogglePipPlayer {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return togglePipPlayer(this);
   }
@@ -5300,6 +5394,7 @@ class _$TogglePipPlayerImpl implements TogglePipPlayer {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return togglePipPlayer?.call(this);
   }
@@ -5345,6 +5440,7 @@ class _$TogglePipPlayerImpl implements TogglePipPlayer {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (togglePipPlayer != null) {
@@ -5463,6 +5559,7 @@ class _$SetSearchFilterImpl implements SetSearchFilter {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return setSearchFilter(filter);
   }
@@ -5504,6 +5601,7 @@ class _$SetSearchFilterImpl implements SetSearchFilter {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return setSearchFilter?.call(filter);
   }
@@ -5545,6 +5643,7 @@ class _$SetSearchFilterImpl implements SetSearchFilter {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (setSearchFilter != null) {
@@ -5600,6 +5699,7 @@ class _$SetSearchFilterImpl implements SetSearchFilter {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return setSearchFilter(this);
   }
@@ -5645,6 +5745,7 @@ class _$SetSearchFilterImpl implements SetSearchFilter {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return setSearchFilter?.call(this);
   }
@@ -5690,6 +5791,7 @@ class _$SetSearchFilterImpl implements SetSearchFilter {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (setSearchFilter != null) {
@@ -5817,6 +5919,7 @@ class _$SetVideoFitModeImpl implements SetVideoFitMode {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return setVideoFitMode(fitMode);
   }
@@ -5858,6 +5961,7 @@ class _$SetVideoFitModeImpl implements SetVideoFitMode {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return setVideoFitMode?.call(fitMode);
   }
@@ -5899,6 +6003,7 @@ class _$SetVideoFitModeImpl implements SetVideoFitMode {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (setVideoFitMode != null) {
@@ -5954,6 +6059,7 @@ class _$SetVideoFitModeImpl implements SetVideoFitMode {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return setVideoFitMode(this);
   }
@@ -5999,6 +6105,7 @@ class _$SetVideoFitModeImpl implements SetVideoFitMode {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return setVideoFitMode?.call(this);
   }
@@ -6044,6 +6151,7 @@ class _$SetVideoFitModeImpl implements SetVideoFitMode {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (setVideoFitMode != null) {
@@ -6171,6 +6279,7 @@ class _$SetSkipIntervalImpl implements SetSkipInterval {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return setSkipInterval(seconds);
   }
@@ -6212,6 +6321,7 @@ class _$SetSkipIntervalImpl implements SetSkipInterval {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return setSkipInterval?.call(seconds);
   }
@@ -6253,6 +6363,7 @@ class _$SetSkipIntervalImpl implements SetSkipInterval {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (setSkipInterval != null) {
@@ -6308,6 +6419,7 @@ class _$SetSkipIntervalImpl implements SetSkipInterval {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return setSkipInterval(this);
   }
@@ -6353,6 +6465,7 @@ class _$SetSkipIntervalImpl implements SetSkipInterval {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return setSkipInterval?.call(this);
   }
@@ -6398,6 +6511,7 @@ class _$SetSkipIntervalImpl implements SetSkipInterval {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (setSkipInterval != null) {
@@ -6496,6 +6610,7 @@ class _$ToggleSponsorBlockImpl implements ToggleSponsorBlock {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return toggleSponsorBlock();
   }
@@ -6537,6 +6652,7 @@ class _$ToggleSponsorBlockImpl implements ToggleSponsorBlock {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return toggleSponsorBlock?.call();
   }
@@ -6578,6 +6694,7 @@ class _$ToggleSponsorBlockImpl implements ToggleSponsorBlock {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (toggleSponsorBlock != null) {
@@ -6633,6 +6750,7 @@ class _$ToggleSponsorBlockImpl implements ToggleSponsorBlock {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return toggleSponsorBlock(this);
   }
@@ -6678,6 +6796,7 @@ class _$ToggleSponsorBlockImpl implements ToggleSponsorBlock {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return toggleSponsorBlock?.call(this);
   }
@@ -6723,6 +6842,7 @@ class _$ToggleSponsorBlockImpl implements ToggleSponsorBlock {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (toggleSponsorBlock != null) {
@@ -6851,6 +6971,7 @@ class _$SetSponsorBlockCategoriesImpl implements SetSponsorBlockCategories {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return setSponsorBlockCategories(categories);
   }
@@ -6892,6 +7013,7 @@ class _$SetSponsorBlockCategoriesImpl implements SetSponsorBlockCategories {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return setSponsorBlockCategories?.call(categories);
   }
@@ -6933,6 +7055,7 @@ class _$SetSponsorBlockCategoriesImpl implements SetSponsorBlockCategories {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (setSponsorBlockCategories != null) {
@@ -6988,6 +7111,7 @@ class _$SetSponsorBlockCategoriesImpl implements SetSponsorBlockCategories {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return setSponsorBlockCategories(this);
   }
@@ -7033,6 +7157,7 @@ class _$SetSponsorBlockCategoriesImpl implements SetSponsorBlockCategories {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return setSponsorBlockCategories?.call(this);
   }
@@ -7078,6 +7203,7 @@ class _$SetSponsorBlockCategoriesImpl implements SetSponsorBlockCategories {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (setSponsorBlockCategories != null) {
@@ -7180,6 +7306,7 @@ class _$ToggleOpenLinksInBrowserImpl implements ToggleOpenLinksInBrowser {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return toggleOpenLinksInBrowser();
   }
@@ -7221,6 +7348,7 @@ class _$ToggleOpenLinksInBrowserImpl implements ToggleOpenLinksInBrowser {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return toggleOpenLinksInBrowser?.call();
   }
@@ -7262,6 +7390,7 @@ class _$ToggleOpenLinksInBrowserImpl implements ToggleOpenLinksInBrowser {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (toggleOpenLinksInBrowser != null) {
@@ -7317,6 +7446,7 @@ class _$ToggleOpenLinksInBrowserImpl implements ToggleOpenLinksInBrowser {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return toggleOpenLinksInBrowser(this);
   }
@@ -7362,6 +7492,7 @@ class _$ToggleOpenLinksInBrowserImpl implements ToggleOpenLinksInBrowser {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return toggleOpenLinksInBrowser?.call(this);
   }
@@ -7407,6 +7538,7 @@ class _$ToggleOpenLinksInBrowserImpl implements ToggleOpenLinksInBrowser {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (toggleOpenLinksInBrowser != null) {
@@ -7525,6 +7657,7 @@ class _$SetHomeFeedModeImpl implements SetHomeFeedMode {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return setHomeFeedMode(mode);
   }
@@ -7566,6 +7699,7 @@ class _$SetHomeFeedModeImpl implements SetHomeFeedMode {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return setHomeFeedMode?.call(mode);
   }
@@ -7607,6 +7741,7 @@ class _$SetHomeFeedModeImpl implements SetHomeFeedMode {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (setHomeFeedMode != null) {
@@ -7662,6 +7797,7 @@ class _$SetHomeFeedModeImpl implements SetHomeFeedMode {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return setHomeFeedMode(this);
   }
@@ -7707,6 +7843,7 @@ class _$SetHomeFeedModeImpl implements SetHomeFeedMode {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return setHomeFeedMode?.call(this);
   }
@@ -7752,6 +7889,7 @@ class _$SetHomeFeedModeImpl implements SetHomeFeedMode {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (setHomeFeedMode != null) {
@@ -7850,6 +7988,7 @@ class _$ToggleAudioFocusImpl implements ToggleAudioFocus {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return toggleAudioFocus();
   }
@@ -7891,6 +8030,7 @@ class _$ToggleAudioFocusImpl implements ToggleAudioFocus {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return toggleAudioFocus?.call();
   }
@@ -7932,6 +8072,7 @@ class _$ToggleAudioFocusImpl implements ToggleAudioFocus {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (toggleAudioFocus != null) {
@@ -7987,6 +8128,7 @@ class _$ToggleAudioFocusImpl implements ToggleAudioFocus {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return toggleAudioFocus(this);
   }
@@ -8032,6 +8174,7 @@ class _$ToggleAudioFocusImpl implements ToggleAudioFocus {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return toggleAudioFocus?.call(this);
   }
@@ -8077,6 +8220,7 @@ class _$ToggleAudioFocusImpl implements ToggleAudioFocus {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (toggleAudioFocus != null) {
@@ -8195,6 +8339,7 @@ class _$AddProfileImpl implements AddProfile {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return addProfile(profileName);
   }
@@ -8236,6 +8381,7 @@ class _$AddProfileImpl implements AddProfile {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return addProfile?.call(profileName);
   }
@@ -8277,6 +8423,7 @@ class _$AddProfileImpl implements AddProfile {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (addProfile != null) {
@@ -8332,6 +8479,7 @@ class _$AddProfileImpl implements AddProfile {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return addProfile(this);
   }
@@ -8377,6 +8525,7 @@ class _$AddProfileImpl implements AddProfile {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return addProfile?.call(this);
   }
@@ -8422,6 +8571,7 @@ class _$AddProfileImpl implements AddProfile {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (addProfile != null) {
@@ -8548,6 +8698,7 @@ class _$DeleteProfileImpl implements DeleteProfile {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return deleteProfile(profileName);
   }
@@ -8589,6 +8740,7 @@ class _$DeleteProfileImpl implements DeleteProfile {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return deleteProfile?.call(profileName);
   }
@@ -8630,6 +8782,7 @@ class _$DeleteProfileImpl implements DeleteProfile {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (deleteProfile != null) {
@@ -8685,6 +8838,7 @@ class _$DeleteProfileImpl implements DeleteProfile {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return deleteProfile(this);
   }
@@ -8730,6 +8884,7 @@ class _$DeleteProfileImpl implements DeleteProfile {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return deleteProfile?.call(this);
   }
@@ -8775,6 +8930,7 @@ class _$DeleteProfileImpl implements DeleteProfile {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (deleteProfile != null) {
@@ -8902,6 +9058,7 @@ class _$SwitchProfileImpl implements SwitchProfile {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return switchProfile(profileName);
   }
@@ -8943,6 +9100,7 @@ class _$SwitchProfileImpl implements SwitchProfile {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return switchProfile?.call(profileName);
   }
@@ -8984,6 +9142,7 @@ class _$SwitchProfileImpl implements SwitchProfile {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (switchProfile != null) {
@@ -9039,6 +9198,7 @@ class _$SwitchProfileImpl implements SwitchProfile {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return switchProfile(this);
   }
@@ -9084,6 +9244,7 @@ class _$SwitchProfileImpl implements SwitchProfile {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return switchProfile?.call(this);
   }
@@ -9129,6 +9290,7 @@ class _$SwitchProfileImpl implements SwitchProfile {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (switchProfile != null) {
@@ -9263,6 +9425,7 @@ class _$RenameProfileImpl implements RenameProfile {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return renameProfile(oldName, newName);
   }
@@ -9304,6 +9467,7 @@ class _$RenameProfileImpl implements RenameProfile {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return renameProfile?.call(oldName, newName);
   }
@@ -9345,6 +9509,7 @@ class _$RenameProfileImpl implements RenameProfile {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (renameProfile != null) {
@@ -9400,6 +9565,7 @@ class _$RenameProfileImpl implements RenameProfile {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return renameProfile(this);
   }
@@ -9445,6 +9611,7 @@ class _$RenameProfileImpl implements RenameProfile {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return renameProfile?.call(this);
   }
@@ -9490,6 +9657,7 @@ class _$RenameProfileImpl implements RenameProfile {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (renameProfile != null) {
@@ -9621,6 +9789,7 @@ class _$ExportSubscriptionsImpl implements ExportSubscriptions {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return exportSubscriptions(profileName);
   }
@@ -9662,6 +9831,7 @@ class _$ExportSubscriptionsImpl implements ExportSubscriptions {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return exportSubscriptions?.call(profileName);
   }
@@ -9703,6 +9873,7 @@ class _$ExportSubscriptionsImpl implements ExportSubscriptions {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (exportSubscriptions != null) {
@@ -9758,6 +9929,7 @@ class _$ExportSubscriptionsImpl implements ExportSubscriptions {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return exportSubscriptions(this);
   }
@@ -9803,6 +9975,7 @@ class _$ExportSubscriptionsImpl implements ExportSubscriptions {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return exportSubscriptions?.call(this);
   }
@@ -9848,6 +10021,7 @@ class _$ExportSubscriptionsImpl implements ExportSubscriptions {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (exportSubscriptions != null) {
@@ -9987,6 +10161,7 @@ class _$ImportSubscriptionsImpl implements ImportSubscriptions {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return importSubscriptions(filePath, profileName);
   }
@@ -10028,6 +10203,7 @@ class _$ImportSubscriptionsImpl implements ImportSubscriptions {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return importSubscriptions?.call(filePath, profileName);
   }
@@ -10069,6 +10245,7 @@ class _$ImportSubscriptionsImpl implements ImportSubscriptions {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (importSubscriptions != null) {
@@ -10124,6 +10301,7 @@ class _$ImportSubscriptionsImpl implements ImportSubscriptions {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return importSubscriptions(this);
   }
@@ -10169,6 +10347,7 @@ class _$ImportSubscriptionsImpl implements ImportSubscriptions {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return importSubscriptions?.call(this);
   }
@@ -10214,6 +10393,7 @@ class _$ImportSubscriptionsImpl implements ImportSubscriptions {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (importSubscriptions != null) {
@@ -10343,6 +10523,7 @@ class _$SetSubtitleSizeImpl implements SetSubtitleSize {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return setSubtitleSize(size);
   }
@@ -10384,6 +10565,7 @@ class _$SetSubtitleSizeImpl implements SetSubtitleSize {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return setSubtitleSize?.call(size);
   }
@@ -10425,6 +10607,7 @@ class _$SetSubtitleSizeImpl implements SetSubtitleSize {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (setSubtitleSize != null) {
@@ -10480,6 +10663,7 @@ class _$SetSubtitleSizeImpl implements SetSubtitleSize {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return setSubtitleSize(this);
   }
@@ -10525,6 +10709,7 @@ class _$SetSubtitleSizeImpl implements SetSubtitleSize {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return setSubtitleSize?.call(this);
   }
@@ -10570,6 +10755,7 @@ class _$SetSubtitleSizeImpl implements SetSubtitleSize {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (setSubtitleSize != null) {
@@ -10671,6 +10857,7 @@ class _$ToggleSearchHistoryEnabledImpl implements ToggleSearchHistoryEnabled {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return toggleSearchHistoryEnabled();
   }
@@ -10712,6 +10899,7 @@ class _$ToggleSearchHistoryEnabledImpl implements ToggleSearchHistoryEnabled {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return toggleSearchHistoryEnabled?.call();
   }
@@ -10753,6 +10941,7 @@ class _$ToggleSearchHistoryEnabledImpl implements ToggleSearchHistoryEnabled {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (toggleSearchHistoryEnabled != null) {
@@ -10808,6 +10997,7 @@ class _$ToggleSearchHistoryEnabledImpl implements ToggleSearchHistoryEnabled {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return toggleSearchHistoryEnabled(this);
   }
@@ -10853,6 +11043,7 @@ class _$ToggleSearchHistoryEnabledImpl implements ToggleSearchHistoryEnabled {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return toggleSearchHistoryEnabled?.call(this);
   }
@@ -10898,6 +11089,7 @@ class _$ToggleSearchHistoryEnabledImpl implements ToggleSearchHistoryEnabled {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (toggleSearchHistoryEnabled != null) {
@@ -10993,6 +11185,7 @@ class _$ToggleSearchHistoryVisibilityImpl
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return toggleSearchHistoryVisibility();
   }
@@ -11034,6 +11227,7 @@ class _$ToggleSearchHistoryVisibilityImpl
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return toggleSearchHistoryVisibility?.call();
   }
@@ -11075,6 +11269,7 @@ class _$ToggleSearchHistoryVisibilityImpl
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (toggleSearchHistoryVisibility != null) {
@@ -11130,6 +11325,7 @@ class _$ToggleSearchHistoryVisibilityImpl
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return toggleSearchHistoryVisibility(this);
   }
@@ -11175,6 +11371,7 @@ class _$ToggleSearchHistoryVisibilityImpl
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return toggleSearchHistoryVisibility?.call(this);
   }
@@ -11220,6 +11417,7 @@ class _$ToggleSearchHistoryVisibilityImpl
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (toggleSearchHistoryVisibility != null) {
@@ -11341,6 +11539,7 @@ class _$SetLastExportedFilePathImpl implements SetLastExportedFilePath {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return setLastExportedFilePath(filePath);
   }
@@ -11382,6 +11581,7 @@ class _$SetLastExportedFilePathImpl implements SetLastExportedFilePath {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return setLastExportedFilePath?.call(filePath);
   }
@@ -11423,6 +11623,7 @@ class _$SetLastExportedFilePathImpl implements SetLastExportedFilePath {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (setLastExportedFilePath != null) {
@@ -11478,6 +11679,7 @@ class _$SetLastExportedFilePathImpl implements SetLastExportedFilePath {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return setLastExportedFilePath(this);
   }
@@ -11523,6 +11725,7 @@ class _$SetLastExportedFilePathImpl implements SetLastExportedFilePath {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return setLastExportedFilePath?.call(this);
   }
@@ -11568,6 +11771,7 @@ class _$SetLastExportedFilePathImpl implements SetLastExportedFilePath {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (setLastExportedFilePath != null) {
@@ -11667,6 +11871,7 @@ class _$ToggleAutoPipImpl implements ToggleAutoPip {
     required TResult Function() toggleSearchHistoryVisibility,
     required TResult Function(String filePath) setLastExportedFilePath,
     required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
   }) {
     return toggleAutoPip();
   }
@@ -11708,6 +11913,7 @@ class _$ToggleAutoPipImpl implements ToggleAutoPip {
     TResult? Function()? toggleSearchHistoryVisibility,
     TResult? Function(String filePath)? setLastExportedFilePath,
     TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
   }) {
     return toggleAutoPip?.call();
   }
@@ -11749,6 +11955,7 @@ class _$ToggleAutoPipImpl implements ToggleAutoPip {
     TResult Function()? toggleSearchHistoryVisibility,
     TResult Function(String filePath)? setLastExportedFilePath,
     TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (toggleAutoPip != null) {
@@ -11804,6 +12011,7 @@ class _$ToggleAutoPipImpl implements ToggleAutoPip {
     required TResult Function(SetLastExportedFilePath value)
         setLastExportedFilePath,
     required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
   }) {
     return toggleAutoPip(this);
   }
@@ -11849,6 +12057,7 @@ class _$ToggleAutoPipImpl implements ToggleAutoPip {
         toggleSearchHistoryVisibility,
     TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
   }) {
     return toggleAutoPip?.call(this);
   }
@@ -11894,6 +12103,7 @@ class _$ToggleAutoPipImpl implements ToggleAutoPip {
         toggleSearchHistoryVisibility,
     TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
     TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
     required TResult orElse(),
   }) {
     if (toggleAutoPip != null) {
@@ -11905,6 +12115,329 @@ class _$ToggleAutoPipImpl implements ToggleAutoPip {
 
 abstract class ToggleAutoPip implements SettingsEvent {
   factory ToggleAutoPip() = _$ToggleAutoPipImpl;
+}
+
+/// @nodoc
+abstract class _$$ToggleAutoplayImplCopyWith<$Res> {
+  factory _$$ToggleAutoplayImplCopyWith(
+          _$ToggleAutoplayImpl value, $Res Function(_$ToggleAutoplayImpl) then) =
+      __$$ToggleAutoplayImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$ToggleAutoplayImplCopyWithImpl<$Res>
+    extends _$SettingsEventCopyWithImpl<$Res, _$ToggleAutoplayImpl>
+    implements _$$ToggleAutoplayImplCopyWith<$Res> {
+  __$$ToggleAutoplayImplCopyWithImpl(
+      _$ToggleAutoplayImpl _value, $Res Function(_$ToggleAutoplayImpl) _then)
+      : super(_value, _then);
+
+  /// Create a copy of SettingsEvent
+  /// with the given fields replaced by the non-null parameter values.
+}
+
+/// @nodoc
+
+class _$ToggleAutoplayImpl implements ToggleAutoplay {
+  _$ToggleAutoplayImpl();
+
+  @override
+  String toString() {
+    return 'SettingsEvent.toggleAutoplay()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$ToggleAutoplayImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() initializeSettings,
+    required TResult Function(String? language) getDefaultLanguage,
+    required TResult Function(String? quality) getDefaultQuality,
+    required TResult Function(String? region) getDefaultRegion,
+    required TResult Function(String themeMode) changeTheme,
+    required TResult Function() toggleHistoryVisibility,
+    required TResult Function() toggleDislikeVisibility,
+    required TResult Function() toggleHlsPlayer,
+    required TResult Function() toggleCommentVisibility,
+    required TResult Function() toggleRelatedVideoVisibility,
+    required TResult Function(bool forceRefresh) fetchPipedInstances,
+    required TResult Function(bool forceRefresh) fetchInvidiousInstances,
+    required TResult Function(String instanceApi) setInstance,
+    required TResult Function(YouTubeServices service) setYTService,
+    required TResult Function() togglePipPlayer,
+    required TResult Function(String filter) setSearchFilter,
+    required TResult Function(String fitMode) setVideoFitMode,
+    required TResult Function(int seconds) setSkipInterval,
+    required TResult Function() toggleSponsorBlock,
+    required TResult Function(List<String> categories)
+        setSponsorBlockCategories,
+    required TResult Function() toggleOpenLinksInBrowser,
+    required TResult Function(String mode) setHomeFeedMode,
+    required TResult Function() toggleAudioFocus,
+    required TResult Function(String profileName) addProfile,
+    required TResult Function(String profileName) deleteProfile,
+    required TResult Function(String profileName) switchProfile,
+    required TResult Function(String oldName, String newName) renameProfile,
+    required TResult Function(String profileName) exportSubscriptions,
+    required TResult Function(String filePath, String profileName)
+        importSubscriptions,
+    required TResult Function(double size) setSubtitleSize,
+    required TResult Function() toggleSearchHistoryEnabled,
+    required TResult Function() toggleSearchHistoryVisibility,
+    required TResult Function(String filePath) setLastExportedFilePath,
+    required TResult Function() toggleAutoPip,
+    required TResult Function() toggleAutoplay,
+  }) {
+    return toggleAutoplay();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? initializeSettings,
+    TResult? Function(String? language)? getDefaultLanguage,
+    TResult? Function(String? quality)? getDefaultQuality,
+    TResult? Function(String? region)? getDefaultRegion,
+    TResult? Function(String themeMode)? changeTheme,
+    TResult? Function()? toggleHistoryVisibility,
+    TResult? Function()? toggleDislikeVisibility,
+    TResult? Function()? toggleHlsPlayer,
+    TResult? Function()? toggleCommentVisibility,
+    TResult? Function()? toggleRelatedVideoVisibility,
+    TResult? Function(bool forceRefresh)? fetchPipedInstances,
+    TResult? Function(bool forceRefresh)? fetchInvidiousInstances,
+    TResult? Function(String instanceApi)? setInstance,
+    TResult? Function(YouTubeServices service)? setYTService,
+    TResult? Function()? togglePipPlayer,
+    TResult? Function(String filter)? setSearchFilter,
+    TResult? Function(String fitMode)? setVideoFitMode,
+    TResult? Function(int seconds)? setSkipInterval,
+    TResult? Function()? toggleSponsorBlock,
+    TResult? Function(List<String> categories)? setSponsorBlockCategories,
+    TResult? Function()? toggleOpenLinksInBrowser,
+    TResult? Function(String mode)? setHomeFeedMode,
+    TResult? Function()? toggleAudioFocus,
+    TResult? Function(String profileName)? addProfile,
+    TResult? Function(String profileName)? deleteProfile,
+    TResult? Function(String profileName)? switchProfile,
+    TResult? Function(String oldName, String newName)? renameProfile,
+    TResult? Function(String profileName)? exportSubscriptions,
+    TResult? Function(String filePath, String profileName)? importSubscriptions,
+    TResult? Function(double size)? setSubtitleSize,
+    TResult? Function()? toggleSearchHistoryEnabled,
+    TResult? Function()? toggleSearchHistoryVisibility,
+    TResult? Function(String filePath)? setLastExportedFilePath,
+    TResult? Function()? toggleAutoPip,
+    TResult? Function()? toggleAutoplay,
+  }) {
+    return toggleAutoplay?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? initializeSettings,
+    TResult Function(String? language)? getDefaultLanguage,
+    TResult Function(String? quality)? getDefaultQuality,
+    TResult Function(String? region)? getDefaultRegion,
+    TResult Function(String themeMode)? changeTheme,
+    TResult Function()? toggleHistoryVisibility,
+    TResult Function()? toggleDislikeVisibility,
+    TResult Function()? toggleHlsPlayer,
+    TResult Function()? toggleCommentVisibility,
+    TResult Function()? toggleRelatedVideoVisibility,
+    TResult Function(bool forceRefresh)? fetchPipedInstances,
+    TResult Function(bool forceRefresh)? fetchInvidiousInstances,
+    TResult Function(String instanceApi)? setInstance,
+    TResult Function(YouTubeServices service)? setYTService,
+    TResult Function()? togglePipPlayer,
+    TResult Function(String filter)? setSearchFilter,
+    TResult Function(String fitMode)? setVideoFitMode,
+    TResult Function(int seconds)? setSkipInterval,
+    TResult Function()? toggleSponsorBlock,
+    TResult Function(List<String> categories)? setSponsorBlockCategories,
+    TResult Function()? toggleOpenLinksInBrowser,
+    TResult Function(String mode)? setHomeFeedMode,
+    TResult Function()? toggleAudioFocus,
+    TResult Function(String profileName)? addProfile,
+    TResult Function(String profileName)? deleteProfile,
+    TResult Function(String profileName)? switchProfile,
+    TResult Function(String oldName, String newName)? renameProfile,
+    TResult Function(String profileName)? exportSubscriptions,
+    TResult Function(String filePath, String profileName)? importSubscriptions,
+    TResult Function(double size)? setSubtitleSize,
+    TResult Function()? toggleSearchHistoryEnabled,
+    TResult Function()? toggleSearchHistoryVisibility,
+    TResult Function(String filePath)? setLastExportedFilePath,
+    TResult Function()? toggleAutoPip,
+    TResult Function()? toggleAutoplay,
+    required TResult orElse(),
+  }) {
+    if (toggleAutoplay != null) {
+      return toggleAutoplay();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(InitializeSettings value) initializeSettings,
+    required TResult Function(GetDefaultLanguage value) getDefaultLanguage,
+    required TResult Function(GetDefaultQuality value) getDefaultQuality,
+    required TResult Function(GetDefaultRegion value) getDefaultRegion,
+    required TResult Function(ChangeTheme value) changeTheme,
+    required TResult Function(ToggleHistoryVisibility value)
+        toggleHistoryVisibility,
+    required TResult Function(ToggleDislikeVisibility value)
+        toggleDislikeVisibility,
+    required TResult Function(ToggleHlsPlayer value) toggleHlsPlayer,
+    required TResult Function(ToggleCommentVisibility value)
+        toggleCommentVisibility,
+    required TResult Function(ToggleRelatedVideoVisibility value)
+        toggleRelatedVideoVisibility,
+    required TResult Function(FetchPipedInstances value) fetchPipedInstances,
+    required TResult Function(FetchInvidiousInstances value)
+        fetchInvidiousInstances,
+    required TResult Function(SetInstance value) setInstance,
+    required TResult Function(SetYTService value) setYTService,
+    required TResult Function(TogglePipPlayer value) togglePipPlayer,
+    required TResult Function(SetSearchFilter value) setSearchFilter,
+    required TResult Function(SetVideoFitMode value) setVideoFitMode,
+    required TResult Function(SetSkipInterval value) setSkipInterval,
+    required TResult Function(ToggleSponsorBlock value) toggleSponsorBlock,
+    required TResult Function(SetSponsorBlockCategories value)
+        setSponsorBlockCategories,
+    required TResult Function(ToggleOpenLinksInBrowser value)
+        toggleOpenLinksInBrowser,
+    required TResult Function(SetHomeFeedMode value) setHomeFeedMode,
+    required TResult Function(ToggleAudioFocus value) toggleAudioFocus,
+    required TResult Function(AddProfile value) addProfile,
+    required TResult Function(DeleteProfile value) deleteProfile,
+    required TResult Function(SwitchProfile value) switchProfile,
+    required TResult Function(RenameProfile value) renameProfile,
+    required TResult Function(ExportSubscriptions value) exportSubscriptions,
+    required TResult Function(ImportSubscriptions value) importSubscriptions,
+    required TResult Function(SetSubtitleSize value) setSubtitleSize,
+    required TResult Function(ToggleSearchHistoryEnabled value)
+        toggleSearchHistoryEnabled,
+    required TResult Function(ToggleSearchHistoryVisibility value)
+        toggleSearchHistoryVisibility,
+    required TResult Function(SetLastExportedFilePath value)
+        setLastExportedFilePath,
+    required TResult Function(ToggleAutoPip value) toggleAutoPip,
+    required TResult Function(ToggleAutoplay value) toggleAutoplay,
+  }) {
+    return toggleAutoplay(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(InitializeSettings value)? initializeSettings,
+    TResult? Function(GetDefaultLanguage value)? getDefaultLanguage,
+    TResult? Function(GetDefaultQuality value)? getDefaultQuality,
+    TResult? Function(GetDefaultRegion value)? getDefaultRegion,
+    TResult? Function(ChangeTheme value)? changeTheme,
+    TResult? Function(ToggleHistoryVisibility value)? toggleHistoryVisibility,
+    TResult? Function(ToggleDislikeVisibility value)? toggleDislikeVisibility,
+    TResult? Function(ToggleHlsPlayer value)? toggleHlsPlayer,
+    TResult? Function(ToggleCommentVisibility value)? toggleCommentVisibility,
+    TResult? Function(ToggleRelatedVideoVisibility value)?
+        toggleRelatedVideoVisibility,
+    TResult? Function(FetchPipedInstances value)? fetchPipedInstances,
+    TResult? Function(FetchInvidiousInstances value)? fetchInvidiousInstances,
+    TResult? Function(SetInstance value)? setInstance,
+    TResult? Function(SetYTService value)? setYTService,
+    TResult? Function(TogglePipPlayer value)? togglePipPlayer,
+    TResult? Function(SetSearchFilter value)? setSearchFilter,
+    TResult? Function(SetVideoFitMode value)? setVideoFitMode,
+    TResult? Function(SetSkipInterval value)? setSkipInterval,
+    TResult? Function(ToggleSponsorBlock value)? toggleSponsorBlock,
+    TResult? Function(SetSponsorBlockCategories value)?
+        setSponsorBlockCategories,
+    TResult? Function(ToggleOpenLinksInBrowser value)? toggleOpenLinksInBrowser,
+    TResult? Function(SetHomeFeedMode value)? setHomeFeedMode,
+    TResult? Function(ToggleAudioFocus value)? toggleAudioFocus,
+    TResult? Function(AddProfile value)? addProfile,
+    TResult? Function(DeleteProfile value)? deleteProfile,
+    TResult? Function(SwitchProfile value)? switchProfile,
+    TResult? Function(RenameProfile value)? renameProfile,
+    TResult? Function(ExportSubscriptions value)? exportSubscriptions,
+    TResult? Function(ImportSubscriptions value)? importSubscriptions,
+    TResult? Function(SetSubtitleSize value)? setSubtitleSize,
+    TResult? Function(ToggleSearchHistoryEnabled value)?
+        toggleSearchHistoryEnabled,
+    TResult? Function(ToggleSearchHistoryVisibility value)?
+        toggleSearchHistoryVisibility,
+    TResult? Function(SetLastExportedFilePath value)? setLastExportedFilePath,
+    TResult? Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult? Function(ToggleAutoplay value)? toggleAutoplay,
+  }) {
+    return toggleAutoplay?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(InitializeSettings value)? initializeSettings,
+    TResult Function(GetDefaultLanguage value)? getDefaultLanguage,
+    TResult Function(GetDefaultQuality value)? getDefaultQuality,
+    TResult Function(GetDefaultRegion value)? getDefaultRegion,
+    TResult Function(ChangeTheme value)? changeTheme,
+    TResult Function(ToggleHistoryVisibility value)? toggleHistoryVisibility,
+    TResult Function(ToggleDislikeVisibility value)? toggleDislikeVisibility,
+    TResult Function(ToggleHlsPlayer value)? toggleHlsPlayer,
+    TResult Function(ToggleCommentVisibility value)? toggleCommentVisibility,
+    TResult Function(ToggleRelatedVideoVisibility value)?
+        toggleRelatedVideoVisibility,
+    TResult Function(FetchPipedInstances value)? fetchPipedInstances,
+    TResult Function(FetchInvidiousInstances value)? fetchInvidiousInstances,
+    TResult Function(SetInstance value)? setInstance,
+    TResult Function(SetYTService value)? setYTService,
+    TResult Function(TogglePipPlayer value)? togglePipPlayer,
+    TResult Function(SetSearchFilter value)? setSearchFilter,
+    TResult Function(SetVideoFitMode value)? setVideoFitMode,
+    TResult Function(SetSkipInterval value)? setSkipInterval,
+    TResult Function(ToggleSponsorBlock value)? toggleSponsorBlock,
+    TResult Function(SetSponsorBlockCategories value)?
+        setSponsorBlockCategories,
+    TResult Function(ToggleOpenLinksInBrowser value)? toggleOpenLinksInBrowser,
+    TResult Function(SetHomeFeedMode value)? setHomeFeedMode,
+    TResult Function(ToggleAudioFocus value)? toggleAudioFocus,
+    TResult Function(AddProfile value)? addProfile,
+    TResult Function(DeleteProfile value)? deleteProfile,
+    TResult Function(SwitchProfile value)? switchProfile,
+    TResult Function(RenameProfile value)? renameProfile,
+    TResult Function(ExportSubscriptions value)? exportSubscriptions,
+    TResult Function(ImportSubscriptions value)? importSubscriptions,
+    TResult Function(SetSubtitleSize value)? setSubtitleSize,
+    TResult Function(ToggleSearchHistoryEnabled value)?
+        toggleSearchHistoryEnabled,
+    TResult Function(ToggleSearchHistoryVisibility value)?
+        toggleSearchHistoryVisibility,
+    TResult Function(SetLastExportedFilePath value)? setLastExportedFilePath,
+    TResult Function(ToggleAutoPip value)? toggleAutoPip,
+    TResult Function(ToggleAutoplay value)? toggleAutoplay,
+    required TResult orElse(),
+  }) {
+    if (toggleAutoplay != null) {
+      return toggleAutoplay(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class ToggleAutoplay implements SettingsEvent {
+  factory ToggleAutoplay() = _$ToggleAutoplayImpl;
 }
 
 /// @nodoc
@@ -11961,6 +12494,7 @@ mixin _$SettingsState {
   bool get isSearchHistoryVisible =>
       throw _privateConstructorUsedError; // Auto PiP (enter PiP when pressing home button while video is playing)
   bool get isAutoPipEnabled => throw _privateConstructorUsedError;
+  bool get isAutoplayEnabled => throw _privateConstructorUsedError;
 
   /// Create a copy of SettingsState
   /// with the given fields replaced by the non-null parameter values.
@@ -12013,7 +12547,8 @@ abstract class $SettingsStateCopyWith<$Res> {
       String? lastExportedFilePath,
       bool isSearchHistoryEnabled,
       bool isSearchHistoryVisible,
-      bool isAutoPipEnabled});
+      bool isAutoPipEnabled,
+      bool isAutoplayEnabled});
 }
 
 /// @nodoc
@@ -12069,6 +12604,7 @@ class _$SettingsStateCopyWithImpl<$Res, $Val extends SettingsState>
     Object? isSearchHistoryEnabled = null,
     Object? isSearchHistoryVisible = null,
     Object? isAutoPipEnabled = null,
+    Object? isAutoplayEnabled = null,
   }) {
     return _then(_value.copyWith(
       defaultLanguage: null == defaultLanguage
@@ -12223,6 +12759,10 @@ class _$SettingsStateCopyWithImpl<$Res, $Val extends SettingsState>
           ? _value.isAutoPipEnabled
           : isAutoPipEnabled // ignore: cast_nullable_to_non_nullable
               as bool,
+      isAutoplayEnabled: null == isAutoplayEnabled
+          ? _value.isAutoplayEnabled
+          : isAutoplayEnabled // ignore: cast_nullable_to_non_nullable
+              as bool,
     ) as $Val);
   }
 }
@@ -12273,7 +12813,8 @@ abstract class _$$InitialImplCopyWith<$Res>
       String? lastExportedFilePath,
       bool isSearchHistoryEnabled,
       bool isSearchHistoryVisible,
-      bool isAutoPipEnabled});
+      bool isAutoPipEnabled,
+      bool isAutoplayEnabled});
 }
 
 /// @nodoc
@@ -12327,6 +12868,7 @@ class __$$InitialImplCopyWithImpl<$Res>
     Object? isSearchHistoryEnabled = null,
     Object? isSearchHistoryVisible = null,
     Object? isAutoPipEnabled = null,
+    Object? isAutoplayEnabled = null,
   }) {
     return _then(_$InitialImpl(
       defaultLanguage: null == defaultLanguage
@@ -12481,6 +13023,10 @@ class __$$InitialImplCopyWithImpl<$Res>
           ? _value.isAutoPipEnabled
           : isAutoPipEnabled // ignore: cast_nullable_to_non_nullable
               as bool,
+      isAutoplayEnabled: null == isAutoplayEnabled
+          ? _value.isAutoplayEnabled
+          : isAutoplayEnabled // ignore: cast_nullable_to_non_nullable
+              as bool,
     ));
   }
 }
@@ -12526,7 +13072,8 @@ class _$InitialImpl implements _Initial {
       required this.lastExportedFilePath,
       required this.isSearchHistoryEnabled,
       required this.isSearchHistoryVisible,
-      required this.isAutoPipEnabled})
+      required this.isAutoPipEnabled,
+      required this.isAutoplayEnabled})
       : _pipedInstances = pipedInstances,
         _invidiousInstances = invidiousInstances,
         _sponsorBlockCategories = sponsorBlockCategories,
@@ -12648,10 +13195,12 @@ class _$InitialImpl implements _Initial {
 // Auto PiP (enter PiP when pressing home button while video is playing)
   @override
   final bool isAutoPipEnabled;
+  @override
+  final bool isAutoplayEnabled;
 
   @override
   String toString() {
-    return 'SettingsState(defaultLanguage: $defaultLanguage, defaultQuality: $defaultQuality, defaultRegion: $defaultRegion, themeMode: $themeMode, version: $version, isHistoryVisible: $isHistoryVisible, isDislikeVisible: $isDislikeVisible, isHlsPlayer: $isHlsPlayer, isHideComments: $isHideComments, isHideRelated: $isHideRelated, pipedInstances: $pipedInstances, pipedInstanceStatus: $pipedInstanceStatus, instance: $instance, invidiousInstances: $invidiousInstances, invidiousInstanceStatus: $invidiousInstanceStatus, ytService: $ytService, initialized: $initialized, settingsStatus: $settingsStatus, isPipDisabled: $isPipDisabled, connectingToInstance: $connectingToInstance, isTestingConnection: $isTestingConnection, userInstanceFailed: $userInstanceFailed, failedInstanceName: $failedInstanceName, searchFilter: $searchFilter, videoFitMode: $videoFitMode, skipInterval: $skipInterval, isSponsorBlockEnabled: $isSponsorBlockEnabled, sponsorBlockCategories: $sponsorBlockCategories, openLinksInBrowser: $openLinksInBrowser, homeFeedMode: $homeFeedMode, isAudioFocusEnabled: $isAudioFocusEnabled, currentProfile: $currentProfile, profiles: $profiles, subtitleSize: $subtitleSize, lastExportedFilePath: $lastExportedFilePath, isSearchHistoryEnabled: $isSearchHistoryEnabled, isSearchHistoryVisible: $isSearchHistoryVisible, isAutoPipEnabled: $isAutoPipEnabled)';
+    return 'SettingsState(defaultLanguage: $defaultLanguage, defaultQuality: $defaultQuality, defaultRegion: $defaultRegion, themeMode: $themeMode, version: $version, isHistoryVisible: $isHistoryVisible, isDislikeVisible: $isDislikeVisible, isHlsPlayer: $isHlsPlayer, isHideComments: $isHideComments, isHideRelated: $isHideRelated, pipedInstances: $pipedInstances, pipedInstanceStatus: $pipedInstanceStatus, instance: $instance, invidiousInstances: $invidiousInstances, invidiousInstanceStatus: $invidiousInstanceStatus, ytService: $ytService, initialized: $initialized, settingsStatus: $settingsStatus, isPipDisabled: $isPipDisabled, connectingToInstance: $connectingToInstance, isTestingConnection: $isTestingConnection, userInstanceFailed: $userInstanceFailed, failedInstanceName: $failedInstanceName, searchFilter: $searchFilter, videoFitMode: $videoFitMode, skipInterval: $skipInterval, isSponsorBlockEnabled: $isSponsorBlockEnabled, sponsorBlockCategories: $sponsorBlockCategories, openLinksInBrowser: $openLinksInBrowser, homeFeedMode: $homeFeedMode, isAudioFocusEnabled: $isAudioFocusEnabled, currentProfile: $currentProfile, profiles: $profiles, subtitleSize: $subtitleSize, lastExportedFilePath: $lastExportedFilePath, isSearchHistoryEnabled: $isSearchHistoryEnabled, isSearchHistoryVisible: $isSearchHistoryVisible, isAutoPipEnabled: $isAutoPipEnabled, isAutoplayEnabled: $isAutoplayEnabled)';
   }
 
   @override
@@ -12732,7 +13281,9 @@ class _$InitialImpl implements _Initial {
             (identical(other.isSearchHistoryVisible, isSearchHistoryVisible) ||
                 other.isSearchHistoryVisible == isSearchHistoryVisible) &&
             (identical(other.isAutoPipEnabled, isAutoPipEnabled) ||
-                other.isAutoPipEnabled == isAutoPipEnabled));
+                other.isAutoPipEnabled == isAutoPipEnabled) &&
+            (identical(other.isAutoplayEnabled, isAutoplayEnabled) ||
+                other.isAutoplayEnabled == isAutoplayEnabled));
   }
 
   @override
@@ -12775,7 +13326,8 @@ class _$InitialImpl implements _Initial {
         lastExportedFilePath,
         isSearchHistoryEnabled,
         isSearchHistoryVisible,
-        isAutoPipEnabled
+        isAutoPipEnabled,
+        isAutoplayEnabled
       ]);
 
   /// Create a copy of SettingsState
@@ -12826,7 +13378,8 @@ abstract class _Initial implements SettingsState {
       required final String? lastExportedFilePath,
       required final bool isSearchHistoryEnabled,
       required final bool isSearchHistoryVisible,
-      required final bool isAutoPipEnabled}) = _$InitialImpl;
+      required final bool isAutoPipEnabled,
+      required final bool isAutoplayEnabled}) = _$InitialImpl;
 
   @override
   String get defaultLanguage;
@@ -12907,6 +13460,8 @@ abstract class _Initial implements SettingsState {
       get isSearchHistoryVisible; // Auto PiP (enter PiP when pressing home button while video is playing)
   @override
   bool get isAutoPipEnabled;
+  @override
+  bool get isAutoplayEnabled;
 
   /// Create a copy of SettingsState
   /// with the given fields replaced by the non-null parameter values.

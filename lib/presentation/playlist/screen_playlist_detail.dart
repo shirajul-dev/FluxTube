@@ -4,6 +4,7 @@ import 'package:fluxtube/domain/playlist/models/local_playlist.dart';
 import 'package:fluxtube/domain/watch/models/basic_info.dart';
 import 'package:fluxtube/infrastructure/playlist/local_playlist_service.dart';
 import 'package:fluxtube/widgets/thumbnail_image.dart';
+import 'package:fluxtube/widgets/video_options_sheet.dart';
 import 'package:fluxtube/generated/l10n.dart';
 import 'package:go_router/go_router.dart';
 
@@ -185,14 +186,16 @@ class _ScreenPlaylistDetailState extends State<ScreenPlaylistDetail> {
                   ],
                 ),
               ),
-              IconButton(
-                icon: const Icon(Icons.close, size: 18),
-                padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(),
-                color: Colors.white30,
-                onPressed: () {
-                  _service.removeVideo(playlist.id, item.id);
-                },
+              VideoOptionsButton(
+                video: VideoMenuData(
+                  videoId: item.id,
+                  channelId: item.channelId ?? '',
+                  title: item.title,
+                  thumbnailUrl: item.thumbnailUrl,
+                  channelName: item.channelName,
+                ),
+                onRemove: () => _service.removeVideo(playlist.id, item.id),
+                removeLabel: S.of(context).delete,
               ),
             ],
           ),

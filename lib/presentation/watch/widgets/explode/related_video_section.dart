@@ -10,6 +10,7 @@ import 'package:fluxtube/core/operations/math_operations.dart';
 import 'package:fluxtube/domain/watch/models/basic_info.dart';
 import 'package:fluxtube/domain/watch/models/explode/explode_watch.dart';
 import 'package:fluxtube/generated/l10n.dart';
+import 'package:fluxtube/widgets/video_options_sheet.dart';
 import 'package:go_router/go_router.dart';
 
 class ExplodeRelatedVideoSection extends StatelessWidget {
@@ -130,10 +131,20 @@ class _RelatedVideoCard extends StatelessWidget {
 
     if (videoId.isEmpty) return const SizedBox.shrink();
 
+    final menuData = VideoMenuData(
+      videoId: videoId,
+      channelId: channelId,
+      title: video.title,
+      thumbnailUrl: video.thumbnailUrl,
+      channelName: video.author,
+      duration: video.duration.inSeconds,
+    );
+
     return AnimatedListItem(
       index: index,
       child: ScaleTap(
         onTap: () => _navigateToVideo(context, videoId, channelId),
+        onLongPress: () => showVideoOptionsSheet(context, video: menuData),
         scaleDown: 0.98,
         child: Container(
           margin: const EdgeInsets.only(
@@ -169,16 +180,28 @@ class _RelatedVideoCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Title
-                    Text(
-                      video.title,
-                      style: theme.textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        height: 1.3,
-                        letterSpacing: -0.2,
-                      ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+                    // Title + 3-dot action menu
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            video.title,
+                            style: theme.textTheme.titleSmall?.copyWith(
+                              fontWeight: FontWeight.w600,
+                              height: 1.3,
+                              letterSpacing: -0.2,
+                            ),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        VideoOptionsButton(
+                          video: menuData,
+                          padding: const EdgeInsets.all(4),
+                        ),
+                      ],
                     ),
 
                     const SizedBox(height: 12),

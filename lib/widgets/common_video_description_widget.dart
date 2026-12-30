@@ -15,11 +15,13 @@ class CaptionRowWidget extends StatelessWidget {
     this.icon,
     required this.caption,
     this.onTap,
+    this.trailing,
   });
 
   final String caption;
   final IconData? icon;
   final VoidCallback? onTap;
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +37,9 @@ class CaptionRowWidget extends StatelessWidget {
             overflow: TextOverflow.visible,
           ),
         ),
-        if (icon != null)
+        if (trailing != null)
+          trailing!
+        else if (icon != null)
           IconButton(
             icon: Icon(icon, color: theme.colorScheme.onSurfaceVariant),
             onPressed: onTap,

@@ -10,6 +10,7 @@ import 'package:fluxtube/domain/watch/models/basic_info.dart';
 import 'package:fluxtube/generated/l10n.dart';
 import 'package:fluxtube/presentation/home/widgets/home_hero_card.dart';
 import 'package:fluxtube/widgets/home_video_info_card_widget.dart';
+import 'package:fluxtube/widgets/video_options_sheet.dart';
 import 'package:go_router/go_router.dart';
 
 class FeedVideoSection extends StatefulWidget {
@@ -92,6 +93,19 @@ class _FeedVideoSectionState extends State<FeedVideoSection> {
               isLive: isLive,
               durationLabel: isLive ? null : formatDuration(hero.duration),
               onTap: () => _openVideo(context, videoId, channelId, hero),
+              menuData: VideoMenuData(
+                videoId: videoId,
+                channelId: channelId,
+                title: hero.title,
+                thumbnailUrl: hero.thumbnail,
+                channelName: hero.uploaderName,
+                channelThumbnailUrl: hero.uploaderAvatar,
+                uploaderVerified: hero.uploaderVerified,
+                duration: hero.duration,
+                views: hero.views,
+                uploadedDate: hero.uploadedDate,
+                isLive: isLive,
+              ),
             ),
           );
         }

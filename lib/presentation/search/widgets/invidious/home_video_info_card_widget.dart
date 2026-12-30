@@ -4,6 +4,7 @@ import 'package:fluxtube/core/constants.dart';
 import 'package:fluxtube/core/operations/math_operations.dart';
 import 'package:fluxtube/domain/search/models/invidious/invidious_search_resp.dart';
 import 'package:fluxtube/generated/l10n.dart';
+import 'package:fluxtube/widgets/video_options_sheet.dart';
 import 'package:fluxtube/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 
@@ -31,6 +32,26 @@ class InvidiousSearchVideoInfoCardWidget extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final String duration =
         formatDuration(isLive ? -1 : cardInfo?.lengthSeconds);
+    final videoId = cardInfo?.videoId ?? '';
+    final menuData = videoId.isEmpty
+        ? null
+        : VideoMenuData(
+            videoId: videoId,
+            channelId: channelId,
+            title: cardInfo?.title,
+            thumbnailUrl: cardInfo?.videoThumbnails?.isNotEmpty == true
+                ? cardInfo!.videoThumbnails!.first.url
+                : null,
+            channelName: cardInfo?.author,
+            channelThumbnailUrl: cardInfo?.authorThumbnails?.isNotEmpty == true
+                ? cardInfo!.authorThumbnails!.last.url
+                : null,
+            uploaderVerified: cardInfo?.authorVerified,
+            duration: cardInfo?.lengthSeconds,
+            views: cardInfo?.viewCount,
+            uploadedDate: cardInfo?.publishedText,
+            isLive: isLive,
+          );
     return Padding(
       padding: const EdgeInsets.only(top: 5, left: 20, right: 20, bottom: 10),
       child: Column(
@@ -61,9 +82,15 @@ class InvidiousSearchVideoInfoCardWidget extends StatelessWidget {
             padding: const EdgeInsets.only(right: 12, left: 12),
             child: Column(
               children: [
-                // * caption row
+                // * caption row + 3-dot action menu
                 CaptionRowWidget(
                   caption: cardInfo?.title ?? locals.noVideoTitle,
+                  trailing: menuData == null
+                      ? null
+                      : VideoOptionsButton(
+                          video: menuData,
+                          hideGoToChannel: !subscribeRowVisible,
+                        ),
                 ),
 
                 kHeightBox5,

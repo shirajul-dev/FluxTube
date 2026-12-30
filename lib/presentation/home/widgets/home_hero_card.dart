@@ -4,6 +4,7 @@ import 'package:fluxtube/core/constants.dart';
 import 'package:fluxtube/core/operations/math_operations.dart';
 import 'package:fluxtube/generated/l10n.dart';
 import 'package:fluxtube/widgets/thumbnail_image.dart';
+import 'package:fluxtube/widgets/video_options_sheet.dart';
 
 /// Large featured card rendered at the top of the home feed.
 ///
@@ -20,6 +21,7 @@ class HomeHeroCard extends StatelessWidget {
     this.durationLabel,
     this.isLive = false,
     required this.onTap,
+    this.menuData,
   });
 
   final String? thumbnailUrl;
@@ -30,6 +32,7 @@ class HomeHeroCard extends StatelessWidget {
   final String? durationLabel;
   final bool isLive;
   final VoidCallback onTap;
+  final VideoMenuData? menuData;
 
   @override
   Widget build(BuildContext context) {
@@ -40,6 +43,9 @@ class HomeHeroCard extends StatelessWidget {
       scaleDown: 0.98,
       enableHaptic: false,
       onTap: onTap,
+      onLongPress: menuData == null
+          ? null
+          : () => showVideoOptionsSheet(context, video: menuData!),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.lg,
@@ -91,7 +97,7 @@ class HomeHeroCard extends StatelessWidget {
                     (durationLabel != null && durationLabel!.isNotEmpty))
                   Positioned(
                     top: AppSpacing.md,
-                    right: AppSpacing.md,
+                    left: AppSpacing.md,
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                         horizontal: AppSpacing.sm,
@@ -111,6 +117,18 @@ class HomeHeroCard extends StatelessWidget {
                           fontWeight: FontWeight.w600,
                         ),
                       ),
+                    ),
+                  ),
+
+                // 3-dot action menu button (top right)
+                if (menuData != null)
+                  Positioned(
+                    top: AppSpacing.sm,
+                    right: AppSpacing.sm,
+                    child: VideoOptionsButton(
+                      video: menuData!,
+                      iconColor: Colors.white,
+                      backgroundColor: Colors.black.withValues(alpha: 0.55),
                     ),
                   ),
 

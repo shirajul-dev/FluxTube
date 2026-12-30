@@ -55,6 +55,8 @@ class SettingsState with _$SettingsState {
     required bool isSearchHistoryVisible,
     // Auto PiP (enter PiP when pressing home button while video is playing)
     required bool isAutoPipEnabled,
+    // Autoplay next video when current video ends
+    required bool isAutoplayEnabled,
   }) = _Initial;
 
   factory SettingsState.initialize() => SettingsState(
@@ -98,5 +100,6 @@ class SettingsState with _$SettingsState {
         isSearchHistoryEnabled: true,
         isSearchHistoryVisible: true,
         isAutoPipEnabled: true,
+        isAutoplayEnabled: true,
       );
 }

@@ -24,7 +24,10 @@ class AboutSection extends StatelessWidget {
           title: locals.developer,
           subtitle: AppInfo.developerInfos.first.name,
           trailing: const Icon(CupertinoIcons.chat_bubble_2),
-          onTap: () => urlLaunch(AppInfo.developerInfos.first.url),
+          onTap: () => urlLaunch(
+            AppInfo.developerInfos.first.url,
+            openInBrowser: true,
+          ),
         ),
         SettingsActionTile(
           icon: Icons.translate_rounded,

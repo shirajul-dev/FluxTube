@@ -153,6 +153,12 @@ object NewPipeSharedExoPlayer {
         existing.seekTo(target)
         return target
     }
+
+    fun setVolume(volume: Float): Boolean {
+        val existing = player ?: return false
+        existing.volume = volume.coerceIn(0f, 1f)
+        return true
+    }
 }
 
 @UnstableApi
@@ -311,6 +317,11 @@ class NewPipeExoPlayerView(
             "setVolumeBoost" -> {
                 val gainMb = (call.argument<Number>("gainMb") ?: 0).toInt()
                 result.success(NewPipeSharedExoPlayer.setVolumeBoost(player, gainMb))
+            }
+            "setVolume" -> {
+                val volume = (call.argument<Number>("volume") ?: 1.0).toFloat()
+                player.volume = volume.coerceIn(0f, 1f)
+                result.success(true)
             }
             "getPosition" -> result.success(player.currentPosition.coerceAtLeast(0))
             "getDuration" -> {

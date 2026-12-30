@@ -6,6 +6,7 @@ import 'package:fluxtube/domain/trending/models/newpipe/newpipe_trending_resp.da
 import 'package:fluxtube/domain/trending/models/piped/trending_resp.dart';
 import 'package:fluxtube/generated/l10n.dart';
 import 'package:fluxtube/widgets/thumbnail_image.dart';
+import 'package:fluxtube/widgets/video_options_sheet.dart';
 
 class FeedVideoCardPiped extends StatelessWidget {
   const FeedVideoCardPiped({
@@ -26,11 +27,31 @@ class FeedVideoCardPiped extends StatelessWidget {
     final locals = S.of(context);
     final duration = formatDuration(video.duration ?? 0);
     final isLive = video.duration == null || video.duration == -1;
+    final videoId = VideoMenuData.extractVideoId(video.url);
+    final channelId = VideoMenuData.extractChannelId(video.uploaderUrl);
+    final menuData = videoId.isEmpty
+        ? null
+        : VideoMenuData(
+            videoId: videoId,
+            channelId: channelId,
+            title: video.title,
+            thumbnailUrl: video.thumbnail,
+            channelName: video.uploaderName,
+            channelThumbnailUrl: video.uploaderAvatar,
+            uploaderVerified: video.uploaderVerified,
+            duration: video.duration,
+            views: video.views,
+            uploadedDate: video.uploadedDate,
+            isLive: isLive,
+          );
 
     return AnimatedListItem(
       index: index,
       child: ScaleTap(
         onTap: onTap,
+        onLongPress: menuData == null
+            ? null
+            : () => showVideoOptionsSheet(context, video: menuData),
         scaleDown: 0.98,
         child: Container(
           margin: const EdgeInsets.only(bottom: AppSpacing.md),
@@ -141,6 +162,8 @@ class FeedVideoCardPiped extends StatelessWidget {
                         ],
                       ),
                     ),
+                    if (menuData != null)
+                      VideoOptionsButton(video: menuData),
                   ],
                 ),
               ),
@@ -181,11 +204,32 @@ class FeedVideoCardNewPipe extends StatelessWidget {
     final locals = S.of(context);
     final duration = formatDuration(video.duration ?? 0);
     final isLive = video.duration == null || video.duration == -1;
+    final videoId =
+        video.videoId ?? VideoMenuData.extractVideoId(video.url);
+    final channelId = VideoMenuData.extractChannelId(video.uploaderUrl);
+    final menuData = videoId.isEmpty
+        ? null
+        : VideoMenuData(
+            videoId: videoId,
+            channelId: channelId,
+            title: video.name,
+            thumbnailUrl: video.thumbnailUrl,
+            channelName: video.uploaderName,
+            channelThumbnailUrl: video.uploaderAvatarUrl,
+            uploaderVerified: video.uploaderVerified,
+            duration: video.duration,
+            views: video.viewCount,
+            uploadedDate: video.uploadDate,
+            isLive: isLive,
+          );
 
     return AnimatedListItem(
       index: index,
       child: ScaleTap(
         onTap: onTap,
+        onLongPress: menuData == null
+            ? null
+            : () => showVideoOptionsSheet(context, video: menuData),
         scaleDown: 0.98,
         child: Container(
           margin: const EdgeInsets.only(bottom: AppSpacing.md),
@@ -296,6 +340,8 @@ class FeedVideoCardNewPipe extends StatelessWidget {
                         ],
                       ),
                     ),
+                    if (menuData != null)
+                      VideoOptionsButton(video: menuData),
                   ],
                 ),
               ),

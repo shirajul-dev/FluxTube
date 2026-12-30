@@ -51,6 +51,9 @@ const searchHistoryVisibilityKey = 'search-history-visibility';
 // Auto PiP (enter PiP when pressing home button while video is playing)
 const autoPipEnabledKey = 'auto-pip-enabled';
 
+// Autoplay next video when current video finishes
+const autoplayEnabledKey = 'autoplay-enabled';
+
 // New-upload notifications for subscribed channels
 const notifyNewVideosKey = 'notify-new-videos';
 const notifyLastCheckKey = 'notify-last-check';

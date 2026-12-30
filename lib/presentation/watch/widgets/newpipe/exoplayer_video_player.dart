@@ -21,10 +21,14 @@ import 'package:fluxtube/domain/watch/playback/models/stream_quality_info.dart';
 import 'package:fluxtube/domain/watch/playback/newpipe_playback_resolver.dart';
 import 'package:fluxtube/domain/watch/playback/newpipe_stream_helper.dart';
 import 'package:fluxtube/core/player/playback_queue.dart';
+import 'package:fluxtube/core/player/sleep_timer_controller.dart';
 import 'package:fluxtube/infrastructure/newpipe/newpipe_channel.dart';
+import 'package:fluxtube/presentation/routes/app_routes.dart';
 import 'package:fluxtube/presentation/watch/widgets/player/player_settings_sheet.dart';
 import 'package:fluxtube/presentation/watch/widgets/player/chapter_bar.dart';
+import 'package:fluxtube/presentation/watch/widgets/player/sleep_timer_sheet.dart';
 import 'package:fluxtube/presentation/watch/widgets/queue_sheet.dart';
+import 'package:fluxtube/widgets/thumbnail_image.dart';
 import 'package:fluxtube/domain/watch/models/video_chapter.dart';
 import 'package:fluxtube/generated/l10n.dart';
 import 'package:go_router/go_router.dart';
@@ -94,7 +98,11 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
   // tap during buffering sends "play" to a player that is already playing.
   bool _playIntent = true;
   bool _isBuffering = true;
+  bool _hasStartedPlayback = false;
   bool _showControls = true;
+  bool _isScreenLocked = false;
+  bool _showUnlockButton = false;
+  Timer? _unlockHintTimer;
   bool _isScrubbing = false;
   double? _scrubMs;
   double _speed = 1.0;
@@ -119,8 +127,7 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
   String? _currentAudioTrackId;
   List<_CaptionCue> _captionCues = [];
   bool _isReloadingLiveUrl = false;
-  int? _sleepTimerMinutes;
-  Timer? _sleepTimer;
+  final _sleepTimer = SleepTimerController();
   late List<VideoChapter> _chapters;
   bool _autoAdvanced = false;
   late PlaybackConfiguration _config;
@@ -156,6 +163,18 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
         ? (_globalPlayer.nativeFitMode ?? widget.videoFitMode)
         : widget.videoFitMode;
     _config = _resolveConfig(_currentQuality);
+    _hasStartedPlayback = hasPersistedSession &&
+        (_globalPlayer.nativeWasPlaying ||
+            _globalPlayer.nativePosition > Duration.zero);
+    final metadataDurationMs = (!_config.isLive &&
+            widget.watchInfo.duration != null &&
+            widget.watchInfo.duration! > 0)
+        ? widget.watchInfo.duration! * 1000
+        : 0;
+    _durationMs = hasPersistedSession &&
+            _globalPlayer.totalDuration.inMilliseconds > 0
+        ? _globalPlayer.totalDuration.inMilliseconds
+        : metadataDurationMs;
     _positionMs = hasPersistedSession
         ? _globalPlayer.nativePosition.inMilliseconds
         : widget.playbackPosition * 1000;
@@ -167,6 +186,7 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
     }
     _startHistoryTimer();
     _startHideTimer();
+    _sleepTimer.registerTriggerHandler(_onSleepTriggered);
   }
 
   @override
@@ -201,7 +221,8 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
   void dispose() {
     _historyTimer?.cancel();
     _hideTimer?.cancel();
-    _sleepTimer?.cancel();
+    _unlockHintTimer?.cancel();
+    _sleepTimer.unregisterTriggerHandler(_onSleepTriggered);
     _skipFlashTimer?.cancel();
     _sponsorChipTimer?.cancel();
     _saveHistoryPosition();
@@ -307,28 +328,64 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
     }
   }
 
-  /// [minutes] is a duration, `null`/`0` for off, or `-1` for "end of video".
-  ///
-  /// "End of video" needs no timer — it is a flag that stops autoplay from
-  /// advancing when the current video finishes (see [_handlePlaybackEnded]).
-  void _setSleepTimer(int? minutes) {
-    _sleepTimer?.cancel();
-    _sleepTimer = null;
-    setState(() => _sleepTimerMinutes = minutes);
-    if (minutes == null || minutes == 0 || minutes == -1) return;
+  void _openSleepTimerSheet() {
+    _hideTimer?.cancel();
+    SleepTimerSheet.show(
+      context,
+      currentVideoId: widget.videoId,
+      currentPosition: Duration(milliseconds: _positionMs),
+      totalDuration: Duration(milliseconds: _effectiveDurationMs),
+      isLive: _config.isLive,
+    ).then((_) => _startHideTimer());
+  }
 
-    _sleepTimer = Timer(Duration(minutes: minutes), () {
+  Future<void> _onSleepTriggered(SleepTriggerEvent event) async {
+    if (!mounted) return;
+    if (_isLooping) {
+      await _setLooping(false);
       if (!mounted) return;
-      if (_playIntent) _togglePlay();
-      if (!mounted) return;
-      setState(() => _sleepTimerMinutes = null);
+    }
+    if (event.disableAutoplay) {
+      final settingsBloc = context.read<SettingsBloc>();
+      if (settingsBloc.state.isAutoplayEnabled) {
+        settingsBloc.add(SettingsEvent.toggleAutoplay());
+      }
+    }
+    setState(() {
+      _playIntent = false;
+      _isPlaying = false;
+    });
+    _globalPlayer.updateNativeExoPlayerState(
+      playing: false,
+      buffering: false,
+      position: Duration(milliseconds: _positionMs),
+      duration: Duration(milliseconds: _durationMs),
+    );
+    unawaited(_syncNotificationState(force: true));
+
+    if (event.action == SleepStopAction.stopAndExitPlayer) {
+      if (widget.isFullscreen) {
+        Navigator.of(context).pop();
+      } else {
+        router.goNamed('main');
+      }
+      return;
+    }
+
+    if (event.action == SleepStopAction.pauseAndCloseApp) {
+      return;
+    }
+
+    // Only surface the snackbar from the currently visible route.
+    if (ModalRoute.of(context)?.isCurrent == true) {
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
         ..showSnackBar(SnackBar(
           content: Text(S.of(context).sleepTimerEnded),
-          duration: Duration(seconds: 2),
+          duration: const Duration(seconds: 3),
+          behavior: SnackBarBehavior.floating,
         ));
-    });
+    }
   }
 
   Map<String, Object?> _sourceParams({
@@ -397,22 +454,33 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
           if (!mounted) return;
           final wasPlaying = _isPlaying;
           final wasBuffering = _isBuffering;
+          final wasStarted = _hasStartedPlayback;
           final oldDuration = _durationMs;
           final oldCaption = _currentCaptionText;
           final hadError = _errorMessage != null;
           if (!_isScrubbing) {
             _positionMs = (args['positionMs'] as num? ?? _positionMs).toInt();
           }
-          _durationMs = (args['durationMs'] as num? ?? _durationMs).toInt();
+          final reportedDurationMs = (args['durationMs'] as num?)?.toInt() ?? 0;
+          if (reportedDurationMs > 0) {
+            _durationMs = reportedDurationMs;
+          }
           _isPlaying = args['isPlaying'] as bool? ?? _isPlaying;
           final oldIntent = _playIntent;
           _playIntent = args['playWhenReady'] as bool? ?? _isPlaying;
           _isBuffering = args['isBuffering'] as bool? ?? false;
+          if (!_hasStartedPlayback &&
+              ((_isPlaying && !_isBuffering) ||
+                  (_positionMs > 0 && !_isBuffering) ||
+                  (_isPlaying && _positionMs > 0))) {
+            _hasStartedPlayback = true;
+          }
           _currentCaptionText = _captionForPosition(_positionMs);
           _errorMessage = null;
           final stateChanged = wasPlaying != _isPlaying ||
               oldIntent != _playIntent ||
               wasBuffering != _isBuffering ||
+              wasStarted != _hasStartedPlayback ||
               oldDuration != _durationMs;
           // While controls are hidden a plain position tick changes nothing
           // on screen, so skip rebuilding the whole player stack for it.
@@ -431,6 +499,12 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
             buffering: _isBuffering,
             position: Duration(milliseconds: _positionMs),
             duration: Duration(milliseconds: _durationMs),
+          );
+          _sleepTimer.reportPlaybackProgress(
+            videoId: widget.videoId,
+            position: Duration(milliseconds: _positionMs),
+            duration: Duration(milliseconds: _effectiveDurationMs),
+            isPlaying: _isPlaying,
           );
           // The media session extrapolates position from speed on its own;
           // only real state changes need an immediate push.
@@ -489,11 +563,148 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
     });
   }
 
+  bool get _isInitialLoading => !_hasStartedPlayback && _errorMessage == null;
+
+  int get _effectiveDurationMs {
+    if (_durationMs > 0) return _durationMs;
+    final meta = widget.watchInfo.duration;
+    if (!_config.isLive && meta != null && meta > 0) {
+      return meta * 1000;
+    }
+    return 0;
+  }
+
+  bool get isScreenLocked => _isScreenLocked;
+
+  void _lockScreen() {
+    if (!widget.isFullscreen) return;
+    HapticFeedback.mediumImpact();
+    _hideTimer?.cancel();
+    setState(() {
+      _isScreenLocked = true;
+      _showControls = false;
+      _showUnlockButton = true;
+    });
+    _scheduleUnlockHintHide();
+  }
+
+  void _unlockScreen() {
+    HapticFeedback.selectionClick();
+    _unlockHintTimer?.cancel();
+    setState(() {
+      _isScreenLocked = false;
+      _showUnlockButton = false;
+      _showControls = true;
+    });
+    _startHideTimer();
+  }
+
+  void flashLockIndicator() {
+    if (!_isScreenLocked || !mounted) return;
+    setState(() => _showUnlockButton = true);
+    _scheduleUnlockHintHide();
+  }
+
+  void _scheduleUnlockHintHide() {
+    _unlockHintTimer?.cancel();
+    _unlockHintTimer = Timer(const Duration(seconds: 3), () {
+      if (mounted && _isScreenLocked) {
+        setState(() => _showUnlockButton = false);
+      }
+    });
+  }
+
+  Widget _buildLockedOverlay() {
+    final locals = S.of(context);
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () {
+        if (_showUnlockButton) {
+          _unlockHintTimer?.cancel();
+          setState(() => _showUnlockButton = false);
+        } else {
+          flashLockIndicator();
+        }
+      },
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          AnimatedOpacity(
+            opacity: _showUnlockButton ? 1.0 : 0.0,
+            duration: const Duration(milliseconds: 200),
+            child: IgnorePointer(
+              ignoring: !_showUnlockButton,
+              child: SafeArea(
+                child: Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: 24),
+                    child: Material(
+                      color: Colors.black.withValues(alpha: 0.78),
+                      shape: StadiumBorder(
+                        side: BorderSide(
+                          color: Colors.white.withValues(alpha: 0.24),
+                        ),
+                      ),
+                      clipBehavior: Clip.antiAlias,
+                      child: InkWell(
+                        onTap: _unlockScreen,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 18,
+                            vertical: 11,
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Icon(
+                                CupertinoIcons.lock_fill,
+                                color: Colors.white,
+                                size: 17,
+                              ),
+                              const SizedBox(width: 8),
+                              Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    locals.screenLocked,
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 12.5,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  Text(
+                                    locals.tapToUnlock,
+                                    style: TextStyle(
+                                      color:
+                                          Colors.white.withValues(alpha: 0.75),
+                                      fontSize: 11,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   void _startHideTimer() {
     _hideTimer?.cancel();
-    if (!_isPlaying || !_showControls) return;
+    if (!_isPlaying || !_showControls || _isInitialLoading) return;
     _hideTimer = Timer(const Duration(seconds: 3), () {
-      if (mounted && _isPlaying) {
+      if (mounted && _isPlaying && !_isInitialLoading) {
         setState(() => _showControls = false);
       }
     });
@@ -875,6 +1086,8 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
 
   void _openSettings({SettingsPage initialPage = SettingsPage.main}) {
     setState(() => _showControls = true);
+    final isAutoplayEnabled =
+        context.read<SettingsBloc>().state.isAutoplayEnabled;
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
@@ -902,8 +1115,13 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
           onAudioTrackChanged: _changeAudioTrack,
           currentFitMode: _fitMode,
           onFitModeChanged: _changeFitMode,
-          sleepTimerMinutes: _sleepTimerMinutes,
-          onSleepTimerChanged: _setSleepTimer,
+          sleepTimerLabel: sleepTimerStatusLabel(context, _sleepTimer),
+          onOpenSleepTimer: () {
+            Navigator.of(context).pop();
+            _openSleepTimerSheet();
+          },
+          isAutoplayEnabled: isAutoplayEnabled,
+          onAutoplayChanged: _setAutoplay,
           isLooping: _isLooping,
           onLoopingChanged: _setLooping,
           isSkipSilence: _skipSilence,
@@ -913,6 +1131,31 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
         ),
       ),
     );
+  }
+
+  void _setAutoplay(bool enabled) {
+    final settingsBloc = context.read<SettingsBloc>();
+    if (settingsBloc.state.isAutoplayEnabled == enabled) return;
+    settingsBloc.add(SettingsEvent.toggleAutoplay());
+  }
+
+  void _toggleAutoplayFromBar() {
+    final settingsBloc = context.read<SettingsBloc>();
+    final nextEnabled = !settingsBloc.state.isAutoplayEnabled;
+    settingsBloc.add(SettingsEvent.toggleAutoplay());
+    HapticFeedback.selectionClick();
+    _startHideTimer();
+    ScaffoldMessenger.of(context)
+      ..clearSnackBars()
+      ..showSnackBar(
+        SnackBar(
+          content: Text(
+            nextEnabled ? S.of(context).autoplayOn : S.of(context).autoplayOff,
+          ),
+          duration: const Duration(milliseconds: 1200),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
   }
 
   Future<void> _changeFitMode(String fitMode) async {
@@ -1037,24 +1280,28 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
 
   void _showQueueSheet() {
     _hideTimer?.cancel();
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      isScrollControlled: true,
-      builder: (context) => const QueueSheet(),
-    ).then((_) => _startHideTimer());
+    QueueSheet.show(context).then((_) => _startHideTimer());
   }
 
   void _handlePlaybackEnded() {
     if (!mounted || _autoAdvanced) return;
-    // "End of video" sleep timer: stop here instead of advancing.
-    if (_sleepTimerMinutes == -1) {
-      setState(() => _sleepTimerMinutes = null);
-      return;
-    }
     final currentId = widget.watchInfo.id;
     final next = PlaybackQueue().nextAfter(currentId);
-    if (next == null || next.id.isEmpty || next.id == currentId) return;
+    final hasMoreInQueue =
+        next != null && next.id.isNotEmpty && next.id != currentId;
+    // Multi-mode Auto Sleep: end of video, after N videos, end of queue, or
+    // deferred "finish current video" timer stop here instead of advancing.
+    if (_sleepTimer.onVideoCompleted(
+      videoId: widget.videoId,
+      hasMoreInQueue: hasMoreInQueue,
+    )) {
+      return;
+    }
+    // Respect the video player's Autoplay toggle.
+    if (!context.read<SettingsBloc>().state.isAutoplayEnabled) {
+      return;
+    }
+    if (next == null || !hasMoreInQueue) return;
 
     _autoAdvanced = true;
     PlaybackQueue().syncCurrent(next.id);
@@ -1154,6 +1401,27 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
             creationParamsCodec: const StandardMessageCodec(),
           ),
         ),
+        // Thumbnail backdrop while the stream prepares its first frame so the
+        // player never flashes a dead black canvas before playback begins.
+        if (widget.watchInfo.thumbnailUrl != null &&
+            widget.watchInfo.thumbnailUrl!.isNotEmpty)
+          IgnorePointer(
+            child: AnimatedOpacity(
+              opacity: _isInitialLoading ? 1.0 : 0.0,
+              duration: const Duration(milliseconds: 260),
+              curve: Curves.easeOut,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  ThumbnailImage(
+                    url: widget.watchInfo.thumbnailUrl!,
+                    fit: BoxFit.cover,
+                  ),
+                  const ColoredBox(color: Color(0x66000000)),
+                ],
+              ),
+            ),
+          ),
         // Only mounted while controls are hidden — _buildControls() below
         // already renders its own identical tap/double-tap/drag zones via
         // _buildTapZones() when controls are shown. Having *both* active
@@ -1164,7 +1432,8 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
         // brightness/volume drag even after that drag's onVerticalDragStart
         // flips _showControls to true — removing this widget mid-gesture
         // would tear down the very GestureDetector tracking that drag.
-        if (!_showControls || _draggingBrightness || _draggingVolume)
+        if (!_isScreenLocked &&
+            (!_showControls || _draggingBrightness || _draggingVolume))
           _buildGestureLayer(),
         if (_currentCaptionText != null && _currentCaptionText!.isNotEmpty)
           _buildCaption(_currentCaptionText!),
@@ -1173,28 +1442,30 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
         // (e.g. every position tick while controls stay visible) — and it
         // replaces what used to be an instant show/hide snap with a 200ms
         // fade, matching the media_kit player's already-smoother feel.
-        AnimatedSwitcher(
-          duration: const Duration(milliseconds: 200),
-          // AnimatedSwitcher's default layoutBuilder centers children in a
-          // loosely-constrained Stack, not one with StackFit.expand — so
-          // without this override, _buildControls()'s own
-          // Stack(fit: StackFit.expand) no longer actually fills the
-          // player, throwing off every button's real position (the
-          // concrete cause of the play/pause button seeming unresponsive).
-          layoutBuilder: (currentChild, previousChildren) => Stack(
-            fit: StackFit.expand,
-            children: [
-              ...previousChildren,
-              if (currentChild != null) currentChild,
-            ],
+        if (!_isScreenLocked)
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 200),
+            // AnimatedSwitcher's default layoutBuilder centers children in a
+            // loosely-constrained Stack, not one with StackFit.expand — so
+            // without this override, _buildControls()'s own
+            // Stack(fit: StackFit.expand) no longer actually fills the
+            // player, throwing off every button's real position (the
+            // concrete cause of the play/pause button seeming unresponsive).
+            layoutBuilder: (currentChild, previousChildren) => Stack(
+              fit: StackFit.expand,
+              children: [
+                ...previousChildren,
+                if (currentChild != null) currentChild,
+              ],
+            ),
+            child: _showControls
+                ? KeyedSubtree(
+                    key: const ValueKey('controls-shown'),
+                    child: _buildControls(),
+                  )
+                : const SizedBox.shrink(key: ValueKey('controls-hidden')),
           ),
-          child: _showControls
-              ? KeyedSubtree(
-                  key: const ValueKey('controls-shown'),
-                  child: _buildControls(),
-                )
-              : const SizedBox.shrink(key: ValueKey('controls-hidden')),
-        ),
+        if (_isScreenLocked) _buildLockedOverlay(),
         // Purely visual layers stacked above the controls must never take
         // part in hit-testing: an opacity-0 DecoratedBox still hits on its
         // whole rect, and these are centered right over the play button.
@@ -1216,15 +1487,39 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
           IgnorePointer(child: _buildSkipFlash(_skipFlashSeconds!)),
         // A pause while rebuffering must read as paused, and with controls up
         // the transport button already shows the state.
-        if (_isBuffering && _playIntent && !_showControls)
+        if ((_isBuffering || _isInitialLoading) &&
+            _playIntent &&
+            !_showControls) ...[
           const IgnorePointer(
             child: Center(
               child: CircularProgressIndicator(color: Colors.white),
             ),
           ),
+          const Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: IgnorePointer(
+              child: LinearProgressIndicator(
+                minHeight: 3,
+                color: _accent,
+                backgroundColor: Colors.white24,
+              ),
+            ),
+          ),
+        ],
         if (_lastSkippedSegment != null)
           _buildSponsorSkipChip(_lastSkippedSegment!),
         if (_isHoldSpeeding) _buildHoldSpeedPill(),
+        if (!_isScreenLocked)
+          ListenableBuilder(
+            listenable: _sleepTimer,
+            builder: (context, _) {
+              if (!_sleepTimer.isEndingSoon) return const SizedBox.shrink();
+              final secs = _sleepTimer.effectiveRemainingTime?.inSeconds ?? 0;
+              return _buildSleepEndingSoonBanner(secs);
+            },
+          ),
         if (_errorMessage != null) _errorBox(_errorMessage!),
       ],
     );
@@ -1423,7 +1718,9 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
     final big = widget.isFullscreen ? 72.0 : 60.0;
     final small = widget.isFullscreen ? 52.0 : 44.0;
     final gap = widget.isFullscreen ? 56.0 : 32.0;
-    final canSeek = !_config.isLive;
+    final showBufferingSpinner =
+        (_isInitialLoading || _isBuffering) && _playIntent;
+    final canSeek = !_config.isLive && !_isInitialLoading;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -1441,17 +1738,27 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
           tooltip: _playIntent ? S.of(context).pause : S.of(context).play,
           onTap: _togglePlay,
           child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 150),
+            duration: const Duration(milliseconds: 180),
             transitionBuilder: (child, anim) =>
                 ScaleTransition(scale: anim, child: child),
-            child: Icon(
-              _playIntent
-                  ? CupertinoIcons.pause_fill
-                  : CupertinoIcons.play_fill,
-              key: ValueKey(_playIntent),
-              color: Colors.white,
-              size: big * 0.46,
-            ),
+            child: showBufferingSpinner
+                ? SizedBox(
+                    key: const ValueKey('buffering'),
+                    width: big * 0.44,
+                    height: big * 0.44,
+                    child: const CircularProgressIndicator(
+                      strokeWidth: 2.6,
+                      color: Colors.white,
+                    ),
+                  )
+                : Icon(
+                    _playIntent
+                        ? CupertinoIcons.pause_fill
+                        : CupertinoIcons.play_fill,
+                    key: ValueKey(_playIntent),
+                    color: Colors.white,
+                    size: big * 0.46,
+                  ),
           ),
         ),
         if (canSeek) SizedBox(width: gap),
@@ -1468,8 +1775,9 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
   }
 
   Widget _buildBottomCluster() {
+    final effectiveDurationMs = _effectiveDurationMs;
     final position = Duration(milliseconds: (_scrubMs ?? _positionMs).round());
-    final duration = Duration(milliseconds: _durationMs);
+    final duration = Duration(milliseconds: effectiveDurationMs);
     final horizontal = widget.isFullscreen ? 20.0 : 4.0;
     return SafeArea(
       top: false,
@@ -1484,6 +1792,10 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
                 const SizedBox(width: 12),
                 if (_config.isLive)
                   _buildLiveBadge()
+                else if (_isInitialLoading)
+                  _buildLoadingStatusBadge(
+                    effectiveDurationMs > 0 ? duration : null,
+                  )
                 else
                   Text.rich(
                     TextSpan(children: [
@@ -1504,6 +1816,12 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
                   onTap: () => _openSettings(initialPage: SettingsPage.quality),
                 ),
                 const Spacer(),
+                if (widget.isFullscreen)
+                  _BarIcon(
+                    tooltip: S.of(context).lockScreen,
+                    onTap: _lockScreen,
+                    icon: CupertinoIcons.lock_open,
+                  ),
                 _BarIcon(
                   tooltip: S.of(context).playerResize,
                   onTap: _cycleFitMode,
@@ -1537,7 +1855,57 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
     );
   }
 
+  Widget _buildLoadingStatusBadge(Duration? knownDuration) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const SizedBox(
+            width: 10,
+            height: 10,
+            child: CircularProgressIndicator(
+              strokeWidth: 1.8,
+              color: Colors.white,
+            ),
+          ),
+          const SizedBox(width: 6),
+          Text(
+            knownDuration != null
+                ? _formatDuration(knownDuration)
+                : 'Loading...',
+            style: _timeStyle.copyWith(
+              fontSize: 11.5,
+              color: Colors.white.withValues(alpha: 0.9),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildSeekBar() {
+    final effectiveDurationMs = _effectiveDurationMs;
+    if (_isInitialLoading || (!_config.isLive && effectiveDurationMs <= 0)) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(2),
+            child: const LinearProgressIndicator(
+              minHeight: 3.5,
+              color: _accent,
+              backgroundColor: Colors.white24,
+            ),
+          ),
+        ),
+      );
+    }
+
     return SliderTheme(
       data: SliderTheme.of(context).copyWith(
         trackHeight: _isScrubbing ? 5 : 3,
@@ -1554,12 +1922,14 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
         children: [
           Slider(
             min: 0,
-            max: _durationMs <= 0 ? 1 : _durationMs.toDouble(),
+            max: effectiveDurationMs <= 0 ? 1 : effectiveDurationMs.toDouble(),
             // Until the duration is known the max is a placeholder 1, so any
             // position would read as full.
-            value: _durationMs <= 0
+            value: effectiveDurationMs <= 0
                 ? 0
-                : (_scrubMs ?? _positionMs).clamp(0, _durationMs).toDouble(),
+                : (_scrubMs ?? _positionMs)
+                    .clamp(0, effectiveDurationMs)
+                    .toDouble(),
             onChangeStart: (_) {
               setState(() => _isScrubbing = true);
               _hideTimer?.cancel();
@@ -1582,7 +1952,7 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
             child: IgnorePointer(
               child: SponsorSegmentMarkers(
                 segments: widget.sponsorSegments,
-                durationMs: _durationMs,
+                durationMs: effectiveDurationMs,
               ),
             ),
           ),
@@ -1746,6 +2116,17 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
               ),
             ] else
               const Spacer(),
+            if (!_config.isLive)
+              BlocSelector<SettingsBloc, SettingsState, bool>(
+                selector: (state) => state.isAutoplayEnabled,
+                builder: (context, isAutoplayEnabled) => _AutoplayToggleButton(
+                  enabled: isAutoplayEnabled,
+                  tooltip: isAutoplayEnabled
+                      ? S.of(context).autoplayOn
+                      : S.of(context).autoplayOff,
+                  onTap: _toggleAutoplayFromBar,
+                ),
+              ),
             if (hasCaptions)
               _BarIcon(
                 tooltip: S.of(context).playerCaptions,
@@ -1754,10 +2135,27 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
                     ? CupertinoIcons.captions_bubble
                     : CupertinoIcons.captions_bubble_fill,
               ),
-            _BarIcon(
-              tooltip: S.of(context).queue,
-              onTap: _showQueueSheet,
-              icon: CupertinoIcons.list_bullet,
+            ListenableBuilder(
+              listenable: _sleepTimer,
+              builder: (context, _) => _SleepTimerBarIcon(
+                tooltip: S.of(context).autoSleepMode,
+                isActive: _sleepTimer.isActive,
+                badgeLabel: _sleepTimer.compactBadgeLabel,
+                onTap: _openSleepTimerSheet,
+              ),
+            ),
+            ListenableBuilder(
+              listenable: PlaybackQueue(),
+              builder: (context, _) {
+                final queue = PlaybackQueue();
+                final badgeCount =
+                    queue.isUserManaged ? queue.queue.length : 0;
+                return _QueueBarIcon(
+                  tooltip: S.of(context).queue,
+                  badgeCount: badgeCount,
+                  onTap: _showQueueSheet,
+                );
+              },
             ),
             _BarIcon(
               tooltip: S.of(context).settings,
@@ -1912,6 +2310,89 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
       ),
     );
   }
+
+  Widget _buildSleepEndingSoonBanner(int seconds) {
+    final locals = S.of(context);
+    return Positioned(
+      top: _showControls ? (widget.isFullscreen ? 56 : 48) : 12,
+      left: 12,
+      right: 12,
+      child: Center(
+        child: Material(
+          color: Colors.black.withValues(alpha: 0.82),
+          shape: StadiumBorder(
+            side: BorderSide(color: _accent.withValues(alpha: 0.7)),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(12, 6, 8, 6),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  CupertinoIcons.moon_zzz_fill,
+                  color: _accent,
+                  size: 15,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  locals.sleepEndingIn(seconds),
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    fontFeatures: [FontFeature.tabularFigures()],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                InkWell(
+                  onTap: () {
+                    HapticFeedback.selectionClick();
+                    _sleepTimer.extend(const Duration(minutes: 5));
+                  },
+                  borderRadius: BorderRadius.circular(12),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 3,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.white.withValues(alpha: 0.16),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: const Text(
+                      '+5m',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 4),
+                InkWell(
+                  onTap: () {
+                    HapticFeedback.selectionClick();
+                    _sleepTimer.cancel();
+                  },
+                  borderRadius: BorderRadius.circular(12),
+                  child: const Padding(
+                    padding: EdgeInsets.all(3),
+                    child: Icon(
+                      CupertinoIcons.xmark,
+                      color: Colors.white70,
+                      size: 14,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _NewPipeExoFullscreenRoute extends StatefulWidget {
@@ -1947,7 +2428,12 @@ class _NewPipeExoFullscreenRouteState
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) {
-          unawaited(widget.playerKey.currentState?._exitFullscreen());
+          final state = widget.playerKey.currentState;
+          if (state != null && state.isScreenLocked) {
+            state.flashLockIndicator();
+            return;
+          }
+          unawaited(state?._exitFullscreen());
         }
       },
       child: Scaffold(
@@ -2035,6 +2521,190 @@ class _BarIcon extends StatelessWidget {
       visualDensity: VisualDensity.compact,
       iconSize: 22,
       icon: Icon(icon, color: Colors.white),
+    );
+  }
+}
+
+class _AutoplayToggleButton extends StatelessWidget {
+  const _AutoplayToggleButton({
+    required this.enabled,
+    required this.tooltip,
+    required this.onTap,
+  });
+
+  final bool enabled;
+  final String tooltip;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: tooltip,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(18),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            curve: Curves.easeOutCubic,
+            width: 38,
+            height: 20,
+            padding: const EdgeInsets.all(2),
+            decoration: BoxDecoration(
+              color: enabled
+                  ? const Color(0xFFFF525E).withValues(alpha: 0.9)
+                  : Colors.white.withValues(alpha: 0.24),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(
+                color: enabled
+                    ? Colors.white.withValues(alpha: 0.35)
+                    : Colors.white.withValues(alpha: 0.3),
+                width: 0.8,
+              ),
+            ),
+            child: AnimatedAlign(
+              duration: const Duration(milliseconds: 180),
+              curve: Curves.easeOutCubic,
+              alignment:
+                  enabled ? Alignment.centerRight : Alignment.centerLeft,
+              child: Container(
+                width: 16,
+                height: 16,
+                decoration: const BoxDecoration(
+                  color: Colors.white,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  enabled ? Icons.play_arrow_rounded : Icons.pause_rounded,
+                  size: 12,
+                  color: enabled
+                      ? const Color(0xFFBA002B)
+                      : const Color(0xFF424242),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SleepTimerBarIcon extends StatelessWidget {
+  const _SleepTimerBarIcon({
+    required this.tooltip,
+    required this.isActive,
+    required this.badgeLabel,
+    required this.onTap,
+  });
+
+  final String tooltip;
+  final bool isActive;
+  final String badgeLabel;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!isActive) {
+      return IconButton(
+        tooltip: tooltip,
+        onPressed: onTap,
+        visualDensity: VisualDensity.compact,
+        iconSize: 21,
+        icon: const Icon(CupertinoIcons.moon, color: Colors.white),
+      );
+    }
+
+    return Tooltip(
+      message: tooltip,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 2),
+        child: Material(
+          color: const Color(0xFFFF525E).withValues(alpha: 0.9),
+          shape: const StadiumBorder(),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(
+                    CupertinoIcons.moon_fill,
+                    color: Colors.white,
+                    size: 13,
+                  ),
+                  if (badgeLabel.isNotEmpty) ...[
+                    const SizedBox(width: 4),
+                    Text(
+                      badgeLabel,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 11,
+                        fontWeight: FontWeight.w800,
+                        fontFeatures: [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _QueueBarIcon extends StatelessWidget {
+  const _QueueBarIcon({
+    required this.tooltip,
+    required this.badgeCount,
+    required this.onTap,
+  });
+
+  final String tooltip;
+  final int badgeCount;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      tooltip: tooltip,
+      onPressed: onTap,
+      visualDensity: VisualDensity.compact,
+      iconSize: 22,
+      icon: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          const Icon(CupertinoIcons.list_bullet, color: Colors.white),
+          if (badgeCount > 0)
+            Positioned(
+              top: -5,
+              right: -6,
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1),
+                constraints: const BoxConstraints(minWidth: 15, minHeight: 15),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFF525E),
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                child: Text(
+                  badgeCount > 99 ? '99+' : '$badgeCount',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 9,
+                    fontWeight: FontWeight.w800,
+                    height: 1.1,
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

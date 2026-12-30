@@ -1184,5 +1184,250 @@
   "neverShowAgain": "Never show again",
   "@neverShowAgain": {
     "description": "UI string: Never show again"
+  },
+  "autoplay": "Autoplay",
+  "@autoplay": {
+    "description": "Video player autoplay toggle label"
+  },
+  "autoplayDescription": "Automatically play the next video when the current one ends",
+  "@autoplayDescription": {
+    "description": "Description for autoplay setting"
+  },
+  "autoplayOn": "Autoplay is on",
+  "@autoplayOn": {
+    "description": "Status message when autoplay is enabled"
+  },
+  "autoplayOff": "Autoplay is off",
+  "@autoplayOff": {
+    "description": "Status message when autoplay is disabled"
+  },
+  "alreadyInQueue": "Already in queue",
+  "@alreadyInQueue": {
+    "description": "Snackbar when a video is already in the playback queue"
+  },
+  "viewQueue": "View",
+  "@viewQueue": {
+    "description": "Snackbar action label to open the playback queue"
+  },
+  "dragToReorder": "Drag handle to reorder",
+  "@dragToReorder": {
+    "description": "Hint in queue sheet explaining drag-and-drop reordering"
+  },
+  "nowPlaying": "Now playing",
+  "@nowPlaying": {
+    "description": "Badge for the currently playing item in the queue"
+  },
+  "upNext": "Up next",
+  "@upNext": {
+    "description": "Badge for the next upcoming item in the queue"
+  },
+  "goToChannel": "Go to channel",
+  "@goToChannel": {
+    "description": "Video card menu action to open the uploader's channel"
+  },
+  "saveVideo": "Save video",
+  "@saveVideo": {
+    "description": "Video card menu action to save a video to library"
+  },
+  "savedToLibrary": "Saved to library",
+  "@savedToLibrary": {
+    "description": "Snackbar confirmation after saving a video"
+  },
+  "removedFromSaved": "Removed from saved",
+  "@removedFromSaved": {
+    "description": "Snackbar confirmation after unsaving a video"
+  },
+  "moreOptions": "More options",
+  "@moreOptions": {
+    "description": "Tooltip for video card 3-dot action menu"
+  },
+  "playQueue": "Play",
+  "@playQueue": {
+    "description": "Button to start playing the queue"
+  },
+  "lockScreen": "Lock screen",
+  "@lockScreen": {
+    "description": "Tooltip for fullscreen screen lock button"
+  },
+  "screenLocked": "Screen locked",
+  "@screenLocked": {
+    "description": "Label shown when fullscreen player controls are locked"
+  },
+  "tapToUnlock": "Tap to unlock",
+  "@tapToUnlock": {
+    "description": "Action label to unlock fullscreen player controls"
+  },
+  "autoSleepMode": "Auto sleep / stop",
+  "@autoSleepMode": {
+    "description": "Title for multi-mode auto sleep / stop sheet and setting"
+  },
+  "autoSleepDescription": "Automatically pause or stop playback by duration, clock time, video count, or queue",
+  "@autoSleepDescription": {
+    "description": "Description for auto sleep / stop mode in settings"
+  },
+  "sleepModeDuration": "Duration",
+  "@sleepModeDuration": {
+    "description": "Auto sleep tab for countdown / watch duration"
+  },
+  "sleepModeClockTime": "Clock time",
+  "@sleepModeClockTime": {
+    "description": "Auto sleep tab for stopping at a specific time of day"
+  },
+  "sleepModeVideos": "Videos",
+  "@sleepModeVideos": {
+    "description": "Auto sleep tab for video count, end of video, queue, or timestamp"
+  },
+  "sleepAfterVideos": "After {count} videos",
+  "@sleepAfterVideos": {
+    "description": "Stop playback after N videos finish",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sleepVideosLeft": "{count, plural, =1{1 video left} other{{count} videos left}}",
+  "@sleepVideosLeft": {
+    "description": "Remaining videos before auto sleep triggers",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sleepEndOfQueue": "End of queue",
+  "@sleepEndOfQueue": {
+    "description": "Stop playback after the last item in the playback queue"
+  },
+  "sleepEndOfQueueSubtitle": "Stop after all upcoming queued videos finish",
+  "@sleepEndOfQueueSubtitle": {
+    "description": "Explanation for end-of-queue sleep mode"
+  },
+  "sleepAtTimestamp": "At video timestamp",
+  "@sleepAtTimestamp": {
+    "description": "Stop playback when the current video reaches a target timestamp"
+  },
+  "sleepStopAtTime": "Stop at {time}",
+  "@sleepStopAtTime": {
+    "description": "Label showing scheduled stop time",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sleepPickTime": "Pick time",
+  "@sleepPickTime": {
+    "description": "Button to open the clock time picker"
+  },
+  "sleepTomorrow": "Tomorrow",
+  "@sleepTomorrow": {
+    "description": "Indicator that the scheduled clock time is tomorrow"
+  },
+  "sleepToday": "Today",
+  "@sleepToday": {
+    "description": "Indicator that the scheduled clock time is today"
+  },
+  "sleepActionHeader": "When timer ends",
+  "@sleepActionHeader": {
+    "description": "Header for stop action & behavior options"
+  },
+  "sleepActionPause": "Pause",
+  "@sleepActionPause": {
+    "description": "Pause playback when sleep triggers"
+  },
+  "sleepActionStopExit": "Stop & exit",
+  "@sleepActionStopExit": {
+    "description": "Stop playback and leave the watch screen"
+  },
+  "sleepActionCloseApp": "Close app",
+  "@sleepActionCloseApp": {
+    "description": "Stop playback and close/minimize the app"
+  },
+  "sleepFadeOutAudio": "Fade out audio",
+  "@sleepFadeOutAudio": {
+    "description": "Toggle for smoothly lowering audio volume over the final 10 seconds"
+  },
+  "sleepFadeOutAudioSubtitle": "Smoothly lower volume during the final 10 seconds",
+  "@sleepFadeOutAudioSubtitle": {
+    "description": "Explanation for audio fade-out option"
+  },
+  "sleepFinishCurrentVideo": "Finish current video",
+  "@sleepFinishCurrentVideo": {
+    "description": "Toggle to wait until the current video ends after timer expires"
+  },
+  "sleepFinishCurrentVideoSubtitle": "Wait for the current video to end before stopping",
+  "@sleepFinishCurrentVideoSubtitle": {
+    "description": "Explanation for finish current video option"
+  },
+  "sleepWatchTimeOnly": "Count watch time only",
+  "@sleepWatchTimeOnly": {
+    "description": "Toggle to pause countdown whenever video playback is paused"
+  },
+  "sleepWatchTimeOnlySubtitle": "Pause the countdown whenever the video is paused",
+  "@sleepWatchTimeOnlySubtitle": {
+    "description": "Explanation for watch-time-only countdown mode"
+  },
+  "sleepDisableAutoplay": "Turn off Autoplay on stop",
+  "@sleepDisableAutoplay": {
+    "description": "Toggle to disable Autoplay when sleep triggers"
+  },
+  "sleepDisableAutoplaySubtitle": "Automatically switch Autoplay off when sleep activates",
+  "@sleepDisableAutoplaySubtitle": {
+    "description": "Explanation for turning off autoplay when sleep triggers"
+  },
+  "sleepStartButton": "Start Auto Sleep",
+  "@sleepStartButton": {
+    "description": "Primary CTA to activate auto sleep"
+  },
+  "sleepUpdateButton": "Update Auto Sleep",
+  "@sleepUpdateButton": {
+    "description": "Primary CTA to update an already active auto sleep timer"
+  },
+  "sleepTurnOff": "Turn off",
+  "@sleepTurnOff": {
+    "description": "Button to cancel an active sleep timer"
+  },
+  "sleepStoppingAfterVideo": "Stopping after this video",
+  "@sleepStoppingAfterVideo": {
+    "description": "Status shown when timer expired and is waiting for the current video to finish"
+  },
+  "sleepPausedWaiting": "Paused (waiting for playback)",
+  "@sleepPausedWaiting": {
+    "description": "Status when watch-time-only countdown is paused because video is paused"
+  },
+  "sleepEndingIn": "Auto sleep in {seconds}s",
+  "@sleepEndingIn": {
+    "description": "Player overlay banner during the final countdown seconds",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "sleepActivated": "Auto sleep set: {summary}",
+  "@sleepActivated": {
+    "description": "Confirmation snackbar when auto sleep is started",
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "sleepCancelled": "Auto sleep turned off",
+  "@sleepCancelled": {
+    "description": "Confirmation snackbar when auto sleep is cancelled"
+  },
+  "sleepHours": "Hours",
+  "@sleepHours": {
+    "description": "Hours field label in custom duration dialog"
+  },
+  "sleepMinutes": "Minutes",
+  "@sleepMinutes": {
+    "description": "Minutes field label in custom duration dialog"
+  },
+  "sleepNextHour": "Next hour",
+  "@sleepNextHour": {
+    "description": "Quick preset chip for stopping at the top of the next hour"
   }
 }

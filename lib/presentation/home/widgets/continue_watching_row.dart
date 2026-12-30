@@ -6,6 +6,7 @@ import 'package:fluxtube/application/application.dart';
 import 'package:fluxtube/domain/saved/models/local_store.dart';
 import 'package:fluxtube/domain/watch/models/basic_info.dart';
 import 'package:fluxtube/widgets/thumbnail_image.dart';
+import 'package:fluxtube/widgets/video_options_sheet.dart';
 import 'package:go_router/go_router.dart';
 
 /// Horizontal strip of partially watched videos, resuming where they left
@@ -107,8 +108,22 @@ class _ResumeCard extends StatelessWidget {
     final progress = ((video.playbackPosition ?? 0) / (video.duration ?? 1))
         .clamp(0.0, 1.0);
     final remaining = (video.duration ?? 0) - (video.playbackPosition ?? 0);
+    final menuData = VideoMenuData(
+      videoId: video.id,
+      channelId: video.uploaderId ?? '',
+      title: video.title,
+      thumbnailUrl: video.thumbnail,
+      channelName: video.uploaderName,
+      channelThumbnailUrl: video.uploaderAvatar,
+      uploaderVerified: video.uploaderVerified,
+      duration: video.duration,
+      views: video.views,
+      uploadedDate: video.uploadedDate,
+      isLive: video.isLive,
+    );
     return GestureDetector(
       onTap: () => _open(context),
+      onLongPress: () => showVideoOptionsSheet(context, video: menuData),
       child: SizedBox(
         width: 168,
         child: Column(
@@ -150,6 +165,17 @@ class _ResumeCard extends StatelessWidget {
                     const Center(
                       child: Icon(CupertinoIcons.play_fill,
                           color: Colors.white70, size: 28),
+                    ),
+                    Positioned(
+                      top: 4,
+                      right: 4,
+                      child: VideoOptionsButton(
+                        video: menuData,
+                        iconColor: Colors.white,
+                        backgroundColor: Colors.black.withValues(alpha: 0.5),
+                        iconSize: 16,
+                        padding: const EdgeInsets.all(3),
+                      ),
                     ),
                     Positioned(
                       left: 0,

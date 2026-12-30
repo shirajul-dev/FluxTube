@@ -3,18 +3,40 @@
 ![FluxTube](doc/banner.jpg)
 
 <p align="center">
-<a href="https://github.com/mu-fazil-vk/FluxTube/releases" alt="GitHub release"><img src="https://img.shields.io/github/release/mu-fazil-vk/FluxTube.svg" ></a>
-<a href="https://www.gnu.org/licenses/gpl-3.0.en.html" alt="GitHub release"><img src="https://shields.io/badge/License-GPL%20v3-blue.svg" ></a>
-  <a href="https://github.com/mu-fazil-vk/FluxTube/releases" alt="GitHub release"><img src="https://shields.io/badge/Flutter-v3.47.1-blue.svg" ></a>
-  <a href="https://github.com/mu-fazil-vk/FluxTube/releases" alt="GitHub release"><img src="https://img.shields.io/github/downloads/mu-fazil-vk/FluxTube/total.svg?label=FluxTube+Downloads" ></a>
-  <a title="Crowdin" target="_blank" href="https://crowdin.com/project/fluxtube"><img src="https://badges.crowdin.net/fluxtube/localized.svg"></a>
+<a href="https://github.com/shirajul-dev/FluxTube/releases" alt="GitHub release"><img src="https://img.shields.io/github/release/shirajul-dev/FluxTube.svg" ></a>
+<a href="https://www.gnu.org/licenses/gpl-3.0.en.html" alt="License GPL v3"><img src="https://shields.io/badge/License-GPL%20v3-blue.svg" ></a>
+  <a href="https://github.com/shirajul-dev/FluxTube/releases" alt="Flutter Version"><img src="https://shields.io/badge/Flutter-v3.47.1-blue.svg" ></a>
+  <a href="https://github.com/shirajul-dev/FluxTube/releases" alt="GitHub downloads"><img src="https://img.shields.io/github/downloads/shirajul-dev/FluxTube/total.svg?label=FluxTube+Downloads" ></a>
 </p>
 
-An ad-free YouTube client built with Flutter. Watch YouTube videos without ads, subscribe to channels, retrieve video dislikes, read comments, save videos, and more.
+An ad-free YouTube client built with Flutter. Watch YouTube videos without ads, subscribe to channels, retrieve video dislikes, read comments, save videos, manage a drag-and-drop playback queue, control autoplay, configure multi-flow auto sleep/stop timers, and more.
 
-> **Note:** This app was originally created for personal use. If it's not for you, that's fine - just don't use it. I've seen comments calling this a "NewPipe clone." Sure, if that's how you see it. But FluxTube is built with Flutter, supports multiple YouTube services (NewPipe Extractor, Invidious), and the whole point of having multiple backends is to keep the app working - if one service goes down, switch to another. If you actually care about improving it, open an issue. No offense.
+> **Maintainer / Developer:** [Md Shirajul Islam](https://facebook.com/no.name.virus) — built on top of the open-source FluxTube project (GPL v3.0).
 
-## Features
+## What's New (Enhanced Build — v0.10.2)
+
+- **Video Player Autoplay Toggle**:
+  - Enable or disable Autoplay directly from the video player top bar (inline and fullscreen), the watch-screen Queue bar, the player settings sheet, or **Settings → Video**.
+  - Persists across sessions and controls whether playback auto-advances to the next queued or related video when the current video finishes.
+- **Video Card Action Menu (3-Dot Menu)**:
+  - Every video card across Home, Search, Trending, Subscriptions, Channels, Related Videos, Continue Watching, Saved, and Playlists includes a 3-dot quick-action sheet (and long-press support).
+  - Actions include **Play next**, **Add / Remove from queue**, **Save / Remove from saved**, **Save to playlist** (with instant new-playlist creation), **Share**, **Copy link**, **Go to channel**, and **Open on YouTube**.
+- **Interactive Playback Queue with Drag-and-Drop Reordering**:
+  - Build a custom playback queue from any list, see live queue counts in the app header and video player bar, and drag-and-drop items by their handles to reorder upcoming playback positions.
+  - Displays **Now playing** and **Up next** indicators, shuffle, clear, item removal, and direct playback launch from the queue sheet.
+- **Professional Video Player Loading Flow**:
+  - Shows a smooth video thumbnail preview backdrop, an animated loading spinner in place of a premature pause icon, known video duration/loading status instead of `0:00 / 0:00`, and an animated indeterminate loading progress bar until playback starts.
+- **Fullscreen Screen Lock**:
+  - Dedicated **Lock screen** button inside the fullscreen player to block accidental taps, brightness/volume swipes, and back-button exits, with a clean **"Screen locked • Tap to unlock"** overlay pill.
+- **Multi-Flow Auto Sleep / Stop Mode**:
+  - **Duration-Based Flow**: Presets (`5m` to `2h`) + custom hours & minutes, optional **Count watch time only** (pauses countdown whenever video pauses), and **Finish current video** before stopping.
+  - **Clock Time-Based Flow**: Schedule playback to stop at an exact time of day (quick chips like `+30m`, `Next hour`, `11:00 PM`, `12:00 AM`, or full time picker with automatic next-day rollover).
+  - **Video & Queue-Based Flow**: Stop at **End of current video**, **After N videos** (presets + custom stepper), **End of playback queue**, or at an **exact video timestamp**.
+  - **Smart Stop Behavior**: Choose **Pause**, **Stop & exit player**, or **Close app**; enable smooth 10-second **Audio fade-out**; optionally **Turn off Autoplay on stop**; monitor live countdown badges in the player, watch bar, app bar, and settings; and extend on the fly (`+5m`, `+15m`, `+1 video`) from the active card or ending-soon banner.
+- **Updated Developer Info & Direct Releases**:
+  - In-app **Settings → About → Developer** credits **Md Shirajul Islam** with direct link to [facebook.com/no.name.virus](https://facebook.com/no.name.virus), and automated GitHub Releases publish signed universal and per-ABI Android APKs.
+
+## Core Features
 
 - **No Login Needed**: Use the app without any login requirements.
 - **Ad-Free Experience**: Enjoy YouTube videos without interruptions.
@@ -27,14 +49,14 @@ An ad-free YouTube client built with Flutter. Watch YouTube videos without ads, 
 - **Channel Subscriptions**: Subscribe to your favorite channels.
 - **Dislike Retrieval**: See the number of dislikes on videos.
 - **Comment Section**: Read video comments and replies.
-- **Save Videos**: Save videos to watch later with search and sorting.
+- **Save Videos & Local Playlists**: Save videos to watch later or custom local playlists with search and sorting.
 - **Deep Linking**: Open YouTube links directly in FluxTube.
 - **NewPipe-Compatible Backup**: Import/export data as NewPipe-compatible ZIP files.
 - **Select Your Region**: Customize the content based on your region.
 - **Multi-Language Support**: 12+ languages supported.
-- **Watch live streams**: Enjoy live content.
+- **Watch Live Streams**: Enjoy live content (with Auto Sleep support for live streams too).
 - **Video Fit Modes**: Contain, cover, fill, fit-width, fit-height.
-- **Customizable Skip Interval**: Double-tap to skip 5-60 seconds.
+- **Customizable Skip Interval**: Double-tap to skip 5–60 seconds.
 - **Watch Videos up to 4K Quality**: Enjoy videos in high quality up to 4K resolution.
 - **Distraction-Free Mode**: Hide comments and related videos.
 
@@ -58,55 +80,50 @@ Some features are only available when using the NewPipe Extractor service.
 ## Download
 
 <p>
-  <a href="https://github.com/mu-fazil-vk/FluxTube/releases">
+  <a href="https://github.com/shirajul-dev/FluxTube/releases">
     <img alt="Get it on GitHub" src="doc/get-it-on-gb.png" width="200">
   </a>
 </p>
 
-<p>
-  <a href="https://apt.izzysoft.de/packages/com.fazilvk.fluxtube">
-    <img alt="Get it on IzzyOnDroid" src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroid.png" width="200">
-  </a>
-</p>
-
-You can download the latest version of the app from the [releases page](https://github.com/mu-fazil-vk/FluxTube/releases).
+You can download the latest universal or ABI-specific Android APK from the [GitHub Releases page](https://github.com/shirajul-dev/FluxTube/releases).
 
 ## FluxTube vs NewPipe App
 
 If you select "NewPipe Extractor" as your YouTube service in FluxTube, it uses the same [NewPipe Extractor](https://github.com/TeamNewPipe/NewPipeExtractor) library under the hood. So what's the difference?
 
-|                             | FluxTube                                | NewPipe App                   |
-| --------------------------- | --------------------------------------- | ----------------------------- |
-| **Framework**         | Flutter (cross-platform)                | Native Android (Kotlin/Java)  |
-| **Multiple Backends** | Yes (NewPipe Extractor, Invidious)      | No (NewPipe Extractor only)   |
-| **Fallback Options**  | Switch service if one breaks            | Wait for app update           |
-| **SponsorBlock**      | Built-in                                | Requires fork (e.g., Tubular) |
-| **Multiple Profiles** | Yes                                     | No                            |
-| **Download**          | Yes (all services, with FFmpeg merging) | Yes                           |
-| **Background Play**   | Yes (with notification controls)        | Yes                           |
-| **System PiP**        | Yes (auto-enter on home press)          | Yes                           |
-
-**TL;DR:** FluxTube gives you options. If NewPipe Extractor stops working tomorrow, you can switch to Invidious and keep watching. NewPipe app is more feature-complete for downloading, but you're stuck with one backend. The UIs are different too.
+|                                | FluxTube                                | NewPipe App                   |
+| ------------------------------ | --------------------------------------- | ----------------------------- |
+| **Framework**                  | Flutter (cross-platform)                | Native Android (Kotlin/Java)  |
+| **Multiple Backends**          | Yes (NewPipe Extractor, Invidious)      | No (NewPipe Extractor only)   |
+| **Fallback Options**           | Switch service if one breaks            | Wait for app update           |
+| **SponsorBlock**               | Built-in                                | Requires fork (e.g., Tubular) |
+| **Multiple Profiles**          | Yes                                     | No                            |
+| **Download**                   | Yes (all services, with FFmpeg merging) | Yes                           |
+| **Background Play**            | Yes (with notification controls)        | Yes                           |
+| **System PiP**                 | Yes (auto-enter on home press)          | Yes                           |
+| **Drag-and-Drop Queue**        | Yes (with 3-dot card action menus)      | Yes                           |
+| **Multi-Flow Auto Sleep Mode** | Yes (Duration, Clock, Videos, Queue)    | Basic timer only              |
+| **Fullscreen Screen Lock**     | Yes                                     | Yes                           |
 
 ## Recommended Settings
 
 For the best experience:
 
-| Use Case                                | YouTube Service     | Notes                                                 |
-| --------------------------------------- | ------------------- | ----------------------------------------------------- |
+| Use Case                          | YouTube Service     | Notes                                                 |
+| --------------------------------- | ------------------- | ----------------------------------------------------- |
 | **Recommended**                   | NewPipe Extractor   | Direct extraction, most reliable, no instances needed |
 | **When NewPipe Extractor breaks** | Invidious (Limited) | Instance-based; few public instances still allow apps |
 
-> **Tip:** Click on  "Auto-Check Instances" in settings for automatic failover when an instance becomes unavailable.
+> **Tip:** Click on "Auto-Check Instances" in settings for automatic failover when an instance becomes unavailable.
 
 ### Retired providers
 
 Checked live on 2026-10-02. Both are hidden from the service picker; anyone still set to one is moved to NewPipe Extractor automatically.
 
-| Provider                  | Status                          | Why                                                                                                                                                                                                                                     |
-| ------------------------- | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Piped**           | Unusable (project still active) | YouTube blocks the datacenter IPs public instances run on. 14 of 15 public API instances were dead, and the last one served only 401 mirror media. The Piped team is rebuilding on [rustypipe](https://github.com/TeamPiped/rustypipe). |
-| **YouTube Explode** | Unmaintained                    | `youtube_explode_dart` has had no release or merged fix since May 2026; adaptive streams return 403 and only 360p still plays.                                                                                                        |
+| Provider            | Status                          | Why                                                                                                                                                                                                                                   |
+| ------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Piped**           | Unusable (project still active) | YouTube blocks the datacenter IPs public instances run on. 14 of 15 public API instances were dead, and the last one served only 401 mirror media. The Piped team is rebuilding on [rustypipe](https://github.com/TeamPiped/rustypipe). |
+| **YouTube Explode** | Unmaintained                    | `youtube_explode_dart` has had no release or merged fix since May 2026; adaptive streams return 403 and only 360p still plays.                                                                                                       |
 
 NewPipe Extractor already covers Explode's role (on-device extraction from your own IP, up to 4K) and is actively maintained. For a server-side, privacy-proxy option, Invidious (with [invidious-companion](https://github.com/iv-org/invidious-companion)) is the maintained alternative.
 
@@ -127,16 +144,15 @@ NewPipe Extractor already covers Explode's role (on-device extraction from your 
 - [X] Android System Picture-in-Picture
 - [X] Save Downloads to Public Storage
 - [X] Database Migration (Isar → Drift)
+- [X] Video Player Autoplay Toggle
+- [X] Video Card 3-Dot Action Menu & Drag-and-Drop Playback Queue
+- [X] Smooth Video Player Loading Flow
+- [X] Fullscreen Screen Lock
+- [X] Multi-Flow Auto Sleep / Stop Mode
 
-## Translations
+## Contribution & Build Notes
 
-- Go to [Crowdin](https://crowdin.com/project/fluxtube/invite?h=4d7d9f6ba7c350dc176d6f75a5f569362170999) and help with the translations.
-
-## Contribution
-
-Contributions are welcome! Whether you have ideas, translations, design changes, code cleaning, or even major code changes, help is always welcome. The app gets better and better with each contribution, no matter how big or small!
-
-If you have any ideas, suggestions, or issues, please open a [new issue](https://github.com/mu-fazil-vk/FluxTube/issues) or submit a pull request.
+Contributions are welcome!
 
 1. Fork the repository.
 2. Create a new branch: `git checkout -b my-feature-branch`
@@ -144,30 +160,22 @@ If you have any ideas, suggestions, or issues, please open a [new issue](https:/
 4. Push to the branch: `git push origin my-feature-branch`
 5. Submit a pull request.
 
-   #### Note:
+#### Build Environment Notes
 
+- Flutter version: `3.47.1`
+- Code generation (Drift, Freezed, Injectable, JSON serialization): `dart run build_runner build --delete-conflicting-outputs`
+- Translation generation: `dart run intl_utils:generate`
+- Release APKs: `flutter build apk --release` and `flutter build apk --release --split-per-abi`
 
-   - Flutter version: `3.47.1`
-   - Build runner command (Drift, Freezed, Injectable, JSON serialization): `flutter pub run build_runner build --delete-conflicting-outputs`
-   - Translation command: `dart run intl_utils:generate`
+## Developer
+
+- **Developer:** [Md Shirajul Islam](https://facebook.com/no.name.virus)
+- **GitHub:** [shirajul-dev/FluxTube](https://github.com/shirajul-dev/FluxTube)
+- **Original Upstream Project:** [mu-fazil-vk/FluxTube](https://github.com/mu-fazil-vk/FluxTube)
 
 ## License
 
-FluxTube is a free software licensed under GPL v3.0
-
-## Support:
-
-<p><a href="https://www.buymeacoffee.com/fazilvk"> <img align="left" src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" height="50" width="210" alt="fazilvk" /></a></p><br><br>
-<br>
-
-## Message Me
-
-If you have any questions or need further assistance, feel free to contact me.
-
-<p align="left">
-<a href="https://t.me/fazilvk" target="blank"><img align="center" src="https://www.freepnglogos.com/uploads/telegram-png/telegram-software-wikipedia-2.png" alt="mu_fazil_vk" height="40" width="40" /></a>   
-<a href="https://instagram.com/fazil.v.k" target="blank"><img align="center" src="https://www.freepnglogos.com/uploads/instagram-logo-png-transparent-0.png" alt="fazil.v.k" height="54" width="54" /></a>
-<a href="mailto:fazilvk6@gmail.com" target="blank"><img align="center" src="https://www.freepnglogos.com/uploads/logo-gmail-png/logo-gmail-png-for-gmail-email-client-mac-app-store-16.png" alt="Fazil vk" height="40" width="40" /></a>
+FluxTube is free software licensed under GPL v3.0.
 
 ## Privacy Policy
 

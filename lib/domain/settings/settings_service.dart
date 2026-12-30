@@ -68,4 +68,6 @@ abstract class SettingsService {
   Future<Either<MainFailure, bool>> toggleSearchHistoryVisibility({required bool isVisible});
   // Auto PiP
   Future<Either<MainFailure, bool>> toggleAutoPip({required bool isEnabled});
+  // Autoplay
+  Future<Either<MainFailure, bool>> toggleAutoplay({required bool isEnabled});
 }

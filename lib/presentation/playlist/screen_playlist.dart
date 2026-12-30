@@ -7,6 +7,7 @@ import 'package:fluxtube/core/constants.dart';
 import 'package:fluxtube/core/enums.dart';
 import 'package:fluxtube/domain/watch/models/basic_info.dart';
 import 'package:fluxtube/generated/l10n.dart';
+import 'package:fluxtube/widgets/video_options_sheet.dart';
 import 'package:fluxtube/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -345,7 +346,21 @@ class ScreenPlaylist extends StatelessWidget {
     required String? uploadedDate,
     required bool? uploaderVerified,
   }) {
+    final menuData = VideoMenuData(
+      videoId: videoId,
+      channelId: channelId,
+      title: title,
+      thumbnailUrl: thumbnail,
+      channelName: uploaderName,
+      channelThumbnailUrl: uploaderAvatar,
+      uploaderVerified: uploaderVerified,
+      duration: duration,
+      views: views,
+      uploadedDate: uploadedDate,
+    );
+
     return InkWell(
+      onLongPress: () => showVideoOptionsSheet(context, video: menuData),
       onTap: () {
         BlocProvider.of<WatchBloc>(context).add(
           WatchEvent.setSelectedVideoBasicDetails(
@@ -482,6 +497,7 @@ class ScreenPlaylist extends StatelessWidget {
                 ],
               ),
             ),
+            VideoOptionsButton(video: menuData),
           ],
         ),
       ),

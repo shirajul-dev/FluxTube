@@ -5,7 +5,6 @@ import 'package:fluxtube/presentation/watch/widgets/newpipe/exoplayer_video_play
 import 'package:fluxtube/domain/watch/playback/backend_to_newpipe_adapter.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluxtube/application/application.dart';
-import 'package:fluxtube/core/colors.dart';
 import 'package:fluxtube/core/constants.dart';
 import 'package:fluxtube/core/enums.dart';
 import 'package:fluxtube/core/player/global_player_controller.dart';
@@ -15,7 +14,9 @@ import 'package:fluxtube/generated/l10n.dart';
 import 'package:fluxtube/widgets/widgets.dart';
 
 import 'widgets/player_error_widget.dart';
+import 'widgets/player/player_loading_placeholder.dart';
 import 'widgets/sections/sections.dart';
+import 'widgets/watch_queue_bar.dart';
 import 'widgets/widgets.dart';
 
 class PipedScreenWatch extends StatefulWidget {
@@ -358,12 +359,10 @@ class _PipedScreenWatchState extends State<PipedScreenWatch>
 
                                       // Show loading indicator
                                       if (!shouldShowPlayer && !canShowPlayer) {
-                                        return Container(
-                                          height: 200,
-                                          color: kBlackColor,
-                                          child: Center(
-                                            child: cIndicator(context),
-                                          ),
+                                        return PlayerLoadingPlaceholder(
+                                          thumbnailUrl: state
+                                              .selectedVideoBasicDetails
+                                              ?.thumbnailUrl,
                                         );
                                       }
 
@@ -501,6 +500,10 @@ class _PipedScreenWatchState extends State<PipedScreenWatch>
                                           if (!state.isTapComments)
                                             const Divider(),
                                           kHeightBox10,
+
+                                          WatchQueueBar(
+                                            currentVideoId: widget.id,
+                                          ),
 
                                           // * description
                                           state.isDescriptionTapped

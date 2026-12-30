@@ -36,4 +36,14 @@ class ExoPlayerNotificationBridge {
     });
     return Duration(milliseconds: positionMs ?? 0);
   }
+
+  Future<void> setVolume(double volume) async {
+    try {
+      await _controlChannel.invokeMethod('setVolume', {
+        'volume': volume.clamp(0.0, 1.0),
+      });
+    } catch (_) {
+      // Ignore on unsupported platforms or when no player is attached yet.
+    }
+  }
 }

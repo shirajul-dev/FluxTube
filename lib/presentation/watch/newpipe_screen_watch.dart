@@ -3,7 +3,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluxtube/application/application.dart';
-import 'package:fluxtube/core/colors.dart';
 import 'package:fluxtube/core/constants.dart';
 import 'package:fluxtube/core/enums.dart';
 import 'package:fluxtube/core/player/global_player_controller.dart';
@@ -19,6 +18,8 @@ import 'widgets/newpipe/description_section.dart';
 import 'widgets/newpipe/like_section.dart';
 import 'widgets/newpipe/related_video_section.dart';
 import 'widgets/newpipe/subscribe_section.dart';
+import 'widgets/player/player_loading_placeholder.dart';
+import 'widgets/watch_queue_bar.dart';
 
 class NewPipeScreenWatch extends StatefulWidget {
   const NewPipeScreenWatch({
@@ -397,12 +398,12 @@ class _NewPipeScreenWatchState extends State<NewPipeScreenWatch>
                                                       settingsState
                                                           .isAutoPipEnabled,
                                                 )
-                                          : Container(
-                                              height: 200,
-                                              color: kBlackColor,
-                                              child: Center(
-                                                child: cIndicator(context),
-                                              ),
+                                          : PlayerLoadingPlaceholder(
+                                              thumbnailUrl: watchInfo
+                                                      .thumbnailUrl ??
+                                                  state
+                                                      .selectedVideoBasicDetails
+                                                      ?.thumbnailUrl,
                                             );
                                     },
                                   ),
@@ -488,6 +489,9 @@ class _NewPipeScreenWatchState extends State<NewPipeScreenWatch>
                                           if (!state.isTapComments)
                                             const Divider(),
                                           kHeightBox10,
+                                          WatchQueueBar(
+                                            currentVideoId: widget.id,
+                                          ),
                                           state.isDescriptionTapped
                                               ? NewPipeDescriptionSection(
                                                   height: height,

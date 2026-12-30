@@ -12,6 +12,7 @@ import 'package:fluxtube/domain/watch/models/piped/video/watch_resp.dart';
 import 'package:fluxtube/domain/watch/models/piped/video/related_stream.dart';
 import 'package:fluxtube/generated/l10n.dart';
 import 'package:fluxtube/presentation/shorts/screen_shorts.dart';
+import 'package:fluxtube/widgets/video_options_sheet.dart';
 import 'package:go_router/go_router.dart';
 
 class RelatedVideoSection extends StatelessWidget {
@@ -336,10 +337,24 @@ class _RelatedVideoCard extends StatelessWidget {
 
     if (videoId.isEmpty) return const SizedBox.shrink();
 
+    final menuData = VideoMenuData(
+      videoId: videoId,
+      channelId: channelId,
+      title: related.title,
+      thumbnailUrl: related.thumbnail,
+      channelName: related.uploaderName,
+      channelThumbnailUrl: related.uploaderAvatar,
+      uploaderVerified: related.uploaderVerified,
+      duration: related.duration,
+      views: related.views,
+      uploadedDate: related.uploadedDate,
+    );
+
     return AnimatedListItem(
       index: index,
       child: ScaleTap(
         onTap: () => _navigateToVideo(context, videoId, channelId),
+        onLongPress: () => showVideoOptionsSheet(context, video: menuData),
         scaleDown: 0.98,
         child: Container(
           margin: const EdgeInsets.only(
@@ -375,16 +390,28 @@ class _RelatedVideoCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Title
-                    Text(
-                      related.title ?? locals.noVideoTitle,
-                      style: theme.textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        height: 1.3,
-                        letterSpacing: -0.2,
-                      ),
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
+                    // Title + 3-dot action menu
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: Text(
+                            related.title ?? locals.noVideoTitle,
+                            style: theme.textTheme.titleSmall?.copyWith(
+                              fontWeight: FontWeight.w600,
+                              height: 1.3,
+                              letterSpacing: -0.2,
+                            ),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        const SizedBox(width: 4),
+                        VideoOptionsButton(
+                          video: menuData,
+                          padding: const EdgeInsets.all(4),
+                        ),
+                      ],
                     ),
 
                     const SizedBox(height: 12),

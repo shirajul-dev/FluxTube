@@ -73,6 +73,7 @@ class SettingImpl implements SettingsService {
       {"name": sponsorBlockEnabledKey, "default": "false"},
       {"name": subtitleSizeKey, "default": "32.0"},
       {"name": autoPipEnabledKey, "default": "true"},
+      {"name": autoplayEnabledKey, "default": "true"},
     ];
 
     // One read for every setting, then a single batch for any missing
@@ -739,6 +740,16 @@ class SettingImpl implements SettingsService {
       {required bool isEnabled}) async {
     return _setSetting(
       settingName: autoPipEnabledKey,
+      value: isEnabled,
+      toStringValue: (v) => v.toString(),
+    );
+  }
+
+  @override
+  Future<Either<MainFailure, bool>> toggleAutoplay(
+      {required bool isEnabled}) async {
+    return _setSetting(
+      settingName: autoplayEnabledKey,
       value: isEnabled,
       toStringValue: (v) => v.toString(),
     );

@@ -3651,6 +3651,561 @@ class S {
       args: [],
     );
   }
+
+  /// `Autoplay`
+  String get autoplay {
+    return Intl.message(
+      'Autoplay',
+      name: 'autoplay',
+      desc: 'Video player autoplay toggle label',
+      args: [],
+    );
+  }
+
+  /// `Automatically play the next video when the current one ends`
+  String get autoplayDescription {
+    return Intl.message(
+      'Automatically play the next video when the current one ends',
+      name: 'autoplayDescription',
+      desc: 'Description for autoplay setting',
+      args: [],
+    );
+  }
+
+  /// `Autoplay is on`
+  String get autoplayOn {
+    return Intl.message(
+      'Autoplay is on',
+      name: 'autoplayOn',
+      desc: 'Status message when autoplay is enabled',
+      args: [],
+    );
+  }
+
+  /// `Autoplay is off`
+  String get autoplayOff {
+    return Intl.message(
+      'Autoplay is off',
+      name: 'autoplayOff',
+      desc: 'Status message when autoplay is disabled',
+      args: [],
+    );
+  }
+
+  /// `Already in queue`
+  String get alreadyInQueue {
+    return Intl.message(
+      'Already in queue',
+      name: 'alreadyInQueue',
+      desc: 'Snackbar when a video is already in the playback queue',
+      args: [],
+    );
+  }
+
+  /// `View`
+  String get viewQueue {
+    return Intl.message(
+      'View',
+      name: 'viewQueue',
+      desc: 'Snackbar action label to open the playback queue',
+      args: [],
+    );
+  }
+
+  /// `Drag handle to reorder`
+  String get dragToReorder {
+    return Intl.message(
+      'Drag handle to reorder',
+      name: 'dragToReorder',
+      desc: 'Hint in queue sheet explaining drag-and-drop reordering',
+      args: [],
+    );
+  }
+
+  /// `Now playing`
+  String get nowPlaying {
+    return Intl.message(
+      'Now playing',
+      name: 'nowPlaying',
+      desc: 'Badge for the currently playing item in the queue',
+      args: [],
+    );
+  }
+
+  /// `Up next`
+  String get upNext {
+    return Intl.message(
+      'Up next',
+      name: 'upNext',
+      desc: 'Badge for the next upcoming item in the queue',
+      args: [],
+    );
+  }
+
+  /// `Go to channel`
+  String get goToChannel {
+    return Intl.message(
+      'Go to channel',
+      name: 'goToChannel',
+      desc: 'Video card menu action to open the uploader\'s channel',
+      args: [],
+    );
+  }
+
+  /// `Save video`
+  String get saveVideo {
+    return Intl.message(
+      'Save video',
+      name: 'saveVideo',
+      desc: 'Video card menu action to save a video to library',
+      args: [],
+    );
+  }
+
+  /// `Saved to library`
+  String get savedToLibrary {
+    return Intl.message(
+      'Saved to library',
+      name: 'savedToLibrary',
+      desc: 'Snackbar confirmation after saving a video',
+      args: [],
+    );
+  }
+
+  /// `Removed from saved`
+  String get removedFromSaved {
+    return Intl.message(
+      'Removed from saved',
+      name: 'removedFromSaved',
+      desc: 'Snackbar confirmation after unsaving a video',
+      args: [],
+    );
+  }
+
+  /// `More options`
+  String get moreOptions {
+    return Intl.message(
+      'More options',
+      name: 'moreOptions',
+      desc: 'Tooltip for video card 3-dot action menu',
+      args: [],
+    );
+  }
+
+  /// `Play`
+  String get playQueue {
+    return Intl.message(
+      'Play',
+      name: 'playQueue',
+      desc: 'Button to start playing the queue',
+      args: [],
+    );
+  }
+
+  /// `Lock screen`
+  String get lockScreen {
+    return Intl.message(
+      'Lock screen',
+      name: 'lockScreen',
+      desc: 'Tooltip for fullscreen screen lock button',
+      args: [],
+    );
+  }
+
+  /// `Screen locked`
+  String get screenLocked {
+    return Intl.message(
+      'Screen locked',
+      name: 'screenLocked',
+      desc: 'Label shown when fullscreen player controls are locked',
+      args: [],
+    );
+  }
+
+  /// `Tap to unlock`
+  String get tapToUnlock {
+    return Intl.message(
+      'Tap to unlock',
+      name: 'tapToUnlock',
+      desc: 'Action label to unlock fullscreen player controls',
+      args: [],
+    );
+  }
+
+  /// `Auto sleep / stop`
+  String get autoSleepMode {
+    return Intl.message(
+      'Auto sleep / stop',
+      name: 'autoSleepMode',
+      desc: 'Title for multi-mode auto sleep / stop sheet and setting',
+      args: [],
+    );
+  }
+
+  /// `Automatically pause or stop playback by duration, clock time, video count, or queue`
+  String get autoSleepDescription {
+    return Intl.message(
+      'Automatically pause or stop playback by duration, clock time, video count, or queue',
+      name: 'autoSleepDescription',
+      desc: 'Description for auto sleep / stop mode in settings',
+      args: [],
+    );
+  }
+
+  /// `Duration`
+  String get sleepModeDuration {
+    return Intl.message(
+      'Duration',
+      name: 'sleepModeDuration',
+      desc: 'Auto sleep tab for countdown / watch duration',
+      args: [],
+    );
+  }
+
+  /// `Clock time`
+  String get sleepModeClockTime {
+    return Intl.message(
+      'Clock time',
+      name: 'sleepModeClockTime',
+      desc: 'Auto sleep tab for stopping at a specific time of day',
+      args: [],
+    );
+  }
+
+  /// `Videos`
+  String get sleepModeVideos {
+    return Intl.message(
+      'Videos',
+      name: 'sleepModeVideos',
+      desc: 'Auto sleep tab for video count, end of video, queue, or timestamp',
+      args: [],
+    );
+  }
+
+  /// `After {count} videos`
+  String sleepAfterVideos(int count) {
+    return Intl.message(
+      'After $count videos',
+      name: 'sleepAfterVideos',
+      desc: 'Stop playback after N videos finish',
+      args: [count],
+    );
+  }
+
+  /// `{count, plural, =1{1 video left} other{{count} videos left}}`
+  String sleepVideosLeft(int count) {
+    return Intl.plural(
+      count,
+      one: '1 video left',
+      other: '$count videos left',
+      name: 'sleepVideosLeft',
+      desc: 'Remaining videos before auto sleep triggers',
+      args: [count],
+    );
+  }
+
+  /// `End of queue`
+  String get sleepEndOfQueue {
+    return Intl.message(
+      'End of queue',
+      name: 'sleepEndOfQueue',
+      desc: 'Stop playback after the last item in the playback queue',
+      args: [],
+    );
+  }
+
+  /// `Stop after all upcoming queued videos finish`
+  String get sleepEndOfQueueSubtitle {
+    return Intl.message(
+      'Stop after all upcoming queued videos finish',
+      name: 'sleepEndOfQueueSubtitle',
+      desc: 'Explanation for end-of-queue sleep mode',
+      args: [],
+    );
+  }
+
+  /// `At video timestamp`
+  String get sleepAtTimestamp {
+    return Intl.message(
+      'At video timestamp',
+      name: 'sleepAtTimestamp',
+      desc: 'Stop playback when the current video reaches a target timestamp',
+      args: [],
+    );
+  }
+
+  /// `Stop at {time}`
+  String sleepStopAtTime(String time) {
+    return Intl.message(
+      'Stop at $time',
+      name: 'sleepStopAtTime',
+      desc: 'Label showing scheduled stop time',
+      args: [time],
+    );
+  }
+
+  /// `Pick time`
+  String get sleepPickTime {
+    return Intl.message(
+      'Pick time',
+      name: 'sleepPickTime',
+      desc: 'Button to open the clock time picker',
+      args: [],
+    );
+  }
+
+  /// `Tomorrow`
+  String get sleepTomorrow {
+    return Intl.message(
+      'Tomorrow',
+      name: 'sleepTomorrow',
+      desc: 'Indicator that the scheduled clock time is tomorrow',
+      args: [],
+    );
+  }
+
+  /// `Today`
+  String get sleepToday {
+    return Intl.message(
+      'Today',
+      name: 'sleepToday',
+      desc: 'Indicator that the scheduled clock time is today',
+      args: [],
+    );
+  }
+
+  /// `When timer ends`
+  String get sleepActionHeader {
+    return Intl.message(
+      'When timer ends',
+      name: 'sleepActionHeader',
+      desc: 'Header for stop action & behavior options',
+      args: [],
+    );
+  }
+
+  /// `Pause`
+  String get sleepActionPause {
+    return Intl.message(
+      'Pause',
+      name: 'sleepActionPause',
+      desc: 'Pause playback when sleep triggers',
+      args: [],
+    );
+  }
+
+  /// `Stop & exit`
+  String get sleepActionStopExit {
+    return Intl.message(
+      'Stop & exit',
+      name: 'sleepActionStopExit',
+      desc: 'Stop playback and leave the watch screen',
+      args: [],
+    );
+  }
+
+  /// `Close app`
+  String get sleepActionCloseApp {
+    return Intl.message(
+      'Close app',
+      name: 'sleepActionCloseApp',
+      desc: 'Stop playback and close/minimize the app',
+      args: [],
+    );
+  }
+
+  /// `Fade out audio`
+  String get sleepFadeOutAudio {
+    return Intl.message(
+      'Fade out audio',
+      name: 'sleepFadeOutAudio',
+      desc:
+          'Toggle for smoothly lowering audio volume over the final 10 seconds',
+      args: [],
+    );
+  }
+
+  /// `Smoothly lower volume during the final 10 seconds`
+  String get sleepFadeOutAudioSubtitle {
+    return Intl.message(
+      'Smoothly lower volume during the final 10 seconds',
+      name: 'sleepFadeOutAudioSubtitle',
+      desc: 'Explanation for audio fade-out option',
+      args: [],
+    );
+  }
+
+  /// `Finish current video`
+  String get sleepFinishCurrentVideo {
+    return Intl.message(
+      'Finish current video',
+      name: 'sleepFinishCurrentVideo',
+      desc: 'Toggle to wait until the current video ends after timer expires',
+      args: [],
+    );
+  }
+
+  /// `Wait for the current video to end before stopping`
+  String get sleepFinishCurrentVideoSubtitle {
+    return Intl.message(
+      'Wait for the current video to end before stopping',
+      name: 'sleepFinishCurrentVideoSubtitle',
+      desc: 'Explanation for finish current video option',
+      args: [],
+    );
+  }
+
+  /// `Count watch time only`
+  String get sleepWatchTimeOnly {
+    return Intl.message(
+      'Count watch time only',
+      name: 'sleepWatchTimeOnly',
+      desc: 'Toggle to pause countdown whenever video playback is paused',
+      args: [],
+    );
+  }
+
+  /// `Pause the countdown whenever the video is paused`
+  String get sleepWatchTimeOnlySubtitle {
+    return Intl.message(
+      'Pause the countdown whenever the video is paused',
+      name: 'sleepWatchTimeOnlySubtitle',
+      desc: 'Explanation for watch-time-only countdown mode',
+      args: [],
+    );
+  }
+
+  /// `Turn off Autoplay on stop`
+  String get sleepDisableAutoplay {
+    return Intl.message(
+      'Turn off Autoplay on stop',
+      name: 'sleepDisableAutoplay',
+      desc: 'Toggle to disable Autoplay when sleep triggers',
+      args: [],
+    );
+  }
+
+  /// `Automatically switch Autoplay off when sleep activates`
+  String get sleepDisableAutoplaySubtitle {
+    return Intl.message(
+      'Automatically switch Autoplay off when sleep activates',
+      name: 'sleepDisableAutoplaySubtitle',
+      desc: 'Explanation for turning off autoplay when sleep triggers',
+      args: [],
+    );
+  }
+
+  /// `Start Auto Sleep`
+  String get sleepStartButton {
+    return Intl.message(
+      'Start Auto Sleep',
+      name: 'sleepStartButton',
+      desc: 'Primary CTA to activate auto sleep',
+      args: [],
+    );
+  }
+
+  /// `Update Auto Sleep`
+  String get sleepUpdateButton {
+    return Intl.message(
+      'Update Auto Sleep',
+      name: 'sleepUpdateButton',
+      desc: 'Primary CTA to update an already active auto sleep timer',
+      args: [],
+    );
+  }
+
+  /// `Turn off`
+  String get sleepTurnOff {
+    return Intl.message(
+      'Turn off',
+      name: 'sleepTurnOff',
+      desc: 'Button to cancel an active sleep timer',
+      args: [],
+    );
+  }
+
+  /// `Stopping after this video`
+  String get sleepStoppingAfterVideo {
+    return Intl.message(
+      'Stopping after this video',
+      name: 'sleepStoppingAfterVideo',
+      desc:
+          'Status shown when timer expired and is waiting for the current video to finish',
+      args: [],
+    );
+  }
+
+  /// `Paused (waiting for playback)`
+  String get sleepPausedWaiting {
+    return Intl.message(
+      'Paused (waiting for playback)',
+      name: 'sleepPausedWaiting',
+      desc:
+          'Status when watch-time-only countdown is paused because video is paused',
+      args: [],
+    );
+  }
+
+  /// `Auto sleep in {seconds}s`
+  String sleepEndingIn(int seconds) {
+    return Intl.message(
+      'Auto sleep in ${seconds}s',
+      name: 'sleepEndingIn',
+      desc: 'Player overlay banner during the final countdown seconds',
+      args: [seconds],
+    );
+  }
+
+  /// `Auto sleep set: {summary}`
+  String sleepActivated(String summary) {
+    return Intl.message(
+      'Auto sleep set: $summary',
+      name: 'sleepActivated',
+      desc: 'Confirmation snackbar when auto sleep is started',
+      args: [summary],
+    );
+  }
+
+  /// `Auto sleep turned off`
+  String get sleepCancelled {
+    return Intl.message(
+      'Auto sleep turned off',
+      name: 'sleepCancelled',
+      desc: 'Confirmation snackbar when auto sleep is cancelled',
+      args: [],
+    );
+  }
+
+  /// `Hours`
+  String get sleepHours {
+    return Intl.message(
+      'Hours',
+      name: 'sleepHours',
+      desc: 'Hours field label in custom duration dialog',
+      args: [],
+    );
+  }
+
+  /// `Minutes`
+  String get sleepMinutes {
+    return Intl.message(
+      'Minutes',
+      name: 'sleepMinutes',
+      desc: 'Minutes field label in custom duration dialog',
+      args: [],
+    );
+  }
+
+  /// `Next hour`
+  String get sleepNextHour {
+    return Intl.message(
+      'Next hour',
+      name: 'sleepNextHour',
+      desc: 'Quick preset chip for stopping at the top of the next hour',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

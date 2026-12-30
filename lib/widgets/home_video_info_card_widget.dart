@@ -7,6 +7,7 @@ import 'package:fluxtube/core/operations/math_operations.dart';
 import 'package:fluxtube/generated/l10n.dart';
 import 'package:go_router/go_router.dart';
 import 'common_video_description_widget.dart';
+import 'video_options_sheet.dart';
 
 /// Video card widget for home, trending, and search screens
 /// Includes tap animation and staggered entrance animation
@@ -39,6 +40,22 @@ class HomeVideoInfoCardWidget extends StatelessWidget {
     final locals = S.of(context);
     final String duration = formatDuration(isLive ? -1 : cardInfo?.duration);
     final isLiveVideo = duration == "Live";
+    final videoId = VideoMenuData.extractVideoId(cardInfo?.url?.toString());
+    final menuData = videoId.isEmpty
+        ? null
+        : VideoMenuData(
+            videoId: videoId,
+            channelId: channelId,
+            title: cardInfo?.title?.toString(),
+            thumbnailUrl: cardInfo?.thumbnail?.toString(),
+            channelName: cardInfo?.uploaderName?.toString(),
+            channelThumbnailUrl: cardInfo?.uploaderAvatar?.toString(),
+            uploaderVerified: cardInfo?.uploaderVerified as bool?,
+            duration: cardInfo?.duration as int?,
+            views: cardInfo?.views as int?,
+            uploadedDate: cardInfo?.uploadedDate?.toString(),
+            isLive: isLive || isLiveVideo,
+          );
 
     return AnimatedListItem(
       index: index,
@@ -46,6 +63,13 @@ class HomeVideoInfoCardWidget extends StatelessWidget {
         scaleDown: 0.98,
         enableHaptic: false,
         onTap: onTap,
+        onLongPress: menuData == null
+            ? null
+            : () => showVideoOptionsSheet(
+                  context,
+                  video: menuData,
+                  hideGoToChannel: !subscribeRowVisible,
+                ),
         child: Padding(
           padding: const EdgeInsets.only(
             top: AppSpacing.xs,
@@ -112,9 +136,15 @@ class HomeVideoInfoCardWidget extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
                 child: Column(
                   children: [
-                    // Title
+                    // Title + 3-dot action menu
                     CaptionRowWidget(
                       caption: cardInfo?.title ?? locals.noVideoTitle,
+                      trailing: menuData == null
+                          ? null
+                          : VideoOptionsButton(
+                              video: menuData,
+                              hideGoToChannel: !subscribeRowVisible,
+                            ),
                     ),
 
                     AppSpacing.height4,

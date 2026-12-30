@@ -29,6 +29,10 @@ class NewPipeExoPlayerViewFactory(
                     val deltaMs = (call.argument<Number>("deltaMs") ?: 0).toLong()
                     result.success(NewPipeSharedExoPlayer.seekBy(deltaMs))
                 }
+                "setVolume" -> {
+                    val volume = (call.argument<Number>("volume") ?: 1.0).toFloat()
+                    result.success(NewPipeSharedExoPlayer.setVolume(volume))
+                }
                 else -> result.notImplemented()
             }
         }
