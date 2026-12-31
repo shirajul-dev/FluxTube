@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluxtube/application/settings/settings_bloc.dart';
+import 'package:fluxtube/core/config/ui_design_config.dart';
 import 'package:fluxtube/core/enums.dart';
 import 'package:fluxtube/core/model/language_model.dart';
 import 'package:fluxtube/core/model/region_model.dart';
@@ -66,6 +67,38 @@ class CommonSettingsSection extends StatelessWidget {
                     .add(SettingsEvent.changeTheme(themeMode: themeMode.toString())),
               ),
             ),
+            if (UiDesignConfig.allowRuntimeSwitch)
+              ListenableBuilder(
+                listenable: UiDesignController(),
+                builder: (context, _) {
+                  final designCtrl = UiDesignController();
+                  return SettingsActionTile(
+                    icon: Icons.style_outlined,
+                    title: locals.uiDesignStyle,
+                    subtitle: locals.uiDesignStyleDescription,
+                    trailing: DropdownButton<UiDesignStyle>(
+                      value: designCtrl.style,
+                      underline: const SizedBox.shrink(),
+                      dropdownColor: scheme.surfaceContainerHigh,
+                      items: [
+                        DropdownMenuItem(
+                          value: UiDesignStyle.youtube,
+                          child: Text(locals.uiDesignYouTube),
+                        ),
+                        DropdownMenuItem(
+                          value: UiDesignStyle.original,
+                          child: Text(locals.uiDesignOriginal),
+                        ),
+                      ],
+                      onChanged: (next) {
+                        if (next != null) {
+                          designCtrl.setStyle(next);
+                        }
+                      },
+                    ),
+                  );
+                },
+              ),
             const NewVideoNotificationTile(),
           ],
         );

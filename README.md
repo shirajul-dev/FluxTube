@@ -13,8 +13,14 @@ An ad-free YouTube client built with Flutter. Watch YouTube videos without ads, 
 
 > **Maintainer / Developer:** [Md Shirajul Islam](https://facebook.com/no.name.virus) — built on top of the open-source FluxTube project (GPL v3.0).
 
-## What's New (Enhanced Build — v0.10.2)
+## What's New (Enhanced Build — v0.10.3)
 
+- **Dual UI Design System — Official YouTube Android Clone + Original FluxTube UI**:
+  - Pixel-accurate **Official YouTube Android UI** across the entire app: flat `#0F0F0F` / `#FFFFFF` chrome, YouTube top bar & flat bottom navigation bar (`Home`, `Shorts`, `Subscriptions`, `You`), full-bleed edge-to-edge video cards, official YouTube **You / Library** tab (`Accounts v` floating profile switcher dropdown, Watch Stats recap card, `History >` carousel with red progress bars, `Library` filter chips & stacked-thumbnail collection rows), flat iconless YouTube **Settings / General** pages with YouTube blue switches, official Watch page layout (channel row above capsule action pills, combined Like/Dislike pill, Comments preview card, `#FF0000` red seekbar), and YouTube Subscriptions avatar strip.
+  - **100% Preserved Original FluxTube UI**: Every original FluxTube screen and feature remains intact.
+  - **Config File + Live In-App Switcher**:
+    - Change the default UI style in **`lib/core/config/ui_design_config.dart`** via `UiDesignConfig.defaultDesign` (`UiDesignStyle.youtube` or `UiDesignStyle.original`).
+    - Or switch live anytime in-app via **Settings → General → UI design style** (YouTube UI) or **Settings → Common → UI design style** (Original UI).
 - **Video Player Autoplay Toggle**:
   - Enable or disable Autoplay directly from the video player top bar (inline and fullscreen), the watch-screen Queue bar, the player settings sheet, or **Settings → Video**.
   - Persists across sessions and controls whether playback auto-advances to the next queued or related video when the current video finishes.

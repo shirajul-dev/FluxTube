@@ -1429,5 +1429,77 @@
   "sleepNextHour": "Next hour",
   "@sleepNextHour": {
     "description": "Quick preset chip for stopping at the top of the next hour"
+  },
+  "uiDesignStyle": "UI design style",
+  "@uiDesignStyle": {
+    "description": "Setting title to switch between Official YouTube UI and Original FluxTube UI"
+  },
+  "uiDesignStyleDescription": "Switch between Official YouTube UI and Original FluxTube UI",
+  "@uiDesignStyleDescription": {
+    "description": "Setting description for UI design style picker"
+  },
+  "uiDesignYouTube": "YouTube Official",
+  "@uiDesignYouTube": {
+    "description": "Option label for the official YouTube Android UI clone"
+  },
+  "uiDesignOriginal": "FluxTube Original",
+  "@uiDesignOriginal": {
+    "description": "Option label for the original FluxTube UI design"
+  },
+  "accounts": "Accounts",
+  "@accounts": {
+    "description": "Accounts dropdown pill label on YouTube-style You tab"
+  },
+  "switchAccounts": "Switch accounts",
+  "@switchAccounts": {
+    "description": "Dropdown header for switching profiles"
+  },
+  "addAccount": "Add account",
+  "@addAccount": {
+    "description": "Dropdown action to add a new profile"
+  },
+  "manageAccounts": "Manage accounts",
+  "@manageAccounts": {
+    "description": "Dropdown action to manage profiles"
+  },
+  "youTab": "You",
+  "@youTab": {
+    "description": "Bottom navigation label for the You / Library tab in YouTube UI"
+  },
+  "generalSettings": "General",
+  "@generalSettings": {
+    "description": "General settings screen title in YouTube UI"
+  },
+  "appearance": "Appearance",
+  "@appearance": {
+    "description": "Appearance / theme setting title in YouTube UI"
+  },
+  "appearanceDescription": "Choose your light or dark theme preference",
+  "@appearanceDescription": {
+    "description": "Appearance setting subtitle in YouTube UI"
+  },
+  "videoAndPlayback": "Video & playback",
+  "@videoAndPlayback": {
+    "description": "Video and playback settings category in YouTube UI"
+  },
+  "recents": "Recents",
+  "@recents": {
+    "description": "Library filter chip for recent items"
+  },
+  "downloaded": "Downloaded",
+  "@downloaded": {
+    "description": "Library filter chip for downloaded items"
+  },
+  "watchLater": "Watch later",
+  "@watchLater": {
+    "description": "Library row title for saved videos in YouTube UI"
+  },
+  "more": "more",
+  "@more": {
+    "description": "Inline expand description link on YouTube watch page"
+  },
+  "subscribed": "Subscribed",
+  "@subscribed": {
+    "description": "Subscribed button label on YouTube watch page"
   }
 }

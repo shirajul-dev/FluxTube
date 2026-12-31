@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:fluxtube/widgets/thumbnail_image.dart';
 import 'package:fluxtube/core/animations/animations.dart';
 import 'package:fluxtube/core/colors.dart';
+import 'package:fluxtube/core/config/ui_design_config.dart';
 import 'package:fluxtube/core/constants.dart';
 import 'package:fluxtube/core/operations/math_operations.dart';
 import 'package:fluxtube/domain/watch/models/newpipe/newpipe_related.dart';
 import 'package:fluxtube/generated/l10n.dart';
 import 'package:fluxtube/presentation/search/widgets/newpipe/home_video_info_card_widget.dart';
+import 'package:fluxtube/presentation/youtube_ui/yt_video_card.dart';
 import 'package:fluxtube/widgets/common_video_description_widget.dart';
 import 'package:fluxtube/widgets/video_options_sheet.dart';
 import 'package:go_router/go_router.dart';
@@ -56,6 +58,28 @@ class NewPipeChannelVideoCard extends StatelessWidget {
             uploadedDate: videoInfo.uploadDate,
             isLive: videoInfo.isLive,
           );
+
+    if (UiDesignScope.isYouTube(context)) {
+      return YtVideoCard(
+        title: videoInfo.name ?? locals.noVideoTitle,
+        thumbnailUrl: videoInfo.thumbnailUrl,
+        channelName: videoInfo.uploaderName ?? locals.noUploaderName,
+        channelAvatarUrl: videoInfo.uploaderAvatarUrl,
+        channelId: channelId,
+        views: videoInfo.viewCount,
+        uploadedDate: videoInfo.uploadDate,
+        durationSeconds: videoInfo.duration,
+        isLive: isLiveVideo,
+        menuData: menuData,
+        onTap: onTap,
+        hideChannelAvatar: !subscribeRowVisible,
+        availabilityBadge: videoInfo.contentAvailability != null
+            ? ContentAvailabilityBadge(
+                availability: videoInfo.contentAvailability!,
+              )
+            : null,
+      );
+    }
 
     return AnimatedListItem(
       index: index,

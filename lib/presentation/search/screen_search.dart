@@ -3,8 +3,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluxtube/application/application.dart';
+import 'package:fluxtube/core/config/ui_design_config.dart';
 import 'package:fluxtube/core/constants.dart';
 import 'package:fluxtube/core/enums.dart';
+import 'package:fluxtube/core/youtube_theme.dart';
 import 'package:fluxtube/domain/search/models/search_history.dart';
 import 'package:fluxtube/generated/l10n.dart';
 import 'package:fluxtube/presentation/search/widgets/newpipe/search_result_section.dart';
@@ -155,71 +157,133 @@ class _ScreenSearchState extends State<ScreenSearch> {
           previous.isSearchHistoryEnabled != current.isSearchHistoryEnabled ||
           previous.isSearchHistoryVisible != current.isSearchHistoryVisible,
       builder: (context, settingsState) {
+        final isYt = UiDesignScope.isYouTube(context);
         return Scaffold(
           backgroundColor: scheme.surface,
-          appBar: AppBar(
-            title: Text(locals.search),
-            backgroundColor: scheme.surface,
-            surfaceTintColor: Colors.transparent,
-          ),
-          body: SafeArea(
-            child: Column(
-              children: [
-                // Search Bar
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.lg,
-                    vertical: AppSpacing.sm,
-                  ),
-                  child: SizedBox(
-                    height: 44,
-                    child: TextField(
-                      controller: _textEditingController,
-                      focusNode: _searchFocusNode,
-                      autofocus: true,
-                      style: theme.textTheme.bodyMedium?.copyWith(fontSize: 14),
-                      textInputAction: TextInputAction.search,
-                      onSubmitted: (value) {
-                        if (value.isNotEmpty) {
-                          EasyDebounce.cancel('suggestions');
-                          _performSearch(value, settingsState.ytService);
-                        }
-                      },
-                      onChanged: (value) =>
-                          _onSearchQueryChanged(value, settingsState.ytService),
-                      decoration: InputDecoration(
-                        hintText: locals.searchYouTube,
-                        hintStyle: theme.textTheme.bodyMedium?.copyWith(
-                          fontSize: 14,
-                          color: scheme.onSurfaceVariant,
+          appBar: isYt
+              ? AppBar(
+                  backgroundColor: YtColors.bg(context),
+                  surfaceTintColor: Colors.transparent,
+                  titleSpacing: 0,
+                  title: Padding(
+                    padding: const EdgeInsets.only(right: 12),
+                    child: SizedBox(
+                      height: 38,
+                      child: TextField(
+                        controller: _textEditingController,
+                        focusNode: _searchFocusNode,
+                        autofocus: true,
+                        style: TextStyle(
+                          fontSize: 15,
+                          color: YtColors.textPrimary(context),
                         ),
-                        prefixIcon: const Icon(CupertinoIcons.search, size: 18),
-                        suffixIcon: _textEditingController.text.isNotEmpty
-                            ? IconButton(
-                                icon: const Icon(
-                                    CupertinoIcons.xmark_circle_fill,
-                                    size: 16),
-                                onPressed: _clearSearch,
-                              )
-                            : null,
-                        filled: true,
-                        fillColor: scheme.surfaceContainerHigh,
-                        border: OutlineInputBorder(
-                          borderRadius: AppRadius.borderFull,
-                          borderSide: BorderSide.none,
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: AppRadius.borderFull,
-                          borderSide: BorderSide(color: scheme.primary),
-                        ),
-                        contentPadding: const EdgeInsets.symmetric(
-                          horizontal: AppSpacing.md,
-                          vertical: AppSpacing.sm,
+                        textInputAction: TextInputAction.search,
+                        onSubmitted: (value) {
+                          if (value.isNotEmpty) {
+                            EasyDebounce.cancel('suggestions');
+                            _performSearch(value, settingsState.ytService);
+                          }
+                        },
+                        onChanged: (value) => _onSearchQueryChanged(
+                            value, settingsState.ytService),
+                        decoration: InputDecoration(
+                          hintText: locals.searchYouTube,
+                          hintStyle: TextStyle(
+                            fontSize: 15,
+                            color: YtColors.textSecondary(context),
+                          ),
+                          suffixIcon: _textEditingController.text.isNotEmpty
+                              ? IconButton(
+                                  icon: Icon(
+                                    Icons.close,
+                                    size: 19,
+                                    color: YtColors.textPrimary(context),
+                                  ),
+                                  onPressed: _clearSearch,
+                                )
+                              : null,
+                          filled: true,
+                          fillColor: YtColors.chipBg(context),
+                          isDense: true,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(20),
+                            borderSide: BorderSide.none,
+                          ),
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 9,
+                          ),
                         ),
                       ),
                     ),
                   ),
+                )
+              : AppBar(
+                  title: Text(locals.search),
+                  backgroundColor: scheme.surface,
+                  surfaceTintColor: Colors.transparent,
                 ),
+          body: SafeArea(
+            child: Column(
+              children: [
+                if (!isYt)
+                  // Original Search Bar
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.lg,
+                      vertical: AppSpacing.sm,
+                    ),
+                    child: SizedBox(
+                      height: 44,
+                      child: TextField(
+                        controller: _textEditingController,
+                        focusNode: _searchFocusNode,
+                        autofocus: true,
+                        style:
+                            theme.textTheme.bodyMedium?.copyWith(fontSize: 14),
+                        textInputAction: TextInputAction.search,
+                        onSubmitted: (value) {
+                          if (value.isNotEmpty) {
+                            EasyDebounce.cancel('suggestions');
+                            _performSearch(value, settingsState.ytService);
+                          }
+                        },
+                        onChanged: (value) => _onSearchQueryChanged(
+                            value, settingsState.ytService),
+                        decoration: InputDecoration(
+                          hintText: locals.searchYouTube,
+                          hintStyle: theme.textTheme.bodyMedium?.copyWith(
+                            fontSize: 14,
+                            color: scheme.onSurfaceVariant,
+                          ),
+                          prefixIcon:
+                              const Icon(CupertinoIcons.search, size: 18),
+                          suffixIcon: _textEditingController.text.isNotEmpty
+                              ? IconButton(
+                                  icon: const Icon(
+                                      CupertinoIcons.xmark_circle_fill,
+                                      size: 16),
+                                  onPressed: _clearSearch,
+                                )
+                              : null,
+                          filled: true,
+                          fillColor: scheme.surfaceContainerHigh,
+                          border: OutlineInputBorder(
+                            borderRadius: AppRadius.borderFull,
+                            borderSide: BorderSide.none,
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: AppRadius.borderFull,
+                            borderSide: BorderSide(color: scheme.primary),
+                          ),
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: AppSpacing.md,
+                            vertical: AppSpacing.sm,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
 
                 // Filter Chips
                 SizedBox(

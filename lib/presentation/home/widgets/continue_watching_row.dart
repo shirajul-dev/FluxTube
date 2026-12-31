@@ -3,6 +3,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluxtube/application/application.dart';
+import 'package:fluxtube/core/config/ui_design_config.dart';
+import 'package:fluxtube/core/youtube_theme.dart';
 import 'package:fluxtube/domain/saved/models/local_store.dart';
 import 'package:fluxtube/domain/watch/models/basic_info.dart';
 import 'package:fluxtube/widgets/thumbnail_image.dart';
@@ -46,25 +48,36 @@ class _ContinueWatchingRowState extends State<ContinueWatchingRow> {
             ContinueWatchingRow.inProgress(state.localSavedHistoryVideos);
         if (items.isEmpty) return const SizedBox.shrink();
         final scheme = Theme.of(context).colorScheme;
+        final isYt = UiDesignScope.isYouTube(context);
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 4, 6),
+              padding: EdgeInsets.fromLTRB(isYt ? 12 : 16, 4, 4, 6),
               child: Row(
                 children: [
-                  Icon(CupertinoIcons.play_circle_fill,
-                      size: 16, color: scheme.primary),
-                  const SizedBox(width: 6),
+                  if (!isYt) ...[
+                    Icon(CupertinoIcons.play_circle_fill,
+                        size: 16, color: scheme.primary),
+                    const SizedBox(width: 6),
+                  ],
                   Text(
-                    S.of(context).continueWatching.toUpperCase(),
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0.66,
-                      color: scheme.onSurfaceVariant,
-                    ),
+                    isYt
+                        ? S.of(context).continueWatching
+                        : S.of(context).continueWatching.toUpperCase(),
+                    style: isYt
+                        ? TextStyle(
+                            fontSize: 17,
+                            fontWeight: FontWeight.w700,
+                            color: YtColors.textPrimary(context),
+                          )
+                        : TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: 0.66,
+                            color: scheme.onSurfaceVariant,
+                          ),
                   ),
                   const Spacer(),
                   IconButton(
@@ -80,12 +93,12 @@ class _ContinueWatchingRowState extends State<ContinueWatchingRow> {
               ),
             ),
             SizedBox(
-              height: 128,
+              height: 132,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: EdgeInsets.symmetric(horizontal: isYt ? 12 : 16),
                 itemCount: items.length,
-                separatorBuilder: (_, __) => const SizedBox(width: 12),
+                separatorBuilder: (_, __) => const SizedBox(width: 10),
                 itemBuilder: (context, i) => _ResumeCard(video: items[i]),
               ),
             ),

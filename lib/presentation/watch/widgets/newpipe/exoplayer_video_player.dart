@@ -7,7 +7,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluxtube/application/application.dart';
+import 'package:fluxtube/core/config/ui_design_config.dart';
 import 'package:fluxtube/core/player/global_player_controller.dart';
+import 'package:fluxtube/core/youtube_theme.dart';
 import 'package:fluxtube/core/services/audio_handler_service.dart';
 import 'package:fluxtube/core/services/exoplayer_notification_bridge.dart';
 import 'package:fluxtube/core/services/pip_service.dart';
@@ -1683,6 +1685,9 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
 
   static const _accent = Color(0xFFFF525E);
 
+  Color get _playerAccent =>
+      UiDesignScope.isYouTube(context) ? YtColors.red : _accent;
+
   Widget _buildControls() {
     return Stack(
       fit: StackFit.expand,
@@ -1889,6 +1894,7 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
   }
 
   Widget _buildSeekBar() {
+    final accent = _playerAccent;
     final effectiveDurationMs = _effectiveDurationMs;
     if (_isInitialLoading || (!_config.isLive && effectiveDurationMs <= 0)) {
       return Center(
@@ -1896,9 +1902,9 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(2),
-            child: const LinearProgressIndicator(
+            child: LinearProgressIndicator(
               minHeight: 3.5,
-              color: _accent,
+              color: accent,
               backgroundColor: Colors.white24,
             ),
           ),
@@ -1912,10 +1918,10 @@ class _NewPipeExoPlayerState extends State<NewPipeExoPlayer> {
         thumbShape: RoundSliderThumbShape(
             enabledThumbRadius: _isScrubbing ? 8 : 6, elevation: 0),
         overlayShape: const RoundSliderOverlayShape(overlayRadius: 16),
-        activeTrackColor: _accent,
+        activeTrackColor: accent,
         inactiveTrackColor: Colors.white24,
-        thumbColor: _accent,
-        overlayColor: _accent.withValues(alpha: 0.2),
+        thumbColor: accent,
+        overlayColor: accent.withValues(alpha: 0.2),
       ),
       child: Stack(
         alignment: Alignment.center,

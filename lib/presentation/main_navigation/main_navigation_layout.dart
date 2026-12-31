@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:fluxtube/core/animations/animations.dart';
+import 'package:fluxtube/core/config/ui_design_config.dart';
 import 'package:fluxtube/core/constants.dart';
+import 'package:fluxtube/presentation/youtube_ui/yt_app_bar.dart';
 
 /// Whether the floating header should be visible. [MainNavigation] toggles
 /// this based on scroll direction (and resets it on every tab switch); the
@@ -23,8 +25,11 @@ abstract final class MainNavigationLayout {
   static const double appBarHeight = 64;
 
   /// Total space a tab page must reserve at the top: safe area + header.
-  static EdgeInsets headerPadding(BuildContext context) =>
-      EdgeInsets.only(top: MediaQuery.paddingOf(context).top + appBarHeight);
+  static EdgeInsets headerPadding(BuildContext context) {
+    final barH =
+        UiDesignScope.isYouTube(context) ? YtAppBar.barHeight : appBarHeight;
+    return EdgeInsets.only(top: MediaQuery.paddingOf(context).top + barH);
+  }
 
   /// An animated stand-in for [headerPadding]'s top inset. Use this instead
   /// of a static `SizedBox`/`Padding` wherever a tab page reserves space for
@@ -33,29 +38,29 @@ abstract final class MainNavigationLayout {
   /// the blank space it left behind just sits there unfilled.
   static Widget headerSpacer(BuildContext context) {
     final safeTop = MediaQuery.paddingOf(context).top;
+    final barH =
+        UiDesignScope.isYouTube(context) ? YtAppBar.barHeight : appBarHeight;
     return ValueListenableBuilder<bool>(
       valueListenable: headerVisibleNotifier,
       builder: (context, visible, _) => AnimatedContainer(
         duration: AppAnimations.medium,
         curve: AppAnimations.defaultCurve,
-        height: visible ? safeTop + appBarHeight : safeTop,
+        height: visible ? safeTop + barH : safeTop,
       ),
     );
   }
 
   /// Bottom clearance a tab page's scrollable should reserve.
   ///
-  /// Deliberately *not* the nav pill's full height + gap: the pill is a
-  /// small, content-width, glass dock now (not a full-width bar), so most of
-  /// the screen's width has nothing floating over it near the bottom at all.
-  /// Reserving the pill's full footprint as blank padding left a flat, dead
-  /// strip of plain background between the content and the pill's margins —
-  /// content should instead flow almost to the real bottom edge, with only
-  /// the narrow pill itself gently overlapping the last sliver (visible
-  /// through its blur), matching how floating docks look in the mock.
-  static EdgeInsets navPadding(BuildContext context) => EdgeInsets.only(
-        bottom: AppSpacing.lg + MediaQuery.paddingOf(context).bottom,
-      );
+  /// In YouTube UI mode, [YtBottomNavBar] sits in `Scaffold.bottomNavigationBar`
+  /// so the body is already inset cleanly; in Original mode, reserve clearance
+  /// for the floating glass dock.
+  static EdgeInsets navPadding(BuildContext context) {
+    if (UiDesignScope.isYouTube(context)) return EdgeInsets.zero;
+    return EdgeInsets.only(
+      bottom: AppSpacing.lg + MediaQuery.paddingOf(context).bottom,
+    );
+  }
 
   /// Combined top + bottom padding for a full scrollable tab page.
   static EdgeInsets pagePadding(BuildContext context) =>

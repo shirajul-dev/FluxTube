@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluxtube/application/application.dart';
 import 'package:fluxtube/core/animations/animations.dart';
+import 'package:fluxtube/core/config/ui_design_config.dart';
 import 'package:fluxtube/core/deep_link_handler.dart';
 import 'package:fluxtube/core/player/global_player_controller.dart';
 import 'package:fluxtube/core/services/pip_service.dart';
@@ -13,6 +14,8 @@ import 'package:fluxtube/presentation/main_navigation/main_navigation_layout.dar
 import 'package:fluxtube/presentation/main_navigation/widgets/floating_pill_nav_bar.dart';
 import 'package:fluxtube/presentation/main_navigation/widgets/fluxtube_app_bar.dart';
 import 'package:fluxtube/presentation/shorts/shorts_tab_page.dart';
+import 'package:fluxtube/presentation/youtube_ui/yt_app_bar.dart';
+import 'package:fluxtube/presentation/youtube_ui/yt_bottom_nav_bar.dart';
 
 import '../home/screen_home.dart';
 import '../saved/screen_saved.dart';
@@ -145,6 +148,7 @@ class MainNavigationState extends State<MainNavigation> {
   @override
   Widget build(BuildContext context) {
     final locals = S.of(context);
+    final isYt = UiDesignScope.isYouTube(context);
     final pages = _pages();
     final items = _tabItems(locals);
 
@@ -206,17 +210,21 @@ class MainNavigationState extends State<MainNavigation> {
               SystemNavigator.pop();
             },
             child: Scaffold(
-              extendBody: true,
+              extendBody: !isYt,
+              bottomNavigationBar: isYt
+                  ? YtBottomNavBar(
+                      currentIndex: safeIndex,
+                      onTap: (i) => indexChangeNotifier.value = i,
+                    )
+                  : null,
               body: Stack(
                 children: [
                   NotificationListener<ScrollNotification>(
                     onNotification: _onContentScroll,
                     child: _LazyIndexedStack(index: safeIndex, children: pages),
                   ),
-                  // Only Home has the floating wordmark/search/profile bar —
-                  // every other tab already carries its own header UI
-                  // (Subscriptions/Library have their own search rows and
-                  // app bars; Shorts is full-bleed with its own overlay).
+                  // Only Home has the top bar overlay — Subscriptions and You
+                  // render their own tailored headers, and Shorts is full-bleed.
                   if (safeIndex == _homeIndex)
                     Align(
                       alignment: Alignment.topCenter,
@@ -233,17 +241,18 @@ class MainNavigationState extends State<MainNavigation> {
                             child: child,
                           ),
                         ),
-                        child: const FluxTubeAppBar(),
+                        child: isYt ? const YtAppBar() : const FluxTubeAppBar(),
                       ),
                     ),
-                  Align(
-                    alignment: Alignment.bottomCenter,
-                    child: FloatingPillNavBar(
-                      items: items,
-                      currentIndex: safeIndex,
-                      onTap: (i) => indexChangeNotifier.value = i,
+                  if (!isYt)
+                    Align(
+                      alignment: Alignment.bottomCenter,
+                      child: FloatingPillNavBar(
+                        items: items,
+                        currentIndex: safeIndex,
+                        onTap: (i) => indexChangeNotifier.value = i,
+                      ),
                     ),
-                  ),
                 ],
               ),
             ),

@@ -67,6 +67,8 @@ class MessageLookup extends MessageLookupByLibrary {
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
     "about": MessageLookupByLibrary.simpleMessage("About"),
+    "accounts": MessageLookupByLibrary.simpleMessage("Accounts"),
+    "addAccount": MessageLookupByLibrary.simpleMessage("Add account"),
     "addProfile": MessageLookupByLibrary.simpleMessage("Add Profile"),
     "addToQueue": MessageLookupByLibrary.simpleMessage("Add to queue"),
     "addVideosHint": MessageLookupByLibrary.simpleMessage(
@@ -79,6 +81,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "addedToQueue": MessageLookupByLibrary.simpleMessage("Added to queue"),
     "all": MessageLookupByLibrary.simpleMessage("All"),
     "alreadyInQueue": MessageLookupByLibrary.simpleMessage("Already in queue"),
+    "appearance": MessageLookupByLibrary.simpleMessage("Appearance"),
+    "appearanceDescription": MessageLookupByLibrary.simpleMessage(
+      "Choose your light or dark theme preference",
+    ),
     "audio": MessageLookupByLibrary.simpleMessage("Audio"),
     "audioFocus": MessageLookupByLibrary.simpleMessage("Audio Focus"),
     "audioFocusDescription": MessageLookupByLibrary.simpleMessage(
@@ -206,6 +212,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "downloadFailed": m3,
     "downloadStarted": MessageLookupByLibrary.simpleMessage("Download started"),
     "downloadType": MessageLookupByLibrary.simpleMessage("Download Type"),
+    "downloaded": MessageLookupByLibrary.simpleMessage("Downloaded"),
     "downloading": MessageLookupByLibrary.simpleMessage("Downloading"),
     "downloadingAudio": MessageLookupByLibrary.simpleMessage(
       "Downloading audio",
@@ -264,6 +271,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "france": MessageLookupByLibrary.simpleMessage("France"),
     "fullscreen": MessageLookupByLibrary.simpleMessage("Fullscreen"),
+    "generalSettings": MessageLookupByLibrary.simpleMessage("General"),
     "goToChannel": MessageLookupByLibrary.simpleMessage("Go to channel"),
     "gridView": MessageLookupByLibrary.simpleMessage("Grid view"),
     "heartedByCreator": MessageLookupByLibrary.simpleMessage(
@@ -340,7 +348,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "localPlaylists": MessageLookupByLibrary.simpleMessage("Playlists"),
     "lockScreen": MessageLookupByLibrary.simpleMessage("Lock screen"),
     "logsLabel": MessageLookupByLibrary.simpleMessage("Logs"),
+    "manageAccounts": MessageLookupByLibrary.simpleMessage("Manage accounts"),
     "merging": MessageLookupByLibrary.simpleMessage("Merging"),
+    "more": MessageLookupByLibrary.simpleMessage("more"),
     "moreOptions": MessageLookupByLibrary.simpleMessage("More options"),
     "musicOfftopic": MessageLookupByLibrary.simpleMessage("Music: Non-Music"),
     "netherlands": MessageLookupByLibrary.simpleMessage("Netherlands"),
@@ -481,6 +491,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "queueShuffle": MessageLookupByLibrary.simpleMessage("Shuffle"),
     "readMoreText": MessageLookupByLibrary.simpleMessage("Read more"),
     "recentSearches": MessageLookupByLibrary.simpleMessage("Recent searches"),
+    "recents": MessageLookupByLibrary.simpleMessage("Recents"),
     "refreshToLoad": MessageLookupByLibrary.simpleMessage(
       "Pull down to refresh",
     ),
@@ -693,6 +704,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "storageUsed": m8,
     "subscribe": MessageLookupByLibrary.simpleMessage("Subscribe"),
+    "subscribed": MessageLookupByLibrary.simpleMessage("Subscribed"),
     "subscriptions": MessageLookupByLibrary.simpleMessage("Subscriptions"),
     "subtitleSize": MessageLookupByLibrary.simpleMessage("Subtitle Size"),
     "subtitleSizeDescription": MessageLookupByLibrary.simpleMessage(
@@ -710,6 +722,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "swipeUpToDismissEnabled": MessageLookupByLibrary.simpleMessage(
       "\'Swipe up to dismiss\' enabled",
     ),
+    "switchAccounts": MessageLookupByLibrary.simpleMessage("Switch accounts"),
     "switchAndRetry": MessageLookupByLibrary.simpleMessage("Switch & Retry"),
     "switchProfile": MessageLookupByLibrary.simpleMessage("Switch Profile"),
     "switchRegion": MessageLookupByLibrary.simpleMessage(
@@ -738,6 +751,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "translators": MessageLookupByLibrary.simpleMessage("Translators"),
     "trending": MessageLookupByLibrary.simpleMessage("Trending"),
     "tryAgain": MessageLookupByLibrary.simpleMessage("Try Again"),
+    "uiDesignOriginal": MessageLookupByLibrary.simpleMessage(
+      "FluxTube Original",
+    ),
+    "uiDesignStyle": MessageLookupByLibrary.simpleMessage("UI design style"),
+    "uiDesignStyleDescription": MessageLookupByLibrary.simpleMessage(
+      "Switch between Official YouTube UI and Original FluxTube UI",
+    ),
+    "uiDesignYouTube": MessageLookupByLibrary.simpleMessage("YouTube Official"),
     "unableToPlayVideo": MessageLookupByLibrary.simpleMessage(
       "Unable to play video",
     ),
@@ -760,6 +781,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "updateAvailable": MessageLookupByLibrary.simpleMessage("Update Available"),
     "version": MessageLookupByLibrary.simpleMessage("Version"),
     "video": MessageLookupByLibrary.simpleMessage("Video"),
+    "videoAndPlayback": MessageLookupByLibrary.simpleMessage(
+      "Video & playback",
+    ),
     "videoAudio": MessageLookupByLibrary.simpleMessage("Video+Audio"),
     "videoCountLabel": m10,
     "videoFit": MessageLookupByLibrary.simpleMessage("Video Fit"),
@@ -786,6 +810,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "watchHistoryDescription": MessageLookupByLibrary.simpleMessage(
       "Previously watched videos",
     ),
+    "watchLater": MessageLookupByLibrary.simpleMessage("Watch later"),
     "watchSomeVideos": MessageLookupByLibrary.simpleMessage(
       "Videos you watch will appear here",
     ),
@@ -795,6 +820,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "watchStatsTopChannel": m13,
     "watchStatsVideos": MessageLookupByLibrary.simpleMessage("videos"),
     "watchStatsWatched": MessageLookupByLibrary.simpleMessage("watched"),
+    "youTab": MessageLookupByLibrary.simpleMessage("You"),
     "youtubeService": MessageLookupByLibrary.simpleMessage("YouTube Service"),
   };
 }

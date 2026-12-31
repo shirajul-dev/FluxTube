@@ -3,6 +3,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluxtube/application/application.dart';
+import 'package:fluxtube/core/config/ui_design_config.dart';
 import 'package:fluxtube/core/constants.dart';
 import 'package:fluxtube/core/enums.dart';
 import 'package:fluxtube/domain/subscribes/models/subscribe.dart';
@@ -276,10 +277,12 @@ class _ScreenHomeState extends State<ScreenHome> {
         context,
         BlocBuilder<SubscribeBloc, SubscribeState>(
           builder: (context, subscribeState) {
+            final isYt = UiDesignScope.isYouTube(context);
             return ListView.separated(
-              padding: const EdgeInsets.only(top: AppSpacing.sm),
+              padding: EdgeInsets.only(top: isYt ? 0 : AppSpacing.sm),
               itemCount: _kioskVideos.length,
-              separatorBuilder: (context, index) => kHeightBox10,
+              separatorBuilder: (context, index) =>
+                  isYt ? const SizedBox.shrink() : kHeightBox10,
               itemBuilder: (context, index) {
                 final video = _kioskVideos[index];
                 final videoId = video.videoId ?? '';

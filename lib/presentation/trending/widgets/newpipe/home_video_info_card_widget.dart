@@ -1,9 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart' show Colors, Theme;
+import 'package:fluxtube/core/config/ui_design_config.dart';
 import 'package:fluxtube/core/constants.dart';
 import 'package:fluxtube/core/operations/math_operations.dart';
 import 'package:fluxtube/domain/trending/models/newpipe/newpipe_trending_resp.dart';
 import 'package:fluxtube/generated/l10n.dart';
+import 'package:fluxtube/presentation/youtube_ui/yt_video_card.dart';
 import 'package:fluxtube/widgets/video_options_sheet.dart';
 import 'package:fluxtube/widgets/widgets.dart';
 import 'package:go_router/go_router.dart';
@@ -48,6 +50,21 @@ class NewPipeTrendingVideoInfoCardWidget extends StatelessWidget {
             uploadedDate: cardInfo?.uploadDate,
             isLive: isLive,
           );
+    if (UiDesignScope.isYouTube(context)) {
+      return YtVideoCard(
+        title: cardInfo?.name ?? locals.noVideoTitle,
+        thumbnailUrl: cardInfo?.thumbnailUrl,
+        channelName: cardInfo?.uploaderName ?? locals.noUploaderName,
+        channelAvatarUrl: cardInfo?.uploaderAvatarUrl,
+        channelId: channelId,
+        views: cardInfo?.viewCount,
+        uploadedDate: cardInfo?.uploadDate,
+        durationSeconds: cardInfo?.duration,
+        isLive: isLive,
+        menuData: menuData,
+        hideChannelAvatar: !subscribeRowVisible,
+      );
+    }
     return Padding(
       padding: const EdgeInsets.only(top: 5, left: 20, right: 20, bottom: 10),
       child: Column(

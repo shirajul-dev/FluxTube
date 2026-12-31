@@ -3,10 +3,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluxtube/application/application.dart';
+import 'package:fluxtube/core/config/ui_design_config.dart';
 import 'package:fluxtube/core/constants.dart';
 import 'package:fluxtube/core/enums.dart';
 import 'package:fluxtube/core/player/global_player_controller.dart';
 import 'package:fluxtube/core/player/playback_queue.dart';
+import 'package:fluxtube/core/youtube_theme.dart';
 import 'package:fluxtube/domain/watch/models/basic_info.dart';
 import 'package:fluxtube/generated/l10n.dart';
 import 'package:fluxtube/presentation/watch/widgets/newpipe/exoplayer_video_player.dart';
@@ -306,20 +308,24 @@ class _NewPipeScreenWatchState extends State<NewPipeScreenWatch>
                                 .add(WatchEvent.togglePip(value: true));
                           }
                         },
-                        child: Scaffold(
-                          body: Stack(
-                            children: [
-                              AmbientGlow(
-                                thumbnailUrl: watchInfo.thumbnailUrl ??
-                                    state.selectedVideoBasicDetails
-                                        ?.thumbnailUrl,
-                                height: MediaQuery.sizeOf(context).width *
-                                        9 /
-                                        16 +
-                                    MediaQuery.paddingOf(context).top +
-                                    200,
-                              ),
-                              SafeArea(
+                        child: Builder(
+                          builder: (context) {
+                            final isYt = UiDesignScope.isYouTube(context);
+                            return Scaffold(
+                              body: Stack(
+                                children: [
+                                  if (!isYt)
+                                    AmbientGlow(
+                                      thumbnailUrl: watchInfo.thumbnailUrl ??
+                                          state.selectedVideoBasicDetails
+                                              ?.thumbnailUrl,
+                                      height: MediaQuery.sizeOf(context).width *
+                                              9 /
+                                              16 +
+                                          MediaQuery.paddingOf(context).top +
+                                          200,
+                                    ),
+                                  SafeArea(
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
@@ -410,7 +416,16 @@ class _NewPipeScreenWatchState extends State<NewPipeScreenWatch>
                                 ),
                                 Expanded(
                                   child: SingleChildScrollView(
-                                    child: Padding(
+                                    child: isYt
+                                        ? _buildYouTubeWatchBody(
+                                            context,
+                                            state: state,
+                                            settingsState: settingsState,
+                                            watchInfo: watchInfo,
+                                            locals: locals,
+                                            height: height,
+                                          )
+                                        : Padding(
                                       padding: const EdgeInsets.only(
                                           top: 12, left: 20, right: 20),
                                       child: Column(
@@ -537,6 +552,8 @@ class _NewPipeScreenWatchState extends State<NewPipeScreenWatch>
                           ),
                             ],
                           ),
+                        );
+                          },
                         ),
                       ),
                     );
@@ -547,6 +564,191 @@ class _NewPipeScreenWatchState extends State<NewPipeScreenWatch>
           );
         },
       ),
+    );
+  }
+
+  Widget _buildYouTubeWatchBody(
+    BuildContext context, {
+    required WatchState state,
+    required SettingsState settingsState,
+    required dynamic watchInfo,
+    required S locals,
+    required double height,
+  }) {
+    final isLoading = state.fetchNewPipeWatchInfoStatus == ApiStatus.initial ||
+        state.fetchNewPipeWatchInfoStatus == ApiStatus.loading;
+    final fg = YtColors.textPrimary(context);
+    final muted = YtColors.textSecondary(context);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 12, 12, 0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Video title + inline "...more" tap to expand description
+              GestureDetector(
+                onTap: isLoading
+                    ? null
+                    : () => BlocProvider.of<WatchBloc>(context)
+                        .add(WatchEvent.tapDescription()),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      isLoading
+                          ? (state.selectedVideoBasicDetails?.title ??
+                              locals.noVideoTitle)
+                          : (watchInfo.title ?? locals.noVideoTitle),
+                      style: TextStyle(
+                        color: fg,
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                        height: 1.25,
+                      ),
+                    ),
+                    if (!isLoading) ...[
+                      const SizedBox(height: 6),
+                      Row(
+                        children: [
+                          Flexible(
+                            child: ViewRowWidget(
+                              views: watchInfo.viewCount,
+                              uploadedDate: watchInfo.textualUploadDate ?? '',
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            state.isDescriptionTapped
+                                ? locals.hide
+                                : '...${locals.more}',
+                            style: TextStyle(
+                              color: fg,
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
+              // Channel row ABOVE action pills (official YouTube Watch page order)
+              isLoading
+                  ? const ShimmerSubscribeWidget()
+                  : NewPipeChannelInfoSection(
+                      state: state,
+                      watchInfo: watchInfo,
+                      locals: locals,
+                    ),
+              const SizedBox(height: 12),
+              // Horizontal YouTube capsule pills row
+              isLoading
+                  ? const ShimmerLikeWidget()
+                  : NewPipeLikeSection(
+                      id: widget.id,
+                      state: state,
+                      watchInfo: watchInfo,
+                      pipClicked: _enterAppPipAndPop,
+                    ),
+              const SizedBox(height: 12),
+              // Compact YouTube Comments preview card
+              if (!settingsState.isHideComments && !isLoading) ...[
+                Material(
+                  color: YtColors.chipBg(context),
+                  borderRadius: BorderRadius.circular(12),
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    onTap: () {
+                      if (state.isDescriptionTapped) {
+                        BlocProvider.of<WatchBloc>(context)
+                            .add(WatchEvent.tapDescription());
+                      }
+                      BlocProvider.of<WatchBloc>(context)
+                          .add(WatchEvent.getNewPipeComments(id: widget.id));
+                    },
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 10,
+                      ),
+                      child: Row(
+                        children: [
+                          Text(
+                            locals.comments,
+                            style: TextStyle(
+                              color: fg,
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              state.isTapComments
+                                  ? locals.hide
+                                  : locals.viewAll,
+                              style: TextStyle(color: muted, fontSize: 12.5),
+                            ),
+                          ),
+                          Icon(
+                            state.isTapComments
+                                ? Icons.keyboard_arrow_up_rounded
+                                : Icons.unfold_more_rounded,
+                            size: 18,
+                            color: muted,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 10),
+              ],
+              WatchQueueBar(currentVideoId: widget.id),
+            ],
+          ),
+        ),
+        if (state.isDescriptionTapped)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: NewPipeDescriptionSection(
+              height: height,
+              watchInfo: watchInfo,
+              locals: locals,
+            ),
+          )
+        else if (state.isTapComments)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: NewPipeCommentSection(
+              videoId: widget.id,
+              state: state,
+              height: height,
+              locals: locals,
+            ),
+          )
+        else if (!settingsState.isHideRelated)
+          isLoading
+              ? Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: ListView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: 3,
+                    itemBuilder: (context, index) =>
+                        const ShimmerRelatedVideoWidget(),
+                  ),
+                )
+              : NewPipeRelatedVideoSection(
+                  locals: locals,
+                  watchInfo: watchInfo,
+                ),
+      ],
     );
   }
 

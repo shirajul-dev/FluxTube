@@ -11,8 +11,10 @@ import 'package:fluxtube/application/trending/trending_bloc.dart';
 import 'package:fluxtube/application/watch/watch_bloc.dart';
 import 'package:fluxtube/core/app_info.dart';
 import 'package:fluxtube/core/app_theme.dart';
+import 'package:fluxtube/core/config/ui_design_config.dart';
 import 'package:fluxtube/core/locals.dart';
 import 'package:fluxtube/core/player/global_player_controller.dart';
+import 'package:fluxtube/core/youtube_theme.dart';
 import 'package:fluxtube/infrastructure/download/download_notification_service.dart';
 import 'package:fluxtube/infrastructure/settings/setting_impl.dart';
 import 'package:fluxtube/presentation/routes/app_routes.dart';
@@ -41,6 +43,7 @@ void main() async {
 
   Bloc.observer = AppBlocObserver();
   await SettingImpl.initializeDB();
+  await UiDesignController().init();
   // Initialize GetIt and register dependencies
   configureInjection();
 
@@ -95,30 +98,76 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    return MultiBlocProvider(
-      providers: [
-        BlocProvider(create: (context) => getIt<TrendingBloc>()),
-        BlocProvider(create: (context) => getIt<WatchBloc>()),
-        BlocProvider(create: (context) => getIt<SettingsBloc>()),
-        BlocProvider(create: (context) => getIt<SavedBloc>()),
-        BlocProvider(create: (context) => getIt<SubscribeBloc>()),
-        BlocProvider(create: (context) => getIt<DownloadBloc>()),
-      ],
-      child: BlocBuilder<SettingsBloc, SettingsState>(
-        buildWhen: (previous, current) =>
-            previous.themeMode != current.themeMode ||
-            previous.defaultLanguage != current.defaultLanguage,
-        builder: (context, state) {
-          final mode = state.themeMode;
+    final designController = UiDesignController();
+    return UiDesignScope(
+      controller: designController,
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider(create: (context) => getIt<TrendingBloc>()),
+          BlocProvider(create: (context) => getIt<WatchBloc>()),
+          BlocProvider(create: (context) => getIt<SettingsBloc>()),
+          BlocProvider(create: (context) => getIt<SavedBloc>()),
+          BlocProvider(create: (context) => getIt<SubscribeBloc>()),
+          BlocProvider(create: (context) => getIt<DownloadBloc>()),
+        ],
+        child: ListenableBuilder(
+          listenable: designController,
+          builder: (context, _) {
+            final isYt = designController.isYouTube;
+            return BlocBuilder<SettingsBloc, SettingsState>(
+              buildWhen: (previous, current) =>
+                  previous.themeMode != current.themeMode ||
+                  previous.defaultLanguage != current.defaultLanguage,
+              builder: (context, state) {
+                final mode = state.themeMode;
 
-          if (mode == 'dynamic') {
-            return DynamicColorBuilder(
-              builder: (lightDynamic, darkDynamic) {
+                if (mode == 'dynamic') {
+                  return DynamicColorBuilder(
+                    builder: (lightDynamic, darkDynamic) {
+                      final lightScheme = lightDynamic ??
+                          ColorScheme.fromSeed(seedColor: Colors.blue);
+                      final darkScheme =
+                          darkDynamic ?? const ColorScheme.dark();
+                      return MaterialApp.router(
+                        title: AppInfo.myApp.name,
+                        theme: isYt
+                            ? YouTubeTheme.dynamicTheme(lightScheme)
+                            : AppTheme.dynamicTheme(lightScheme),
+                        darkTheme: isYt
+                            ? YouTubeTheme.dynamicTheme(darkScheme)
+                            : AppTheme.dynamicTheme(darkScheme),
+                        themeMode: ThemeMode.system,
+                        debugShowCheckedModeBanner: false,
+                        routerConfig: router,
+                        localizationsDelegates: const [
+                          GlobalMaterialLocalizations.delegate,
+                          GlobalWidgetsLocalizations.delegate,
+                          GlobalCupertinoLocalizations.delegate,
+                          S.delegate,
+                        ],
+                        supportedLocales: supportedLocales,
+                        locale: Locale(state.defaultLanguage),
+                        builder: (context, child) {
+                          return GlobalPipOverlay(
+                            child: child ?? const SizedBox.shrink(),
+                          );
+                        },
+                      );
+                    },
+                  );
+                }
+
+                final isOled = mode == 'oled';
+                final lightTheme =
+                    isYt ? YouTubeTheme.lightTheme : AppTheme.lightTheme;
+                final darkTheme = isYt
+                    ? (isOled ? YouTubeTheme.oledTheme : YouTubeTheme.darkTheme)
+                    : (isOled ? AppTheme.oledTheme : AppTheme.darkTheme);
                 return MaterialApp.router(
                   title: AppInfo.myApp.name,
-                  theme: AppTheme.dynamicTheme(lightDynamic ?? ColorScheme.fromSeed(seedColor: Colors.blue)),
-                  darkTheme: AppTheme.dynamicTheme(darkDynamic ?? const ColorScheme.dark()),
-                  themeMode: ThemeMode.system,
+                  theme: lightTheme,
+                  darkTheme: darkTheme,
+                  themeMode: _getThemeMode(mode),
                   debugShowCheckedModeBanner: false,
                   routerConfig: router,
                   localizationsDelegates: const [
@@ -137,31 +186,8 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
                 );
               },
             );
-          }
-
-          final isOled = mode == 'oled';
-          return MaterialApp.router(
-            title: AppInfo.myApp.name,
-            theme: AppTheme.lightTheme,
-            darkTheme: isOled ? AppTheme.oledTheme : AppTheme.darkTheme,
-            themeMode: _getThemeMode(mode),
-            debugShowCheckedModeBanner: false,
-            routerConfig: router,
-            localizationsDelegates: const [
-              GlobalMaterialLocalizations.delegate,
-              GlobalWidgetsLocalizations.delegate,
-              GlobalCupertinoLocalizations.delegate,
-              S.delegate,
-            ],
-            supportedLocales: supportedLocales,
-            locale: Locale(state.defaultLanguage),
-            builder: (context, child) {
-              return GlobalPipOverlay(
-                child: child ?? const SizedBox.shrink(),
-              );
-            },
-          );
-        },
+          },
+        ),
       ),
     );
   }

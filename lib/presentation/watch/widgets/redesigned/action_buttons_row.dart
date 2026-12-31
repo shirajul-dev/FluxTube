@@ -5,9 +5,11 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluxtube/application/settings/settings_bloc.dart';
 import 'package:fluxtube/core/animations/animations.dart';
 import 'package:fluxtube/core/colors.dart';
+import 'package:fluxtube/core/config/ui_design_config.dart';
 import 'package:fluxtube/core/constants.dart';
 import 'package:fluxtube/core/operations/math_operations.dart';
 import 'package:fluxtube/core/services/ryd_service.dart';
+import 'package:fluxtube/core/youtube_theme.dart';
 import 'package:fluxtube/generated/l10n.dart';
 
 /// Redesigned action buttons row with labeled style (like YouTube)
@@ -78,6 +80,15 @@ class ActionButtonsRow extends StatelessWidget {
         likes == -1 ? locals.like : formatCount(likes.toString());
     final formattedDislikes =
         dislikes == -1 ? locals.dislike : formatCount(dislikes.toString());
+
+    if (UiDesignScope.isYouTube(context)) {
+      return _buildYouTubePillRow(
+        context,
+        locals: locals,
+        formattedLikes: formattedLikes,
+        formattedDislikes: formattedDislikes,
+      );
+    }
 
     return SizedBox(
       height: 70,
@@ -180,6 +191,187 @@ class ActionButtonsRow extends StatelessWidget {
             ),
 
             AppSpacing.width16,
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildYouTubePillRow(
+    BuildContext context, {
+    required S locals,
+    required String formattedLikes,
+    required String formattedDislikes,
+  }) {
+    final pillBg = YtColors.chipBg(context);
+    final fg = YtColors.textPrimary(context);
+    final divider = YtColors.isDark(context)
+        ? Colors.white.withValues(alpha: 0.16)
+        : Colors.black.withValues(alpha: 0.14);
+
+    Widget ytPill({
+      required Widget icon,
+      required String label,
+      VoidCallback? onTap,
+      bool active = false,
+    }) {
+      return Padding(
+        padding: const EdgeInsets.only(right: 8),
+        child: Material(
+          color: active ? YtColors.chipSelectedBg(context) : pillBg,
+          shape: const StadiumBorder(),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  icon,
+                  const SizedBox(width: 6),
+                  Text(
+                    label,
+                    style: TextStyle(
+                      color: active ? YtColors.chipSelectedFg(context) : fg,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return SizedBox(
+      height: 38,
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        physics: const BouncingScrollPhysics(),
+        child: Row(
+          children: [
+            // Signature YouTube combined [ Like | Dislike ] capsule pill
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: Material(
+                color: pillBg,
+                shape: const StadiumBorder(),
+                clipBehavior: Clip.antiAlias,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    InkWell(
+                      onTap: onTapLike,
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(13, 8, 10, 8),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              isLiked
+                                  ? Icons.thumb_up_rounded
+                                  : Icons.thumb_up_outlined,
+                              size: 18,
+                              color: fg,
+                            ),
+                            const SizedBox(width: 6),
+                            Text(
+                              formattedLikes,
+                              style: TextStyle(
+                                color: fg,
+                                fontSize: 13,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    if (showDislike) ...[
+                      Container(width: 1, height: 18, color: divider),
+                      InkWell(
+                        onTap: onTapDislike,
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(10, 8, 13, 8),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                isDisliked
+                                    ? Icons.thumb_down_rounded
+                                    : Icons.thumb_down_outlined,
+                                size: 18,
+                                color: fg,
+                              ),
+                              if (dislikes > 0) ...[
+                                const SizedBox(width: 5),
+                                Text(
+                                  formattedDislikes,
+                                  style: TextStyle(
+                                    color: fg,
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+            ytPill(
+              icon: Icon(Icons.share_outlined, size: 18, color: fg),
+              label: locals.share,
+              onTap: onTapShare,
+            ),
+            if (!isLive)
+              ytPill(
+                icon: Icon(
+                  isDownloaded
+                      ? Icons.download_done_rounded
+                      : Icons.download_outlined,
+                  size: 18,
+                  color: fg,
+                ),
+                label: locals.download,
+                onTap: onTapDownload,
+              ),
+            ytPill(
+              icon: Icon(
+                isSaved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
+                size: 18,
+                color: isSaved ? YtColors.chipSelectedFg(context) : fg,
+              ),
+              label: isSaved ? locals.saved : locals.save,
+              onTap: onTapSave,
+              active: isSaved,
+            ),
+            if (showPip)
+              ytPill(
+                icon: Icon(
+                  Icons.picture_in_picture_alt_outlined,
+                  size: 17,
+                  color: fg,
+                ),
+                label: 'PiP',
+                onTap: onTapPip,
+              ),
+            ytPill(
+              icon: SvgPicture.asset(
+                'assets/icons/youtube.svg',
+                height: 16,
+                colorFilter: ColorFilter.mode(fg, BlendMode.srcIn),
+              ),
+              label: 'YouTube',
+              onTap: onTapYoutube,
+            ),
           ],
         ),
       ),

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:fluxtube/core/animations/animations.dart';
+import 'package:fluxtube/core/config/ui_design_config.dart';
 import 'package:fluxtube/core/constants.dart';
 import 'package:fluxtube/core/operations/math_operations.dart';
 import 'package:fluxtube/domain/trending/models/newpipe/newpipe_trending_resp.dart';
 import 'package:fluxtube/domain/trending/models/piped/trending_resp.dart';
 import 'package:fluxtube/generated/l10n.dart';
+import 'package:fluxtube/presentation/youtube_ui/yt_video_card.dart';
 import 'package:fluxtube/widgets/thumbnail_image.dart';
 import 'package:fluxtube/widgets/video_options_sheet.dart';
 
@@ -44,6 +46,22 @@ class FeedVideoCardPiped extends StatelessWidget {
             uploadedDate: video.uploadedDate,
             isLive: isLive,
           );
+
+    if (UiDesignScope.isYouTube(context)) {
+      return YtVideoCard(
+        title: video.title ?? locals.noVideoTitle,
+        thumbnailUrl: video.thumbnail,
+        channelName: video.uploaderName ?? locals.noUploaderName,
+        channelAvatarUrl: video.uploaderAvatar,
+        channelId: channelId,
+        views: video.views,
+        uploadedDate: video.uploadedDate,
+        durationSeconds: video.duration,
+        isLive: isLive,
+        menuData: menuData,
+        onTap: onTap,
+      );
+    }
 
     return AnimatedListItem(
       index: index,
@@ -222,6 +240,22 @@ class FeedVideoCardNewPipe extends StatelessWidget {
             uploadedDate: video.uploadDate,
             isLive: isLive,
           );
+
+    if (UiDesignScope.isYouTube(context)) {
+      return YtVideoCard(
+        title: video.name ?? locals.noVideoTitle,
+        thumbnailUrl: video.thumbnailUrl,
+        channelName: video.uploaderName ?? locals.noUploaderName,
+        channelAvatarUrl: video.uploaderAvatarUrl,
+        channelId: channelId,
+        views: video.viewCount,
+        uploadedDate: video.uploadDate,
+        durationSeconds: video.duration,
+        isLive: isLive,
+        menuData: menuData,
+        onTap: onTap,
+      );
+    }
 
     return AnimatedListItem(
       index: index,

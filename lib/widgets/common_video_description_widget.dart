@@ -2,7 +2,9 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:fluxtube/widgets/thumbnail_image.dart';
 import 'package:fluxtube/core/animations/animations.dart';
+import 'package:fluxtube/core/config/ui_design_config.dart';
 import 'package:fluxtube/core/operations/math_operations.dart';
+import 'package:fluxtube/core/youtube_theme.dart';
 import 'package:fluxtube/generated/l10n.dart';
 import 'package:intl/intl.dart';
 
@@ -259,6 +261,52 @@ class _SubscribeButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final locals = S.of(context);
+
+    if (UiDesignScope.isYouTube(context)) {
+      final isDark = YtColors.isDark(context);
+      final bg = subscribed
+          ? YtColors.chipBg(context)
+          : (isDark ? YtColors.darkTextPrimary : YtColors.lightTextPrimary);
+      final fg = subscribed
+          ? YtColors.textPrimary(context)
+          : (isDark ? YtColors.darkBg : YtColors.lightBg);
+
+      return Material(
+        color: bg,
+        shape: const StadiumBorder(),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap ?? () {},
+          child: Padding(
+            padding: EdgeInsets.symmetric(
+              horizontal: subscribed ? 12 : 16,
+              vertical: 8,
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (subscribed) ...[
+                  Icon(
+                    Icons.notifications_none_rounded,
+                    size: 17,
+                    color: fg,
+                  ),
+                  const SizedBox(width: 5),
+                ],
+                Text(
+                  subscribed ? locals.subscribed : locals.subscribe,
+                  style: TextStyle(
+                    color: fg,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 13.5,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
 
     return ScaleTap(
       enableHaptic: false,

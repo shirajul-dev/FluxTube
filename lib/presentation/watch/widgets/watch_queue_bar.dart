@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluxtube/application/settings/settings_bloc.dart';
+import 'package:fluxtube/core/config/ui_design_config.dart';
 import 'package:fluxtube/core/constants.dart';
 import 'package:fluxtube/core/player/global_player_controller.dart';
 import 'package:fluxtube/core/player/playback_queue.dart';
 import 'package:fluxtube/core/player/sleep_timer_controller.dart';
+import 'package:fluxtube/core/youtube_theme.dart';
 import 'package:fluxtube/generated/l10n.dart';
 import 'package:fluxtube/presentation/watch/widgets/player/sleep_timer_sheet.dart';
 import 'package:fluxtube/presentation/watch/widgets/queue_sheet.dart';
@@ -39,6 +41,7 @@ class WatchQueueBar extends StatelessWidget {
         final isUserQueue = playbackQueue.isUserManaged;
         final count = queue.length;
         final isSleepActive = sleepTimer.isActive;
+        final isYt = UiDesignScope.isYouTube(context);
 
         return BlocSelector<SettingsBloc, SettingsState, bool>(
           selector: (state) => state.isAutoplayEnabled,
@@ -46,12 +49,17 @@ class WatchQueueBar extends StatelessWidget {
             return Container(
               margin: const EdgeInsets.only(bottom: AppSpacing.md),
               decoration: BoxDecoration(
-                color: scheme.surfaceContainerHigh,
-                borderRadius: AppRadius.borderLg,
+                color: isYt
+                    ? YtColors.cardBg(context)
+                    : scheme.surfaceContainerHigh,
+                borderRadius:
+                    isYt ? BorderRadius.circular(12) : AppRadius.borderLg,
                 border: Border.all(
-                  color: (isUserQueue || isSleepActive)
-                      ? scheme.primary.withValues(alpha: 0.35)
-                      : scheme.outlineVariant.withValues(alpha: 0.28),
+                  color: isYt
+                      ? YtColors.divider(context)
+                      : ((isUserQueue || isSleepActive)
+                          ? scheme.primary.withValues(alpha: 0.35)
+                          : scheme.outlineVariant.withValues(alpha: 0.28)),
                 ),
               ),
               child: Material(

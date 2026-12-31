@@ -3,6 +3,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluxtube/application/application.dart';
 import 'package:fluxtube/core/animations/animations.dart';
+import 'package:fluxtube/core/config/ui_design_config.dart';
 import 'package:fluxtube/core/constants.dart';
 import 'package:fluxtube/domain/subscribes/models/subscribe.dart';
 import 'package:fluxtube/core/operations/math_operations.dart';
@@ -63,8 +64,9 @@ class _FeedVideoSectionState extends State<FeedVideoSection> {
   Widget build(BuildContext context) {
     final displayCount = widget.trendingState.feedDisplayCount;
     final totalCount = widget.trendingState.feedResult.length;
-    // First item is rendered as the hero card, the rest as regular cards.
-    final showHero = totalCount > 0;
+    final isYt = UiDesignScope.isYouTube(context);
+    // First item is rendered as the hero card in Original mode only.
+    final showHero = totalCount > 0 && !isYt;
     final heroOffset = showHero ? 1 : 0;
     final listCount =
         (displayCount - heroOffset).clamp(0, totalCount - heroOffset);
@@ -74,7 +76,8 @@ class _FeedVideoSectionState extends State<FeedVideoSection> {
     return ListView.separated(
       controller: _scrollController,
       scrollCacheExtent: const ScrollCacheExtent.pixels(500),
-      separatorBuilder: (context, index) => kHeightBox10,
+      separatorBuilder: (context, index) =>
+          isYt ? const SizedBox.shrink() : kHeightBox10,
       itemBuilder: (context, index) {
         // Hero card from the first feed item
         if (showHero && index == 0) {

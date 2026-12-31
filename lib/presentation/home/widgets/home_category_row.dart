@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:fluxtube/core/animations/animations.dart';
+import 'package:fluxtube/core/config/ui_design_config.dart';
 import 'package:fluxtube/core/constants.dart';
 import 'package:fluxtube/generated/l10n.dart';
+import 'package:fluxtube/presentation/youtube_ui/yt_category_chip_bar.dart';
 
 /// The real NewPipeExtractor "kiosk" categories for YouTube (verified
 /// against the bundled extractor jar — these are the exact ids
@@ -59,6 +61,19 @@ class HomeCategoryRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final locals = S.of(context);
+
+    if (UiDesignScope.isYouTube(context)) {
+      return YtChipBar(
+        items: [
+          for (final c in HomeCategory.values)
+            YtChipItem(
+              label: c == HomeCategory.home ? locals.all : c.label(locals),
+            ),
+        ],
+        selectedIndex: HomeCategory.values.indexOf(selected),
+        onSelected: (i) => onSelected(HomeCategory.values[i]),
+      );
+    }
 
     return SizedBox(
       height: 44,

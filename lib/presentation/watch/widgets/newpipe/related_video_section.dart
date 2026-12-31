@@ -5,14 +5,18 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluxtube/application/watch/watch_bloc.dart';
 import 'package:fluxtube/core/animations/animations.dart';
 import 'package:fluxtube/core/colors.dart';
+import 'package:fluxtube/core/config/ui_design_config.dart';
 import 'package:fluxtube/core/constants.dart';
 import 'package:fluxtube/core/operations/math_operations.dart';
+import 'package:fluxtube/core/youtube_theme.dart';
 import 'package:fluxtube/domain/watch/models/basic_info.dart';
 import 'package:fluxtube/domain/watch/models/newpipe/newpipe_related.dart';
 import 'package:fluxtube/domain/watch/models/newpipe/newpipe_watch_resp.dart';
 import 'package:fluxtube/generated/l10n.dart';
 import 'package:fluxtube/presentation/search/widgets/newpipe/home_video_info_card_widget.dart';
 import 'package:fluxtube/presentation/shorts/screen_shorts.dart';
+import 'package:fluxtube/presentation/youtube_ui/yt_icons.dart';
+import 'package:fluxtube/presentation/youtube_ui/yt_video_card.dart';
 import 'package:fluxtube/widgets/video_options_sheet.dart';
 import 'package:go_router/go_router.dart';
 
@@ -72,6 +76,7 @@ class _ShortsSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
+    final isYt = UiDesignScope.isYouTube(context);
 
     final shortItems = shorts
         .map((s) => ShortItem(
@@ -92,61 +97,68 @@ class _ShortsSection extends StatelessWidget {
       children: [
         // Header
         Padding(
-          // The watch page already applies the horizontal gutter.
-          padding: EdgeInsets.zero,
+          padding: EdgeInsets.symmetric(horizontal: isYt ? 12 : 0),
           child: Row(
             children: [
-              // Shorts icon with gradient background
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      AppColors.youtubeRed,
-                      AppColors.youtubeRed.withValues(alpha: 0.7),
-                    ],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
+              if (isYt)
+                const YtShortsIcon(size: 22, color: YtColors.red, filled: true)
+              else
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        AppColors.youtubeRed,
+                        AppColors.youtubeRed.withValues(alpha: 0.7),
+                      ],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                    borderRadius: BorderRadius.circular(10),
                   ),
-                  borderRadius: BorderRadius.circular(10),
+                  child: const Icon(
+                    CupertinoIcons.play_rectangle_fill,
+                    color: kWhiteColor,
+                    size: 16,
+                  ),
                 ),
-                child: const Icon(
-                  CupertinoIcons.play_rectangle_fill,
-                  color: kWhiteColor,
-                  size: 16,
-                ),
-              ),
-              AppSpacing.width12,
+              const SizedBox(width: 10),
               Text(
                 locals.shorts,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: -0.3,
-                ),
+                style: isYt
+                    ? TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                        color: YtColors.textPrimary(context),
+                      )
+                    : theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: -0.3,
+                      ),
               ),
               const Spacer(),
-              // Count badge
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 4,
-                ),
-                decoration: BoxDecoration(
-                  color: isDark
-                      ? AppColors.surfaceVariantDark
-                      : AppColors.surfaceVariant,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Text(
-                  '${shorts.length}',
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    fontWeight: FontWeight.w600,
+              if (!isYt)
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
                     color: isDark
-                        ? AppColors.onSurfaceVariantDark
-                        : AppColors.onSurfaceVariant,
+                        ? AppColors.surfaceVariantDark
+                        : AppColors.surfaceVariant,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    '${shorts.length}',
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: isDark
+                          ? AppColors.onSurfaceVariantDark
+                          : AppColors.onSurfaceVariant,
+                    ),
                   ),
                 ),
-              ),
             ],
           ),
         ),
@@ -157,7 +169,7 @@ class _ShortsSection extends StatelessWidget {
           height: 220,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
-            padding: EdgeInsets.zero,
+            padding: EdgeInsets.symmetric(horizontal: isYt ? 12 : 0),
             itemCount: shortItems.length,
             itemBuilder: (context, index) {
               return Padding(
@@ -405,6 +417,65 @@ class _RelatedVideosSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
+    final isYt = UiDesignScope.isYouTube(context);
+
+    if (isYt) {
+      return ListView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        itemCount: videos.length,
+        itemBuilder: (context, index) {
+          final v = videos[index];
+          final videoId = _extractVideoId(v.url) ?? '';
+          final channelId = _extractChannelId(v.uploaderUrl) ?? '';
+          if (videoId.isEmpty) return const SizedBox.shrink();
+          final menuData = VideoMenuData(
+            videoId: videoId,
+            channelId: channelId,
+            title: v.name,
+            thumbnailUrl: v.thumbnailUrl,
+            channelName: v.uploaderName,
+            channelThumbnailUrl: v.uploaderAvatarUrl,
+            uploaderVerified: v.uploaderVerified,
+            duration: v.duration,
+            views: v.viewCount,
+            uploadedDate: v.uploadDate,
+            isLive: v.isLive,
+          );
+          return YtVideoCard(
+            title: v.name ?? locals.noVideoTitle,
+            thumbnailUrl: v.thumbnailUrl,
+            channelName: v.uploaderName ?? locals.noUploaderName,
+            channelAvatarUrl: v.uploaderAvatarUrl,
+            channelId: channelId,
+            views: v.viewCount,
+            uploadedDate: v.uploadDate,
+            durationSeconds: v.duration,
+            isLive: v.isLive == true,
+            menuData: menuData,
+            onTap: () {
+              BlocProvider.of<WatchBloc>(context).add(
+                WatchEvent.setSelectedVideoBasicDetails(
+                  details: VideoBasicInfo(
+                    id: videoId,
+                    title: v.name,
+                    thumbnailUrl: v.thumbnailUrl,
+                    channelName: v.uploaderName,
+                    channelThumbnailUrl: v.uploaderAvatarUrl,
+                    channelId: channelId,
+                    uploaderVerified: v.uploaderVerified,
+                  ),
+                ),
+              );
+              context.goNamed('watch', pathParameters: {
+                'videoId': videoId,
+                'channelId': channelId,
+              });
+            },
+          );
+        },
+      );
+    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

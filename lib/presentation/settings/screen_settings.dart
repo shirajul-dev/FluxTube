@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:fluxtube/core/config/ui_design_config.dart';
 import 'package:fluxtube/core/constants.dart';
 import 'package:fluxtube/generated/l10n.dart';
 import 'package:fluxtube/presentation/settings/widgets/profile_header.dart';
+import 'package:fluxtube/presentation/youtube_ui/yt_settings_screen.dart';
 
 import 'widgets/widgets.dart';
 
@@ -10,6 +12,10 @@ class ScreenSettings extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (UiDesignScope.isYouTube(context)) {
+      return const YtSettingsScreen();
+    }
+
     final locals = S.of(context);
     final scheme = Theme.of(context).colorScheme;
 

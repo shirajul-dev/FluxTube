@@ -6,6 +6,7 @@ import 'package:fluxtube/presentation/saved/widgets/watch_stats_card.dart';
 import 'package:fluxtube/application/application.dart';
 import 'package:fluxtube/core/animations/animations.dart';
 import 'package:fluxtube/core/colors.dart';
+import 'package:fluxtube/core/config/ui_design_config.dart';
 import 'package:fluxtube/core/constants.dart';
 import 'package:fluxtube/core/enums.dart';
 import 'package:fluxtube/core/operations/math_operations.dart';
@@ -15,6 +16,7 @@ import 'package:fluxtube/generated/l10n.dart';
 import 'package:fluxtube/presentation/main_navigation/main_navigation_layout.dart';
 import 'package:fluxtube/presentation/saved/widgets/downloads_section.dart';
 import 'package:fluxtube/presentation/saved/widgets/playlists_section.dart';
+import 'package:fluxtube/presentation/youtube_ui/yt_you_screen.dart';
 import 'package:fluxtube/widgets/video_options_sheet.dart';
 import 'package:go_router/go_router.dart';
 
@@ -344,6 +346,10 @@ class _ScreenSavedState extends State<ScreenSaved>
 
   @override
   Widget build(BuildContext context) {
+    if (UiDesignScope.isYouTube(context)) {
+      return const YtYouScreen();
+    }
+
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final locals = S.of(context);

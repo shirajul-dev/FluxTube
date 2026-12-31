@@ -4,9 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluxtube/application/application.dart';
 import 'package:fluxtube/core/animations/animations.dart';
+import 'package:fluxtube/core/config/ui_design_config.dart';
 import 'package:fluxtube/core/constants.dart';
 import 'package:fluxtube/core/enums.dart';
 import 'package:fluxtube/core/operations/math_operations.dart';
+import 'package:fluxtube/core/youtube_theme.dart';
 import 'package:fluxtube/domain/search/models/newpipe/newpipe_search_resp.dart';
 import 'package:fluxtube/domain/subscribes/models/subscribe.dart';
 import 'package:fluxtube/domain/watch/models/basic_info.dart';
@@ -14,6 +16,7 @@ import 'package:fluxtube/generated/l10n.dart';
 import 'package:fluxtube/presentation/home/widgets/home_hero_card.dart';
 import 'package:fluxtube/presentation/search/widgets/newpipe/home_video_info_card_widget.dart';
 import 'package:fluxtube/presentation/shorts/screen_shorts.dart';
+import 'package:fluxtube/presentation/youtube_ui/yt_icons.dart';
 import 'package:fluxtube/widgets/shimmers/shimmer_home_video_card.dart';
 import 'package:fluxtube/widgets/video_options_sheet.dart';
 import 'package:go_router/go_router.dart';
@@ -145,13 +148,15 @@ class _PersonalizedFeedSectionState extends State<PersonalizedFeedSection> {
       }
     }
 
-    // First video is rendered as the hero card, the rest as regular cards.
-    final showHero = videos.isNotEmpty;
+    final isYt = UiDesignScope.isYouTube(context);
+    // In Original mode, the first video is rendered as the hero card; in
+    // YouTube Official mode, every video uses the edge-to-edge YouTube feed card.
+    final showHero = videos.isNotEmpty && !isYt;
 
     return ListView.separated(
       controller: _scrollController,
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.symmetric(vertical: 10),
+      padding: EdgeInsets.symmetric(vertical: isYt ? 0 : 10),
       separatorBuilder: (context, index) {
         // Insert shorts section every 5-7 videos
         if (shorts.isNotEmpty &&
@@ -168,17 +173,17 @@ class _PersonalizedFeedSectionState extends State<PersonalizedFeedSection> {
           if (shortsToShow.isNotEmpty) {
             return Column(
               children: [
-                kHeightBox10,
+                if (!isYt) kHeightBox10,
                 _ShortsSection(
                   shorts: shortsToShow,
                   locals: widget.locals,
                 ),
-                kHeightBox10,
+                if (!isYt) kHeightBox10,
               ],
             );
           }
         }
-        return kHeightBox10;
+        return isYt ? const SizedBox.shrink() : kHeightBox10;
       },
       // The hero *is* videos[0], so it replaces the first row rather than
       // adding one — otherwise the first video showed up twice.
@@ -317,36 +322,46 @@ class _ShortsSection extends StatelessWidget {
     }).toList();
 
     final theme = Theme.of(context);
+    final isYt = UiDesignScope.isYouTube(context);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // Header
         Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.lg,
-            vertical: AppSpacing.sm,
+          padding: EdgeInsets.symmetric(
+            horizontal: isYt ? 12 : AppSpacing.lg,
+            vertical: isYt ? 8 : AppSpacing.sm,
           ),
           child: Row(
             children: [
-              Container(
-                padding: const EdgeInsets.all(6),
-                decoration: BoxDecoration(
-                  color: theme.colorScheme.primaryContainer,
-                  borderRadius: AppRadius.borderSm,
+              if (isYt)
+                const YtShortsIcon(size: 22, color: YtColors.red, filled: true)
+              else
+                Container(
+                  padding: const EdgeInsets.all(6),
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.primaryContainer,
+                    borderRadius: AppRadius.borderSm,
+                  ),
+                  child: Icon(
+                    CupertinoIcons.play_rectangle_fill,
+                    color: theme.colorScheme.onPrimaryContainer,
+                    size: 18,
+                  ),
                 ),
-                child: Icon(
-                  CupertinoIcons.play_rectangle_fill,
-                  color: theme.colorScheme.onPrimaryContainer,
-                  size: 18,
-                ),
-              ),
-              const SizedBox(width: 10),
+              const SizedBox(width: 8),
               Text(
                 locals.shorts,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
+                style: isYt
+                    ? TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                        color: YtColors.textPrimary(context),
+                      )
+                    : theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
               ),
             ],
           ),
@@ -354,10 +369,10 @@ class _ShortsSection extends StatelessWidget {
 
         // Horizontal shorts list
         SizedBox(
-          height: 200,
+          height: isYt ? 236 : 200,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+            padding: EdgeInsets.symmetric(horizontal: isYt ? 12 : AppSpacing.lg),
             itemCount: shortItems.length,
             separatorBuilder: (_, __) => const SizedBox(width: 10),
             itemBuilder: (context, index) {
@@ -369,7 +384,7 @@ class _ShortsSection extends StatelessWidget {
             },
           ),
         ),
-        AppSpacing.height12,
+        SizedBox(height: isYt ? 18 : 12),
       ],
     );
   }

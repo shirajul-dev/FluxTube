@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fluxtube/application/application.dart';
 import 'package:fluxtube/core/animations/animations.dart';
+import 'package:fluxtube/core/config/ui_design_config.dart';
 import 'package:fluxtube/core/constants.dart';
 import 'package:fluxtube/core/enums.dart';
+import 'package:fluxtube/core/youtube_theme.dart';
 import 'package:fluxtube/domain/subscribes/models/subscribe.dart';
 import 'package:fluxtube/domain/trending/models/newpipe/newpipe_trending_resp.dart';
 import 'package:fluxtube/domain/trending/models/piped/trending_resp.dart';
@@ -12,6 +14,9 @@ import 'package:fluxtube/generated/l10n.dart';
 import 'package:fluxtube/presentation/main_navigation/main_navigation_layout.dart';
 import 'package:fluxtube/presentation/subscriptions/widgets/channel_cards.dart';
 import 'package:fluxtube/presentation/subscriptions/widgets/feed_video_cards.dart';
+import 'package:fluxtube/presentation/youtube_ui/yt_app_bar.dart';
+import 'package:fluxtube/presentation/youtube_ui/yt_category_chip_bar.dart';
+import 'package:fluxtube/widgets/thumbnail_image.dart';
 import 'package:go_router/go_router.dart';
 
 enum SubscriptionSortOption { name, recent }
@@ -297,6 +302,17 @@ class _ScreenSubscriptionsState extends State<ScreenSubscriptions>
             final isLoading =
                 subscribeState.subscribeStatus == ApiStatus.loading ||
                     subscribeState.subscribeStatus == ApiStatus.initial;
+
+            if (UiDesignScope.isYouTube(context)) {
+              return _buildYouTubeSubscriptions(
+                context,
+                settingsState: settingsState,
+                subscribeState: subscribeState,
+                channels: channels,
+                isLoading: isLoading,
+                locals: locals,
+              );
+            }
 
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -650,14 +666,16 @@ class _ScreenSubscriptionsState extends State<ScreenSubscriptions>
                                 }
                               },
                               child: ListView.builder(
-                                padding: EdgeInsets.fromLTRB(
-                                  AppSpacing.lg,
-                                  AppSpacing.md,
-                                  AppSpacing.lg,
-                                  MainNavigationLayout.navPadding(context)
-                                          .bottom +
-                                      AppSpacing.md,
-                                ),
+                                padding: UiDesignScope.isYouTube(context)
+                                    ? const EdgeInsets.only(top: 4)
+                                    : EdgeInsets.fromLTRB(
+                                        AppSpacing.lg,
+                                        AppSpacing.md,
+                                        AppSpacing.lg,
+                                        MainNavigationLayout.navPadding(context)
+                                                .bottom +
+                                            AppSpacing.md,
+                                      ),
                                 itemCount: visibleIndices.length,
                                 itemBuilder: (context, listIndex) {
                                   final index = visibleIndices[listIndex];
@@ -716,7 +734,182 @@ class _ScreenSubscriptionsState extends State<ScreenSubscriptions>
     );
   }
 
+  Widget _buildYouTubeSubscriptions(
+    BuildContext context, {
+    required SettingsState settingsState,
+    required SubscribeState subscribeState,
+    required List<Subscribe> channels,
+    required bool isLoading,
+    required S locals,
+  }) {
+    final textPrimary = YtColors.textPrimary(context);
+    final textSecondary = YtColors.textSecondary(context);
+    final blue = YtColors.blue(context);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const YtAppBar(),
+        if (subscribeState.subscribedChannels.isNotEmpty) ...[
+          SizedBox(
+            height: 86,
+            child: Row(
+              children: [
+                Expanded(
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 6,
+                    ),
+                    itemCount: subscribeState.subscribedChannels.length,
+                    separatorBuilder: (_, __) => const SizedBox(width: 12),
+                    itemBuilder: (context, index) {
+                      final ch = subscribeState.subscribedChannels[index];
+                      return GestureDetector(
+                        onTap: () => context.goNamed(
+                          'channel',
+                          pathParameters: {'channelId': ch.id},
+                          queryParameters: {
+                            if (ch.avatarUrl != null) 'avatarUrl': ch.avatarUrl!,
+                          },
+                        ),
+                        onLongPress: () => _showUnsubscribeDialog(ch),
+                        child: SizedBox(
+                          width: 60,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              CircleAvatar(
+                                radius: 26,
+                                backgroundColor: YtColors.chipBg(context),
+                                backgroundImage: (ch.avatarUrl != null &&
+                                        ch.avatarUrl!.isNotEmpty)
+                                    ? cachedAvatarProvider(
+                                        ch.avatarUrl!,
+                                        logicalDiameter: 52,
+                                      )
+                                    : null,
+                                child: (ch.avatarUrl == null ||
+                                        ch.avatarUrl!.isEmpty)
+                                    ? Text(
+                                        ch.channelName.isNotEmpty
+                                            ? ch.channelName[0].toUpperCase()
+                                            : '?',
+                                        style: TextStyle(
+                                          color: textPrimary,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                      )
+                                    : null,
+                              ),
+                              const SizedBox(height: 5),
+                              Text(
+                                ch.channelName,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 11.5,
+                                  color: textSecondary,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+                TextButton(
+                  onPressed: () => _showAllChannelsSheet(
+                    context,
+                    channels,
+                    locals,
+                  ),
+                  child: Text(
+                    locals.all,
+                    style: TextStyle(
+                      color: blue,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 14,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Divider(height: 1, color: YtColors.divider(context)),
+        ],
+        Expanded(
+          child: isLoading ? _buildLoadingState() : _buildFeedTab(settingsState),
+        ),
+      ],
+    );
+  }
+
+  void _showAllChannelsSheet(
+    BuildContext context,
+    List<Subscribe> channels,
+    S locals,
+  ) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: YtColors.bg(context),
+      builder: (_) => DraggableScrollableSheet(
+        initialChildSize: 0.78,
+        minChildSize: 0.5,
+        maxChildSize: 0.95,
+        expand: false,
+        builder: (ctx, _) => Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 8, 8),
+              child: Row(
+                children: [
+                  Text(
+                    '${locals.channels} (${channels.length})',
+                    style: TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w700,
+                      color: YtColors.textPrimary(ctx),
+                    ),
+                  ),
+                  const Spacer(),
+                  IconButton(
+                    icon: const Icon(Icons.sort_rounded),
+                    onPressed: _showSortOptions,
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.close),
+                    onPressed: () => Navigator.of(ctx).pop(),
+                  ),
+                ],
+              ),
+            ),
+            Divider(height: 1, color: YtColors.divider(ctx)),
+            Expanded(child: _buildChannelsTab(channels)),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _buildFeedFilterChips(S locals) {
+    if (UiDesignScope.isYouTube(context)) {
+      const filters = [_FeedFilter.all, _FeedFilter.today, _FeedFilter.live];
+      return YtChipBar(
+        items: [
+          YtChipItem(label: locals.all),
+          YtChipItem(label: locals.today),
+          YtChipItem(label: locals.live),
+        ],
+        selectedIndex: filters.indexOf(_feedFilter),
+        onSelected: (i) => setState(() => _feedFilter = filters[i]),
+      );
+    }
+
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
 

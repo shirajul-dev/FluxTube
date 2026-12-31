@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:fluxtube/widgets/thumbnail_image.dart';
 import 'package:fluxtube/core/animations/animations.dart';
 import 'package:fluxtube/core/colors.dart';
+import 'package:fluxtube/core/config/ui_design_config.dart';
 import 'package:fluxtube/core/constants.dart';
 import 'package:fluxtube/core/operations/math_operations.dart';
 import 'package:fluxtube/generated/l10n.dart';
+import 'package:fluxtube/presentation/youtube_ui/yt_video_card.dart';
 import 'package:go_router/go_router.dart';
 import 'common_video_description_widget.dart';
 import 'video_options_sheet.dart';
@@ -56,6 +58,23 @@ class HomeVideoInfoCardWidget extends StatelessWidget {
             uploadedDate: cardInfo?.uploadedDate?.toString(),
             isLive: isLive || isLiveVideo,
           );
+
+    if (UiDesignScope.isYouTube(context)) {
+      return YtVideoCard(
+        title: cardInfo?.title?.toString() ?? locals.noVideoTitle,
+        thumbnailUrl: cardInfo?.thumbnail?.toString(),
+        channelName: cardInfo?.uploaderName?.toString() ?? locals.noUploaderName,
+        channelAvatarUrl: cardInfo?.uploaderAvatar?.toString(),
+        channelId: channelId,
+        views: cardInfo?.views as int?,
+        uploadedDate: cardInfo?.uploadedDate?.toString(),
+        durationSeconds: cardInfo?.duration as int?,
+        isLive: isLive || isLiveVideo,
+        menuData: menuData,
+        onTap: onTap,
+        hideChannelAvatar: !subscribeRowVisible,
+      );
+    }
 
     return AnimatedListItem(
       index: index,

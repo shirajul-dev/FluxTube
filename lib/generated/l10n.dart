@@ -4206,6 +4206,187 @@ class S {
       args: [],
     );
   }
+
+  /// `UI design style`
+  String get uiDesignStyle {
+    return Intl.message(
+      'UI design style',
+      name: 'uiDesignStyle',
+      desc:
+          'Setting title to switch between Official YouTube UI and Original FluxTube UI',
+      args: [],
+    );
+  }
+
+  /// `Switch between Official YouTube UI and Original FluxTube UI`
+  String get uiDesignStyleDescription {
+    return Intl.message(
+      'Switch between Official YouTube UI and Original FluxTube UI',
+      name: 'uiDesignStyleDescription',
+      desc: 'Setting description for UI design style picker',
+      args: [],
+    );
+  }
+
+  /// `YouTube Official`
+  String get uiDesignYouTube {
+    return Intl.message(
+      'YouTube Official',
+      name: 'uiDesignYouTube',
+      desc: 'Option label for the official YouTube Android UI clone',
+      args: [],
+    );
+  }
+
+  /// `FluxTube Original`
+  String get uiDesignOriginal {
+    return Intl.message(
+      'FluxTube Original',
+      name: 'uiDesignOriginal',
+      desc: 'Option label for the original FluxTube UI design',
+      args: [],
+    );
+  }
+
+  /// `Accounts`
+  String get accounts {
+    return Intl.message(
+      'Accounts',
+      name: 'accounts',
+      desc: 'Accounts dropdown pill label on YouTube-style You tab',
+      args: [],
+    );
+  }
+
+  /// `Switch accounts`
+  String get switchAccounts {
+    return Intl.message(
+      'Switch accounts',
+      name: 'switchAccounts',
+      desc: 'Dropdown header for switching profiles',
+      args: [],
+    );
+  }
+
+  /// `Add account`
+  String get addAccount {
+    return Intl.message(
+      'Add account',
+      name: 'addAccount',
+      desc: 'Dropdown action to add a new profile',
+      args: [],
+    );
+  }
+
+  /// `Manage accounts`
+  String get manageAccounts {
+    return Intl.message(
+      'Manage accounts',
+      name: 'manageAccounts',
+      desc: 'Dropdown action to manage profiles',
+      args: [],
+    );
+  }
+
+  /// `You`
+  String get youTab {
+    return Intl.message(
+      'You',
+      name: 'youTab',
+      desc: 'Bottom navigation label for the You / Library tab in YouTube UI',
+      args: [],
+    );
+  }
+
+  /// `General`
+  String get generalSettings {
+    return Intl.message(
+      'General',
+      name: 'generalSettings',
+      desc: 'General settings screen title in YouTube UI',
+      args: [],
+    );
+  }
+
+  /// `Appearance`
+  String get appearance {
+    return Intl.message(
+      'Appearance',
+      name: 'appearance',
+      desc: 'Appearance / theme setting title in YouTube UI',
+      args: [],
+    );
+  }
+
+  /// `Choose your light or dark theme preference`
+  String get appearanceDescription {
+    return Intl.message(
+      'Choose your light or dark theme preference',
+      name: 'appearanceDescription',
+      desc: 'Appearance setting subtitle in YouTube UI',
+      args: [],
+    );
+  }
+
+  /// `Video & playback`
+  String get videoAndPlayback {
+    return Intl.message(
+      'Video & playback',
+      name: 'videoAndPlayback',
+      desc: 'Video and playback settings category in YouTube UI',
+      args: [],
+    );
+  }
+
+  /// `Recents`
+  String get recents {
+    return Intl.message(
+      'Recents',
+      name: 'recents',
+      desc: 'Library filter chip for recent items',
+      args: [],
+    );
+  }
+
+  /// `Downloaded`
+  String get downloaded {
+    return Intl.message(
+      'Downloaded',
+      name: 'downloaded',
+      desc: 'Library filter chip for downloaded items',
+      args: [],
+    );
+  }
+
+  /// `Watch later`
+  String get watchLater {
+    return Intl.message(
+      'Watch later',
+      name: 'watchLater',
+      desc: 'Library row title for saved videos in YouTube UI',
+      args: [],
+    );
+  }
+
+  /// `more`
+  String get more {
+    return Intl.message(
+      'more',
+      name: 'more',
+      desc: 'Inline expand description link on YouTube watch page',
+      args: [],
+    );
+  }
+
+  /// `Subscribed`
+  String get subscribed {
+    return Intl.message(
+      'Subscribed',
+      name: 'subscribed',
+      desc: 'Subscribed button label on YouTube watch page',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
